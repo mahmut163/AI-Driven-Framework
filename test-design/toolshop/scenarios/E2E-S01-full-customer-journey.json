@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T13:12:21+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "E2E-S01-full-customer-journey",
+    "title": "a new customer finds products, edits the cart, pays by card and finds the invoice",
+    "story": "e2e-journeys",
+    "criterion": "A new customer can find products, change the cart, pay and get the invoice of exactly that order",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@e2e"
+    ],
+    "preconditions": [
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "Clean browser: no session, empty cart (each journey runs on its own, in parallel with the others)"
+    ],
+    "testData": {
+      "customer": "buildRegistration() (new e2e-reg-...@example.com)",
+      "cart": "Combination Pliers x1 + Claw Hammer x2 + Safety Goggles x1; then hammers -> 3, goggles removed = $48.59",
+      "payment": "buildCreditCard() (expiry next month)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Register a new customer with the registration form",
+        "via": "registerThroughTheForm(...)",
+        "expected": "The site sends the visitor to the login page"
+      },
+      {
+        "id": 2,
+        "intent": "Log in with the login form",
+        "via": "logInThroughTheForm(...)",
+        "expected": "The account page opens"
+      },
+      {
+        "id": 3,
+        "intent": "Filter the product list by the Pliers category and sort by price, high to low",
+        "via": "toggleFilter / sortBy",
+        "expected": "Only pliers, prices descending"
+      },
+      {
+        "id": 4,
+        "intent": "Open Combination Pliers from the list and add it",
+        "via": "product(...).click() / addToCart()",
+        "expected": "Name and price $14.15 on the page; 'Product added to shopping cart.'"
+      },
+      {
+        "id": 5,
+        "intent": "Search and add 2 Claw Hammers, then 1 Safety Goggles",
+        "via": "openProduct / addToCart",
+        "expected": "The cart counter shows 4"
+      },
+      {
+        "id": 6,
+        "intent": "In the cart, change the hammers to 3 and remove the goggles",
+        "via": "setQuantity / remove",
+        "expected": "Lines: Combination Pliers, Claw Hammer; hammer line $34.44; total $48.59"
+      },
+      {
+        "id": 7,
+        "intent": "Go through sign-in, address and pay by credit card",
+        "via": "goToPaymentAs / fillCreditCard / placeOrder",
+        "expected": "'Thanks for your order!' with an invoice number"
+      },
+      {
+        "id": 8,
+        "intent": "Open My invoices and the invoice",
+        "via": "openMyInvoices / openInvoice",
+        "expected": "Same number, total $ 48.59, Credit Card, 2 lines (hammer x 3), a Download PDF button"
+      },
+      {
+        "id": 9,
+        "intent": "Read the customer's invoices from the API",
+        "via": "GET invoices (api.invoicesOf)",
+        "expected": "Exactly this invoice with total 48.59"
+      }
+    ],
+    "expected": [
+      "The main way through the shop works from the first page to the stored invoice"
+    ],
+    "cleanup": "Nothing to delete: the e2e account and its order stay on the shared demo site until it resets its data"
+  }
+}

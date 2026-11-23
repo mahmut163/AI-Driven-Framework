@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T12:20:03+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "NAV-S05-chat-assistant",
+    "title": "the chat assistant opens with its quick actions and closes",
+    "story": "navigation",
+    "criterion": "The chat assistant opens with its quick actions and closes again",
+    "type": "positive",
+    "priority": "P3",
+    "tags": [
+      "@regression",
+      "@navigation",
+      "@chat"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {},
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page and press the chat button",
+        "via": "productListPage.chat.open()",
+        "expected": "The chat window opens"
+      },
+      {
+        "id": 2,
+        "intent": "Read the quick actions",
+        "via": "chat.quickActions",
+        "expected": "Find a product, Order a product, Checkout, Create support ticket"
+      },
+      {
+        "id": 3,
+        "intent": "Close the chat",
+        "via": "chat.close()",
+        "expected": "The chat window is gone"
+      }
+    ],
+    "expected": [
+      "The assistant is available from every page"
+    ],
+    "cleanup": null,
+    "openQuestions": [
+      "The assistant's conversations (find/order/checkout/support ticket) are a module of their own and are not covered here"
+    ]
+  }
+}

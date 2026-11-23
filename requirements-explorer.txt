@@ -1,0 +1,6 @@
+# Optional: only the explorer agent's browsing step needs these (python -m qa_agents.cli.explore, anthropic mode).
+# Everything else in qa_agents uses the standard library only.
+#   pip install -r requirements-explorer.txt
+#   uvx browser-use install        (Chromium for browser-use, if not installed yet)
+# Python 3.11 or newer.
+browser-use>=0.7

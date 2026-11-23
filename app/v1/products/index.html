@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>ShopDemo - Ürünler (v1)</title>
+  <style>
+    body { font-family: sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; }
+    header { display: flex; justify-content: space-between; margin-bottom: 24px; }
+    input, button { padding: 8px; margin: 4px 0; }
+    .card { border: 1px solid #ccc; border-radius: 8px; padding: 12px; margin: 8px 0; }
+    .error { color: #b00020; } .warning { color: #8a5a00; font-weight: bold; } .ok { color: #1b6e2d; }
+    table { width: 100%; border-collapse: collapse; } td { padding: 6px; border-bottom: 1px solid #eee; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/products/"><strong>ShopDemo</strong></a>
+    <a id="cart-link" href="/cart/">Sepet (<span data-testid="cart-count">0</span>)</a>
+  </header>
+  <h1>Ürünler</h1>
+  <main id="product-list">
+    <div class="card" data-testid="product-card">
+      <h3>Kablosuz Kulaklık</h3>
+      <p data-testid="product-price">1.200 TL</p>
+      <a href="/product/?id=1">İncele</a>
+    </div>
+    <div class="card" data-testid="product-card">
+      <h3>Akıllı Saat</h3>
+      <p data-testid="product-price">2.500 TL</p>
+      <a href="/product/?id=2">İncele</a>
+    </div>
+    <div class="card" data-testid="product-card">
+      <h3>Powerbank</h3>
+      <p data-testid="product-price">600 TL</p>
+      <a href="/product/?id=3">İncele</a>
+    </div>
+  </main>
+  <script src="/shop.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T07:05:45+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "LOGIN-S06-required-fields",
+    "title": "email and password required errors when the fields are empty",
+    "story": "login",
+    "criterion": "Leaving both fields empty shows the email and password required errors",
+    "type": "negative",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@login",
+      "@negative",
+      "@validation"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {},
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page and click 'Sign in'",
+        "via": "loginPage.open()",
+        "expected": "The login form is visible"
+      },
+      {
+        "id": 2,
+        "intent": "Press Login without typing anything",
+        "via": "loginPage.login('', '')",
+        "expected": "'Email is required' and 'Password is required'"
+      },
+      {
+        "id": 3,
+        "intent": "Check where the user is",
+        "via": "page URL",
+        "expected": "Still on /auth/login"
+      }
+    ],
+    "expected": [
+      "Both fields are mandatory"
+    ],
+    "cleanup": null,
+    "openQuestions": [
+      "Refused in the browser; nothing is sent to the server"
+    ]
+  }
+}

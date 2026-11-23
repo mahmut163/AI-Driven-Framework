@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T12:20:03+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "PDP-S07-related-products",
+    "title": "related products are other products of the same category",
+    "story": "product-detail",
+    "criterion": "Related products are other products of the same category and open their own page",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@product"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)",
+      "The expected values are read from the API at run time (api.productDetails): visitors of the shared site edit categories, brands and specifications"
+    ],
+    "testData": {
+      "product": "Combination Pliers; its category from api.productDetails"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Search for 'Combination Pliers' on the home page and open it",
+        "via": "productListPage.openProduct(products.combinationPliers.name)",
+        "expected": "The product page opens"
+      },
+      {
+        "id": 2,
+        "intent": "Look at 'Related products'",
+        "via": "productDetailPage.relatedProductNames",
+        "expected": "At least one product; 'Combination Pliers' itself is not listed"
+      },
+      {
+        "id": 3,
+        "intent": "Open the first related product",
+        "via": "productDetailPage.openRelated(name)",
+        "expected": "Its own page opens with that name and the same category as Combination Pliers"
+      }
+    ],
+    "expected": [
+      "Related products help the customer stay in the same category"
+    ],
+    "cleanup": null,
+    "openQuestions": [
+      "Each card nests a 'More information' link (href='#') inside the card link; screen readers announce two links per card"
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S08-auth-me-broken-token",
+    "title": "the profile with a broken token is refused with 401",
+    "story": "api-auth",
+    "criterion": "A forged or broken token is refused",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@api",
+      "@negative",
+      "@security"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)"
+    ],
+    "testData": {
+      "token": "brokenSessionToken"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Read the profile with a token that is not a real one",
+        "via": "GET users/me",
+        "expected": "401"
+      }
+    ],
+    "expected": [
+      "Only tokens the API issued are accepted"
+    ],
+    "cleanup": null
+  }
+}

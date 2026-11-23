@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T11:54:39+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "TOOL-S07-thor-hammer-limit",
+    "title": "Thor Hammer cannot be added to the cart more than once",
+    "story": "purchase",
+    "criterion": "Thor Hammer cannot be added to the cart more than once and the rule message appears",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@cart",
+      "@negative",
+      "@business-rule"
+    ],
+    "preconditions": [
+      "A demo customer is logged in (session saved by setup/auth.setup.ts)",
+      "The cart is empty"
+    ],
+    "testData": {
+      "product": "products.thorHammer",
+      "quantity": "rules.maxThorHammers + 1 (2)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open Thor Hammer",
+        "via": "productListPage.openProduct(products.thorHammer.name)",
+        "expected": "The product detail page opens"
+      },
+      {
+        "id": 2,
+        "intent": "Try to add 2 to the cart",
+        "via": "productDetailPage.addToCart(2)",
+        "expected": "Message 'You can only have one Thor Hammer in the cart.' (messages.cart.thorHammerLimit)"
+      },
+      {
+        "id": 3,
+        "intent": "Look at the cart counter",
+        "via": "productDetailPage.header.cartQuantity",
+        "expected": "No counter: nothing was added"
+      }
+    ],
+    "expected": [
+      "The one-Thor-Hammer rule is enforced with a message"
+    ],
+    "cleanup": "Nothing is added; nothing to clean"
+  }
+}

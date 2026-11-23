@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "aqd-inventory/v1",
+  "producer": "inventory",
+  "generatedAt": "2026-11-23T07:29:55.813Z",
+  "target": "toolshop",
+  "screen": "home",
+  "path": "/",
+  "items": [
+    {
+      "key": "heading:Practice Software Testing - Toolshop",
+      "kind": "heading",
+      "level": 1,
+      "text": "Practice Software Testing - Toolshop"
+    },
+    {
+      "key": "heading:Sort",
+      "kind": "heading",
+      "level": 4,
+      "text": "Sort"
+    },
+    {
+      "key": "heading:Price Range",
+      "kind": "heading",
+      "level": 4,
+      "text": "Price Range"
+    },
+    {
+      "key": "heading:Search",
+      "kind": "heading",
+      "level": 4,
+      "text": "Search"
+    },
+    {
+      "key": "heading:Filters",
+      "kind": "heading",
+      "level": 4,
+      "text": "Filters"
+    },
+    {
+      "key": "heading:By category:",
+      "kind": "heading",
+      "level": 4,
+      "text": "By category:"
+    },
+    {
+      "key": "heading:By brand:",
+      "kind": "heading",
+      "level": 4,
+      "text": "By brand:"
+    },
+    {
+      "key": "heading:Sustainability:",
+      "kind": "heading",
+      "level": 4,
+      "text": "Sustainability:"
+    },
+    {
+      "key": "field:sort",
+      "kind": "field",
+      "testId": "sort",
+      "type": "select-one",
+      "label": "sort",
+      "options": [
+        "",
+        "Name (A - Z)",
+        "Name (Z - A)",
+        "Price (High - Low)",
+        "Price (Low - High)",
+        "CO₂ Rating (A - E)",
+        "CO₂ Rating (E - A)"
+      ]
+    },
+    {
+      "key": "field:search-query",
+      "kind": "field",
+      "testId": "search-query",
+      "type": "text",
+      "label": "Search",
+      "placeholder": "Search"
+    },
+    {
+      "key": "field:eco-friendly-filter",
+      "kind": "field",
+      "testId": "eco-friendly-filter",
+      "type": "checkbox",
+      "label": "Show only eco-friendly products"
+    },
+    {
+      "key": "button:search-reset",
+      "kind": "button",
+      "testId": "search-reset",
+      "text": "X"
+    },
+    {
+      "key": "button:search-submit",
+      "kind": "button",
+      "testId": "search-submit",
+      "text": "Search"
+    },
+    {
+      "key": "link:course-promo-link",
+      "kind": "link",
+      "testId": "course-promo-link",
+      "text": "Explore courses",
+      "href": "https://onlinecourses.testsmith.io/?utm_source=pst&utm_medium=homepage&utm_campaign=app_promo"
+    },
+    {
+      "key": "element:course-promo",
+      "kind": "element",
+      "testId": "course-promo",
+      "tag": "div"
+    },
+    {
+      "key": "element:filters",
+      "kind": "element",
+      "testId": "filters",
+      "tag": "div"
+    }
+  ]
+}

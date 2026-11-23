@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T07:05:45+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "LOGIN-S05-sql-injection",
+    "title": "an SQL injection in the password is refused like a wrong password",
+    "story": "login",
+    "criterion": "An SQL injection attempt in the password is refused like any wrong password",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@login",
+      "@negative",
+      "@security"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {
+      "user": "unknownUser.email",
+      "password": "sqlInjectionPassword (' OR '1'='1)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page and click 'Sign in'",
+        "via": "loginPage.open()",
+        "expected": "The login form is visible"
+      },
+      {
+        "id": 2,
+        "intent": "Log in with an unknown email and the password ' OR '1'='1",
+        "via": "loginPage.attemptLogin(unknownUser.email, sqlInjectionPassword)",
+        "expected": "Error 'Invalid email or password'; no server error, no login"
+      },
+      {
+        "id": 3,
+        "intent": "Check where the user is",
+        "via": "page URL",
+        "expected": "Still on /auth/login"
+      }
+    ],
+    "expected": [
+      "Injection text is handled as ordinary input"
+    ],
+    "cleanup": null,
+    "openQuestions": [
+      "Only the password is tried: the email field refuses such text in the browser already. A real security test needs the API and a scanner; this is a smoke check."
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-23T06:03:14+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CAT-S26-category-and-brand",
+    "title": "a category and a brand together show only products of both",
+    "story": "catalog",
+    "criterion": "A category and a brand together show only the products of both",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@catalog",
+      "@filters"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "Expected values come from the API at run time (api.listing): visitors of the shared site add products and change categories, brands and stock"
+    ],
+    "testData": {
+      "category": "catalog.pliersCategory (Pliers)",
+      "brand": "the brand of the first Pliers product today",
+      "oracle": "api.listing({ category, brand })"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page",
+        "via": "productListPage.open()",
+        "expected": "The first page of products"
+      },
+      {
+        "id": 2,
+        "intent": "Tick the category and the brand",
+        "via": "toggleFilter() x2",
+        "expected": "Only products of that category and that brand, as the API lists them"
+      }
+    ],
+    "expected": [
+      "Filters narrow the list together"
+    ],
+    "cleanup": null
+  }
+}

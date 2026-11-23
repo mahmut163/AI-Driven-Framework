@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-20T08:53:53+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CART-S19-header-counter",
+    "title": "the header cart counter follows quantity changes and removals in the cart",
+    "story": "cart",
+    "criterion": "The header counter follows quantity changes and removals in the cart",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@cart"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "The cart is filled through the API (seedCart); prices are today's prices from the API (liveProducts)"
+    ],
+    "testData": {
+      "cart": "1 x Claw Hammer + 2 x Safety Goggles"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the cart",
+        "via": "checkoutPage.open()",
+        "expected": "The cart step is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Read the header counter",
+        "via": "header.cartQuantity",
+        "expected": "3"
+      },
+      {
+        "id": 3,
+        "intent": "Change the hammer to 3",
+        "via": "setQuantity",
+        "expected": "Counter 5"
+      },
+      {
+        "id": 4,
+        "intent": "Remove the goggles",
+        "via": "remove",
+        "expected": "Counter 3"
+      }
+    ],
+    "expected": [
+      "The header always shows how many items are in the cart"
+    ],
+    "cleanup": "Nothing to delete: an anonymous cart without an order"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T07:19:23+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CART-S02-change-quantity",
+    "title": "changing a quantity updates the line total and the cart total",
+    "story": "cart",
+    "criterion": "Changing a quantity in the cart updates the line total and the cart total",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@cart",
+      "@calculation"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)"
+    ],
+    "testData": {
+      "item": "Claw Hammer x1 -> 3"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Set-up: fill this browser tab's cart through the API with Claw Hammer x1",
+        "via": "seedCart([...])",
+        "expected": "The cart exists; the header counter shows the item count"
+      },
+      {
+        "id": 2,
+        "intent": "Open the cart (/checkout)",
+        "via": "checkoutPage.open()",
+        "expected": "Step 1 'Cart' shows the cart table"
+      },
+      {
+        "id": 3,
+        "intent": "Type 3 into the quantity and leave the field",
+        "via": "checkoutPage.setQuantity(name, 3)",
+        "expected": "Notification 'Product quantity updated.'"
+      },
+      {
+        "id": 4,
+        "intent": "Read line and total",
+        "via": "linePriceOf / cartTotal",
+        "expected": "Both $34.44 (3 x $11.48)"
+      }
+    ],
+    "expected": [
+      "Quantities can be changed in the cart"
+    ],
+    "cleanup": "Anonymous carts only; nothing to clean"
+  }
+}

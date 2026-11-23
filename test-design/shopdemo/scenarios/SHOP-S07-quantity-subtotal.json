@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T11:54:39+00:00",
+  "target": "shopdemo",
+  "scenario": {
+    "id": "SHOP-S07-quantity-subtotal",
+    "title": "subtotal updates when the quantity changes in the cart",
+    "story": "purchase",
+    "criterion": "Changing a product's quantity in the cart updates the subtotal",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@cart"
+    ],
+    "preconditions": [
+      "Standard user is logged in (session saved by setup/auth.setup.ts)",
+      "The cart is empty",
+      "Cart prepared without the UI: 1 x headphones (seedCart)"
+    ],
+    "testData": {
+      "product": "products.headphones",
+      "newQuantity": 3
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the cart",
+        "via": "cartPage.open()",
+        "expected": "The cart has 1 line"
+      },
+      {
+        "id": 2,
+        "intent": "Change the quantity of the first line to 3",
+        "via": "cartPage.setQuantity(0, 3)",
+        "expected": "Subtotal = 3 x 1.200 TL = 3.600 TL (computed from test data)"
+      }
+    ],
+    "expected": [
+      "The subtotal follows the quantity"
+    ],
+    "cleanup": "The cart lives in browser storage; nothing to clean"
+  }
+}

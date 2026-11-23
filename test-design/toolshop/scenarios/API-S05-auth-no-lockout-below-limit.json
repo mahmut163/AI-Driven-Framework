@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S05-auth-no-lockout-below-limit",
+    "title": "two wrong passwords do not lock the account",
+    "story": "api-auth",
+    "criterion": "Fewer wrong passwords than the limit do not lock the account",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@api",
+      "@boundary"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)",
+      "A new e2e customer is registered and logged in through the API (fixture `customer`)"
+    ],
+    "testData": {
+      "rule": "rules.maxFailedLogins - 1 (2)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Log in twice with a wrong password",
+        "via": "POST users/login",
+        "expected": "401 each time"
+      },
+      {
+        "id": 2,
+        "intent": "Log in with the right password",
+        "via": "POST users/login",
+        "expected": "200"
+      }
+    ],
+    "expected": [
+      "The limit is exactly three"
+    ],
+    "cleanup": "Nothing to delete: the e2e customer, cart or order stays on the shared demo site until it resets its data"
+  }
+}

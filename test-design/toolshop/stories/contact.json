@@ -1,0 +1,16 @@
+{
+  "story": "As a visitor I want to send a message to the shop with a subject and an optional attachment, and be told clearly what is wrong when the form is not valid.",
+  "suite": "Contact",
+  "acceptance_criteria": [
+    "A visitor who fills in all required fields gets a thank-you confirmation",
+    "An empty .txt attachment is accepted with the message",
+    "Submitting the empty form shows a required error for each required field",
+    "An invalid email address is rejected with a format error",
+    "A message shorter than 50 characters is rejected",
+    "A message of exactly 50 characters is accepted",
+    "An attachment that is not a .txt file is rejected",
+    "A .txt attachment with content is rejected because it must be empty",
+    "The subject list offers exactly the six support topics"
+  ],
+  "target_file": "ui-tests/toolshop/specs/contact.spec.ts"
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S03-auth-login-empty",
+    "title": "an empty login request is refused with 401",
+    "story": "api-auth",
+    "criterion": "A login request without email and password is refused",
+    "type": "negative",
+    "priority": "P3",
+    "tags": [
+      "@regression",
+      "@api",
+      "@negative"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)"
+    ],
+    "testData": {
+      "body": "{}"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Send an empty login request",
+        "via": "POST users/login",
+        "expected": "401; error 'Invalid login request'"
+      }
+    ],
+    "expected": [
+      "An empty request gets no token"
+    ],
+    "cleanup": null,
+    "openQuestions": [
+      "The API answers 401 for a malformed request; 422 (validation) would describe it better."
+    ]
+  }
+}

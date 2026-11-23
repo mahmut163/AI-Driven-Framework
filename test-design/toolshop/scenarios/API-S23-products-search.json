@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-20T07:24:16+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S23-products-search",
+    "title": "searching finds every product whose name contains the term",
+    "story": "api-products",
+    "criterion": "Search finds every product whose name contains the term",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@api"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)"
+    ],
+    "testData": {
+      "term": "searchTerms.pliers",
+      "expected": "catalog.pliersSearchResults"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Search for 'pliers'",
+        "via": "GET products/search?q=pliers",
+        "expected": "200; exactly the products whose name contains 'pliers' (oracle: the full product list from the API, since the shared catalog changes)"
+      }
+    ],
+    "expected": [
+      "Search matches product names"
+    ],
+    "cleanup": null
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S31-carts-same-product-twice",
+    "title": "adding the same product again adds up the quantity",
+    "story": "api-carts",
+    "criterion": "Adding the same product again adds up in one line",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@api"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)",
+      "A new empty cart is created through the API (setup.createCart())"
+    ],
+    "testData": {
+      "product": "Claw Hammer 1 + 2"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Add 1 Claw Hammer, then 2 more",
+        "via": "POST carts/{id}",
+        "expected": "200"
+      },
+      {
+        "id": 2,
+        "intent": "Read the cart",
+        "via": "GET carts/{id}",
+        "expected": "One line with quantity 3"
+      }
+    ],
+    "expected": [
+      "No duplicate lines"
+    ],
+    "cleanup": "Nothing to delete: the e2e customer, cart or order stays on the shared demo site until it resets its data"
+  }
+}

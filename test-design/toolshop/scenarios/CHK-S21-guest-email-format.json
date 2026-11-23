@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-20T10:31:40+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CHK-S21-guest-email-format",
+    "title": "a guest email in the wrong format is refused",
+    "story": "checkout",
+    "criterion": "A guest email in the wrong format is refused with the email format error",
+    "type": "negative",
+    "priority": "P3",
+    "tags": [
+      "@regression",
+      "@checkout",
+      "@negative"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "The cart is filled through the API (seedCart: 1 x Claw Hammer)"
+    ],
+    "testData": {
+      "email": "invalidLoginEmails[0]",
+      "guest": "buildGuest() names"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the cart and press Proceed",
+        "via": "checkoutPage.open() / proceedToSignIn()",
+        "expected": "The Sign in step"
+      },
+      {
+        "id": 2,
+        "intent": "Continue as guest with a badly formatted email",
+        "via": "continueAsGuest()",
+        "expected": "'Email format is invalid'; no Proceed button"
+      }
+    ],
+    "expected": [
+      "No order is tied to an address that cannot be reached"
+    ],
+    "cleanup": null
+  }
+}

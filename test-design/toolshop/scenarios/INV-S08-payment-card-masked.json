@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T12:30:24+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "INV-S08-payment-card-masked",
+    "title": "a card payment shows the card holder but never the full card number or the CVV",
+    "story": "invoices",
+    "criterion": "A card payment shows the card holder, but never the full card number or the CVV",
+    "type": "negative",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@invoices",
+      "@security",
+      "@known-bug"
+    ],
+    "preconditions": [
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "A new e2e customer, registered and logged in through the API (fixture signedInCustomer)",
+      "An order of this customer placed through the API (fixture placedOrder: own cart, address AT 1010, billing city/state from the postcode lookup)"
+    ],
+    "testData": {
+      "payment": "buildCreditCard() (4111-1111-1111-1111, CVV 123)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the invoice's details page",
+        "via": "invoicesPage.openDetails(order.id)",
+        "expected": "The invoice is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Read Payment Information",
+        "via": "paymentDetail(...)",
+        "expected": "'Credit Card' and the holder's name; no CVV row; the card number is not shown in full"
+      }
+    ],
+    "expected": [
+      "Card data is not exposed on the invoice"
+    ],
+    "cleanup": "Nothing to delete: the e2e account and its orders stay on the shared demo site until it resets its data",
+    "openQuestions": [
+      "Known bug (found while mapping the invoice page): the API stores and returns the full card number, expiry and CVV (PaymentCreditCardDetails hides nothing) and the page lists every stored detail. Marked test.fail until fixed."
+    ]
+  }
+}

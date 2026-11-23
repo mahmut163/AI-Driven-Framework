@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-23T06:03:14+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CAT-S27-raise-min-price",
+    "title": "raising the minimum price hides the cheaper products and shows the new minimum",
+    "story": "catalog",
+    "criterion": "Raising the minimum price hides the cheaper products and shows the new minimum",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@catalog",
+      "@filters"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "Expected values come from the API at run time (api.listing): visitors of the shared site add products and change categories, brands and stock"
+    ],
+    "testData": {
+      "step": "Page Up on the lower handle (+20 on the 0-200 scale)",
+      "oracle": "api.listing({ minPrice, sort: 'price,asc' })"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page",
+        "via": "productListPage.open()",
+        "expected": "The first page of products"
+      },
+      {
+        "id": 2,
+        "intent": "Raise the lower handle with Page Up",
+        "via": "raiseMinPrice()",
+        "expected": "The label above it shows the new minimum"
+      },
+      {
+        "id": 3,
+        "intent": "Sort by price low to high",
+        "via": "sortBy()",
+        "expected": "The cheapest product is the shop's cheapest at or above the minimum; no price below it"
+      }
+    ],
+    "expected": [
+      "The lower end of the price range works too"
+    ],
+    "cleanup": null
+  }
+}

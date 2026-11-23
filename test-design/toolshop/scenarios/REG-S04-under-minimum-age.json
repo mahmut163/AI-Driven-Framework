@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T13:13:40+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "REG-S04-under-minimum-age",
+    "title": "a customer one day younger than 18 cannot register",
+    "story": "registration",
+    "criterion": "A customer younger than 18 years cannot register",
+    "type": "negative",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@registration",
+      "@negative",
+      "@boundary"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {
+      "dateOfBirth": "isoDateYearsAgo(18, -1) (turns 18 tomorrow)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the registration page",
+        "via": "registerPage.open()",
+        "expected": "The registration form with 12 fields is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Fill in a valid registration with a date of birth that makes the customer 18 tomorrow and press Register",
+        "via": "registerPage.register(buildRegistration({ dateOfBirth }))",
+        "expected": "Server error 'Customer must be 18 years old.'"
+      },
+      {
+        "id": 3,
+        "intent": "Check where the user is",
+        "via": "page URL",
+        "expected": "Still on /auth/register; no account is created"
+      }
+    ],
+    "expected": [
+      "The minimum age is enforced to the day"
+    ],
+    "cleanup": "Rejected before an account exists; nothing to clean",
+    "openQuestions": [
+      "The form itself accepts any valid date (even 2100-01-01); only the server rejects it after submit. Should the form check the age before sending?"
+    ]
+  }
+}

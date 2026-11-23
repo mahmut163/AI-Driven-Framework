@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S01-auth-login-token",
+    "title": "a customer gets a bearer token for the right password",
+    "story": "api-auth",
+    "criterion": "The right email and password return a bearer token with its lifetime",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@api",
+      "@smoke"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)",
+      "A new e2e customer is registered and logged in through the API (fixture `customer`)"
+    ],
+    "testData": {
+      "customer": "fixture customer (buildRegistration())"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Log in with the customer's email and password",
+        "via": "POST users/login",
+        "expected": "200; access_token, token_type 'bearer', expires_in > 0"
+      }
+    ],
+    "expected": [
+      "A customer gets a usable token"
+    ],
+    "cleanup": "Nothing to delete: the e2e customer, cart or order stays on the shared demo site until it resets its data"
+  }
+}

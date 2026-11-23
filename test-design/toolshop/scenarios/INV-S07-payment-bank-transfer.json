@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T12:41:19+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "INV-S07-payment-bank-transfer",
+    "title": "a bank transfer shows the bank details as they were entered",
+    "story": "invoices",
+    "criterion": "A bank transfer shows the bank name, account name and account number as entered",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@invoices"
+    ],
+    "preconditions": [
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "A new e2e customer, registered and logged in through the API (fixture signedInCustomer)",
+      "An order of this customer placed through the API (fixture placedOrder: own cart, address AT 1010, billing city/state from the postcode lookup)"
+    ],
+    "testData": {
+      "payment": "bankTransfers.valid"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the invoice's details page",
+        "via": "invoicesPage.openDetails(order.id)",
+        "expected": "The invoice is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Read Payment Information",
+        "via": "paymentDetail('bank_name') ...",
+        "expected": "'Bank Transfer'; Account Name, Account Number, Bank Name (alphabetical) with the entered values"
+      }
+    ],
+    "expected": [
+      "The customer can check how they paid"
+    ],
+    "cleanup": "Nothing to delete: the e2e account and its orders stay on the shared demo site until it resets its data"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S37-carts-no-combo",
+    "title": "a cart with only bought products gets no combination discount",
+    "story": "api-carts",
+    "criterion": "Bought products alone get no combination discount",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@api",
+      "@discount"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)",
+      "A new empty cart is created through the API (setup.createCart())"
+    ],
+    "testData": {
+      "product": "Claw Hammer"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Add a Claw Hammer",
+        "via": "POST carts/{id}",
+        "expected": "200"
+      },
+      {
+        "id": 2,
+        "intent": "Read the cart",
+        "via": "GET carts/{id}",
+        "expected": "additional_discount_percentage is null"
+      }
+    ],
+    "expected": [
+      "No discount without a rental"
+    ],
+    "cleanup": "Nothing to delete: the e2e customer, cart or order stays on the shared demo site until it resets its data"
+  }
+}

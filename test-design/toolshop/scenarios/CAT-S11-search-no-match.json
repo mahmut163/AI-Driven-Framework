@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-20T07:24:16+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CAT-S11-search-no-match",
+    "title": "a search without a match says that no products were found",
+    "story": "catalog",
+    "criterion": "A search without a match says that no products were found",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@catalog",
+      "@search",
+      "@negative"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)",
+      "The catalog is read from the API at run time: the public site is shared (others add products and change categories) and resets hourly, so lists and counts are not fixed"
+    ],
+    "testData": {
+      "term": "searchTerms.noMatch ('e2e-no-such-tool')"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page",
+        "via": "productListPage.open()",
+        "expected": "The product list is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Search for a term no product has",
+        "via": "searchAndWait(...)",
+        "expected": "'There are no products found.'; '0 products found for '...''; no cards"
+      }
+    ],
+    "expected": [
+      "An empty result is explained"
+    ],
+    "cleanup": null
+  }
+}

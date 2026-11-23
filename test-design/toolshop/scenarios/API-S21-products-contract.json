@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S21-products-contract",
+    "title": "every listed product has the fields the shop shows",
+    "story": "api-products",
+    "criterion": "Every listed product has an id, name, price, brand and category",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@api",
+      "@contract"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)"
+    ],
+    "testData": {},
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Read the first page of products",
+        "via": "GET products",
+        "expected": "Every product has id, name, a numeric price, brand.name and category.name"
+      }
+    ],
+    "expected": [
+      "The UI can rely on the response shape"
+    ],
+    "cleanup": null
+  }
+}

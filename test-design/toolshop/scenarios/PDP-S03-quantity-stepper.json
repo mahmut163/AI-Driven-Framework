@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T12:20:03+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "PDP-S03-quantity-stepper",
+    "title": "the quantity buttons change the quantity by one and never go below the minimum",
+    "story": "product-detail",
+    "criterion": "The quantity buttons increase and decrease by one and never go below 1",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@product",
+      "@boundary"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {
+      "minimum": "rules.minQuantity (1)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Search for 'Combination Pliers' on the home page and open it",
+        "via": "productListPage.openProduct(products.combinationPliers.name)",
+        "expected": "The product page opens"
+      },
+      {
+        "id": 2,
+        "intent": "Press '-' while the quantity is 1",
+        "via": "productDetailPage.decreaseQuantityButton",
+        "expected": "Quantity stays 1"
+      },
+      {
+        "id": 3,
+        "intent": "Press '+' twice",
+        "via": "productDetailPage.increaseQuantityButton",
+        "expected": "Quantity is 3"
+      },
+      {
+        "id": 4,
+        "intent": "Press '-' once",
+        "via": "productDetailPage.decreaseQuantityButton",
+        "expected": "Quantity is 2"
+      }
+    ],
+    "expected": [
+      "The stepper moves by one and respects the lower limit"
+    ],
+    "cleanup": null
+  }
+}

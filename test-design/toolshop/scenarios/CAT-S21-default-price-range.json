@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-20T07:24:16+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CAT-S21-default-price-range",
+    "title": "by default only products up to the default maximum price are listed",
+    "story": "catalog",
+    "criterion": "By default only products up to the default maximum price are listed",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@catalog",
+      "@filter",
+      "@boundary"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)",
+      "The catalog is read from the API at run time: the public site is shared (others add products and change categories) and resets hourly, so lists and counts are not fixed"
+    ],
+    "testData": {
+      "range": "rules.defaultMaxPrice ($100)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page",
+        "via": "productListPage.open()",
+        "expected": "The product list is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Sort by price high to low",
+        "via": "sortBy('Price (High - Low)')",
+        "expected": "The most expensive listed product costs at most $100 ($89.55)"
+      }
+    ],
+    "expected": [
+      "The default price range is applied"
+    ],
+    "cleanup": null,
+    "openQuestions": [
+      "5 of the 50 products cost more than $100 (cordless drills, workbenches, random orbit sander) and never appear in the default list; nothing on the page says that a price filter is active. Is hiding them by default intended?"
+    ]
+  }
+}

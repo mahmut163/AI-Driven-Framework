@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-20T06:52:53+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "INV-S14-pdf-download",
+    "title": "the invoice can be downloaded as a PDF once the shop has made it",
+    "story": "invoices",
+    "criterion": "The invoice can be downloaded as a PDF once the shop has generated it",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@invoices",
+      "@slow",
+      "@known-bug"
+    ],
+    "preconditions": [
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "A new e2e customer, registered and logged in through the API (fixture signedInCustomer)",
+      "An order of this customer placed through the API (fixture placedOrder: own cart, address AT 1010, billing city/state from the postcode lookup)"
+    ],
+    "testData": {
+      "wait": "rules.invoicePdfReadyMs (180 s): a job queues the PDF every minute, a worker makes it every minute, the page asks every 20 s"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the invoice's details page",
+        "via": "invoicesPage.openDetails(order.id)",
+        "expected": "The invoice is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Look at Download PDF right after the order",
+        "via": "downloadPdfButton",
+        "expected": "Disabled (the PDF is not made yet)"
+      },
+      {
+        "id": 3,
+        "intent": "Wait until the button is enabled, then download",
+        "via": "toBeEnabled / downloadPdf()",
+        "expected": "A .pdf file that starts with %PDF"
+      }
+    ],
+    "expected": [
+      "The customer gets the invoice as a document"
+    ],
+    "cleanup": "Nothing to delete: the e2e account and its orders stay on the shared demo site until it resets its data",
+    "openQuestions": [
+      "Known bug: the PDF is queued (INITIATED within a minute) but never generated; it stayed INITIATED for over 3 minutes on 2026-11-19 and 2026-11-20 (trace: status polled every 20 s). Marked test.fail until the shop's worker processes the queue."
+    ]
+  }
+}

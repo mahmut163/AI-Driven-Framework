@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S09-registration-valid",
+    "title": "a valid registration creates the customer with 201",
+    "story": "api-registration",
+    "criterion": "A complete, valid registration creates the customer",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@api",
+      "@smoke"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)"
+    ],
+    "testData": {
+      "customer": "buildRegistration() (unique e2e-reg-...@example.com)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Register a new customer",
+        "via": "POST users/register",
+        "expected": "201; the customer with an id, email and first name; no password field"
+      }
+    ],
+    "expected": [
+      "New customers can register"
+    ],
+    "cleanup": "Nothing to delete: the e2e customer, cart or order stays on the shared demo site until it resets its data"
+  }
+}

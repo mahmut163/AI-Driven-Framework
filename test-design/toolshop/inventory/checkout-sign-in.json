@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "aqd-inventory/v1",
+  "producer": "inventory",
+  "generatedAt": "2026-11-23T07:30:20.472Z",
+  "target": "toolshop",
+  "screen": "checkout-sign-in",
+  "path": "/checkout",
+  "items": [
+    {
+      "key": "heading:Login",
+      "kind": "heading",
+      "level": 3,
+      "text": "Login"
+    },
+    {
+      "key": "field:email",
+      "kind": "field",
+      "testId": "email",
+      "type": "email",
+      "label": "Email address *",
+      "placeholder": "Your email",
+      "required": true
+    },
+    {
+      "key": "field:password",
+      "kind": "field",
+      "testId": "password",
+      "type": "password",
+      "label": "Password *",
+      "placeholder": "Your password",
+      "required": true
+    },
+    {
+      "key": "button:login-submit",
+      "kind": "button",
+      "testId": "login-submit",
+      "text": "Login"
+    },
+    {
+      "key": "link:Sign in",
+      "kind": "link",
+      "text": "Sign in",
+      "href": "#signin-tab"
+    },
+    {
+      "key": "link:Continue as Guest",
+      "kind": "link",
+      "text": "Continue as Guest",
+      "href": "#guest-tab"
+    },
+    {
+      "key": "link:register-link",
+      "kind": "link",
+      "testId": "register-link",
+      "text": "Register your account",
+      "href": "/auth/register"
+    },
+    {
+      "key": "link:forgot-password-link",
+      "kind": "link",
+      "testId": "forgot-password-link",
+      "text": "Forgot your Password?",
+      "href": "/auth/forgot-password"
+    }
+  ]
+}

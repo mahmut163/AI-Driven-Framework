@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T07:19:23+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CART-S01-lines-and-total",
+    "title": "the cart lists every product with its price, quantity and line total",
+    "story": "cart",
+    "criterion": "The cart lists every product with its unit price, quantity and line total, and the total of all lines",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@cart",
+      "@calculation"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)"
+    ],
+    "testData": {
+      "items": "Claw Hammer x2 ($11.48), Combination Pliers x1 ($14.15)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Set-up: fill this browser tab's cart through the API with Claw Hammer x2 and Combination Pliers x1",
+        "via": "seedCart([...])",
+        "expected": "The cart exists; the header counter shows the item count"
+      },
+      {
+        "id": 2,
+        "intent": "Open the cart (/checkout)",
+        "via": "checkoutPage.open()",
+        "expected": "Step 1 'Cart' shows the cart table"
+      },
+      {
+        "id": 3,
+        "intent": "Read each line",
+        "via": "productTitles / quantityOf / linePriceOf",
+        "expected": "Claw Hammer: quantity 2, line $22.96; Combination Pliers: quantity 1, line $14.15"
+      },
+      {
+        "id": 4,
+        "intent": "Read the total",
+        "via": "cartTotal",
+        "expected": "$37.11 (sum of the lines)"
+      }
+    ],
+    "expected": [
+      "Line totals and the cart total are computed from the unit prices"
+    ],
+    "cleanup": "Anonymous carts only; nothing to clean",
+    "openQuestions": [
+      "The 'Price' column shows the product's list price even when a location discount applies; the discounted price is shown below it."
+    ]
+  }
+}

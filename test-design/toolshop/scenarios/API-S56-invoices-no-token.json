@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S56-invoices-no-token",
+    "title": "invoices without a token are refused with 401",
+    "story": "api-invoices",
+    "criterion": "Invoices need a login",
+    "type": "negative",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@api",
+      "@negative",
+      "@security"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)"
+    ],
+    "testData": {},
+    "steps": [
+      {
+        "id": 1,
+        "intent": "List invoices without a token",
+        "via": "GET invoices",
+        "expected": "401; 'Unauthorized'"
+      }
+    ],
+    "expected": [
+      "Invoices are private"
+    ],
+    "cleanup": null
+  }
+}

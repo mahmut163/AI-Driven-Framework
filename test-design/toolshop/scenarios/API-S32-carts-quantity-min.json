@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S32-carts-quantity-min",
+    "title": "a quantity below the minimum is refused with 422",
+    "story": "api-carts",
+    "criterion": "The quantity must be at least 1",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@api",
+      "@negative",
+      "@boundary"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)",
+      "A new empty cart is created through the API (setup.createCart())"
+    ],
+    "testData": {
+      "quantity": "rules.minQuantity - 1 (0)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Add a product with quantity 0",
+        "via": "POST carts/{id}",
+        "expected": "422; 'The quantity field must be at least 1.'"
+      }
+    ],
+    "expected": [
+      "Zero quantities are refused"
+    ],
+    "cleanup": "Nothing to delete: the e2e customer, cart or order stays on the shared demo site until it resets its data"
+  }
+}

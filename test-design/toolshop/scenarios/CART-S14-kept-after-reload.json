@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T07:19:23+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CART-S14-kept-after-reload",
+    "title": "the cart is kept after the page is reloaded",
+    "story": "cart",
+    "criterion": "The cart is kept after the page is reloaded",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@cart",
+      "@session"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)"
+    ],
+    "testData": {
+      "item": "Claw Hammer x2"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Set-up: fill this browser tab's cart through the API with Claw Hammer x2",
+        "via": "seedCart([...])",
+        "expected": "The cart exists; the header counter shows the item count"
+      },
+      {
+        "id": 2,
+        "intent": "Open the cart (/checkout)",
+        "via": "checkoutPage.open()",
+        "expected": "Step 1 'Cart' shows the cart table"
+      },
+      {
+        "id": 3,
+        "intent": "Reload the page",
+        "via": "page.reload()",
+        "expected": "Claw Hammer quantity still 2; header counter 2"
+      }
+    ],
+    "expected": [
+      "A reload does not lose the cart"
+    ],
+    "cleanup": "Anonymous carts only; nothing to clean",
+    "openQuestions": [
+      "The cart id lives in sessionStorage: a new browser tab starts with an empty cart, and an anonymous cart is not moved to the account after login."
+    ]
+  }
+}

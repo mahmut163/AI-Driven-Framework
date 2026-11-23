@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T07:19:23+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CART-S11-eco-boundary",
+    "title": "exactly half eco-friendly items get no eco discount",
+    "story": "cart",
+    "criterion": "Exactly half of the items rated CO2 A or B gets no eco discount",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@cart",
+      "@business-rule",
+      "@boundary"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)"
+    ],
+    "testData": {
+      "items": "Safety Goggles x1 (CO2 B) + Claw Hammer x1 (CO2 D): exactly 1 of 2 eco"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Set-up: fill this browser tab's cart through the API with Safety Goggles x1 and Claw Hammer x1",
+        "via": "seedCart([...])",
+        "expected": "The cart exists; the header counter shows the item count"
+      },
+      {
+        "id": 2,
+        "intent": "Open the cart (/checkout)",
+        "via": "checkoutPage.open()",
+        "expected": "Step 1 'Cart' shows the cart table"
+      },
+      {
+        "id": 3,
+        "intent": "Read the summary",
+        "via": "cartEcoDiscount / cartTotal",
+        "expected": "No eco discount row; total $35.74"
+      }
+    ],
+    "expected": [
+      "The share must be MORE than half"
+    ],
+    "cleanup": "Anonymous carts only; nothing to clean"
+  }
+}

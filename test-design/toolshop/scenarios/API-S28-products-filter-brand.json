@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-20T07:24:16+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S28-products-filter-brand",
+    "title": "filtering by brand returns only that brand",
+    "story": "api-products",
+    "criterion": "Filtering by brand returns only that brand's products",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@api"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)"
+    ],
+    "testData": {
+      "brand": "catalog.smallBrand (MightyCraft Hardware)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Look up the brand id",
+        "via": "GET brands",
+        "expected": "MightyCraft Hardware is listed"
+      },
+      {
+        "id": 2,
+        "intent": "List its products",
+        "via": "GET products?by_brand=<id>",
+        "expected": "Only MightyCraft Hardware products; at least one, fewer than all products"
+      }
+    ],
+    "expected": [
+      "The brand filter works"
+    ],
+    "cleanup": null,
+    "openQuestions": [
+      "The API has 10 products of this brand; the shop shows 9 because it also applies the default $1-$100 price range."
+    ]
+  }
+}

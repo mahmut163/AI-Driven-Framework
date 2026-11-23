@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-20T07:24:16+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CAT-S16-filter-brand",
+    "title": "filtering by a brand shows only the products of that brand",
+    "story": "catalog",
+    "criterion": "Filtering by a brand shows only that brand's products",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@catalog",
+      "@filter"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)",
+      "The catalog is read from the API at run time: the public site is shared (others add products and change categories) and resets hourly, so lists and counts are not fixed"
+    ],
+    "testData": {
+      "brand": "MightyCraft Hardware; expected count from api.listing({ brand })"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page",
+        "via": "productListPage.open()",
+        "expected": "The product list is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Tick 'MightyCraft Hardware'",
+        "via": "toggleFilter(...)",
+        "expected": "9 cards on one page, no pagination"
+      }
+    ],
+    "expected": [
+      "The brand filter narrows the list"
+    ],
+    "cleanup": null,
+    "openQuestions": [
+      "Product cards do not show the brand, so a shopper cannot see why a product is listed; the test can only count."
+    ]
+  }
+}

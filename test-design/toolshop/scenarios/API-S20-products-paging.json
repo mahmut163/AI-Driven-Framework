@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S20-products-paging",
+    "title": "the product list is paged with the page size of the shop",
+    "story": "api-products",
+    "criterion": "The product list is paged, nine products per page",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@api",
+      "@smoke"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)"
+    ],
+    "testData": {
+      "perPage": "rules.productsPerPage (9)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Read page 1 of the products",
+        "via": "GET products?page=1",
+        "expected": "200; current_page 1, per_page 9, 9 products; last_page = ceil(total / 9)"
+      }
+    ],
+    "expected": [
+      "Paging metadata is consistent"
+    ],
+    "cleanup": null
+  }
+}

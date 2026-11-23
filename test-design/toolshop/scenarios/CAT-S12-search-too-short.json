@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-20T07:24:16+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CAT-S12-search-too-short",
+    "title": "a search term shorter than the minimum is not searched",
+    "story": "catalog",
+    "criterion": "A search term shorter than three characters is not searched",
+    "type": "negative",
+    "priority": "P3",
+    "tags": [
+      "@regression",
+      "@catalog",
+      "@search",
+      "@negative",
+      "@boundary"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)",
+      "The catalog is read from the API at run time: the public site is shared (others add products and change categories) and resets hourly, so lists and counts are not fixed"
+    ],
+    "testData": {
+      "term": "searchTerms.tooShort ('pl')",
+      "rule": "rules.searchMinLength (3)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page",
+        "via": "productListPage.open()",
+        "expected": "The product list is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Type 'pl' and press Search",
+        "via": "search('pl')",
+        "expected": "Nothing happens: no caption, the list is unchanged"
+      }
+    ],
+    "expected": [
+      "Terms under 3 characters are not sent"
+    ],
+    "cleanup": null,
+    "openQuestions": [
+      "Nothing tells the user why: no message about the 3-character minimum (the field is only marked invalid internally)."
+    ]
+  }
+}

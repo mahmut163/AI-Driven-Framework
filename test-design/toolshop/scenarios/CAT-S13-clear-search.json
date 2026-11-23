@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-20T07:24:16+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CAT-S13-clear-search",
+    "title": "clearing the search shows the full product list again",
+    "story": "catalog",
+    "criterion": "Clearing the search shows the full product list again",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@catalog",
+      "@search"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)",
+      "The catalog is read from the API at run time: the public site is shared (others add products and change categories) and resets hourly, so lists and counts are not fixed"
+    ],
+    "testData": {
+      "term": "'pliers'"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page",
+        "via": "productListPage.open()",
+        "expected": "The product list is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Search for 'pliers'",
+        "via": "searchAndWait('pliers')",
+        "expected": "4 results, no pagination"
+      },
+      {
+        "id": 3,
+        "intent": "Click the 'X' next to the search box",
+        "via": "clearSearch()",
+        "expected": "No caption; 9 cards; pagination is back"
+      }
+    ],
+    "expected": [
+      "The search can be undone"
+    ],
+    "cleanup": null
+  }
+}

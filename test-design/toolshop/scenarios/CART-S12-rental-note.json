@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T07:19:23+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CART-S12-rental-note",
+    "title": "a rental in the cart says that its price is per hour",
+    "story": "cart",
+    "criterion": "A rental in the cart says that its price is per hour",
+    "type": "positive",
+    "priority": "P3",
+    "tags": [
+      "@regression",
+      "@cart",
+      "@usability"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)"
+    ],
+    "testData": {
+      "item": "Excavator x1"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Set-up: fill this browser tab's cart through the API with Excavator x1",
+        "via": "seedCart([...])",
+        "expected": "The cart exists; the header counter shows the item count"
+      },
+      {
+        "id": 2,
+        "intent": "Open the cart (/checkout)",
+        "via": "checkoutPage.open()",
+        "expected": "Step 1 'Cart' shows the cart table"
+      },
+      {
+        "id": 3,
+        "intent": "Read under the product name",
+        "via": "rentalNoteOf(name)",
+        "expected": "'Item for rent, price per hour'"
+      }
+    ],
+    "expected": [
+      "Customers see that a rental is charged per hour"
+    ],
+    "cleanup": "Anonymous carts only; nothing to clean",
+    "openQuestions": [
+      "The quantity column then means hours, but its header still says 'Quantity'."
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T07:05:45+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "LOGIN-S19-session-survives-reload",
+    "title": "the session survives a page reload",
+    "story": "login",
+    "criterion": "A logged-in customer stays logged in after reloading the page",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@login",
+      "@session"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {
+      "users": "users.customers"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page and click 'Sign in'",
+        "via": "loginPage.open()",
+        "expected": "The login form is visible"
+      },
+      {
+        "id": 2,
+        "intent": "Log in with a demo account",
+        "via": "loginPage.loginWithAvailableAccount(users.customers)",
+        "expected": "The account page (/account) opens"
+      },
+      {
+        "id": 3,
+        "intent": "Reload the page",
+        "via": "page.reload()",
+        "expected": "Still on /account; the user menu is shown and 'Sign in' is not"
+      }
+    ],
+    "expected": [
+      "A reload does not log the customer out"
+    ],
+    "cleanup": null,
+    "openQuestions": [
+      "The session token lives in localStorage, so it also survives closing the browser and is readable by any script on the page (XSS risk). httpOnly cookies would be safer."
+    ]
+  }
+}

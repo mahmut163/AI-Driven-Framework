@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T12:20:03+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CMP-S06-empty-comparison",
+    "title": "the comparison with nothing selected explains how to add products",
+    "story": "comparison",
+    "criterion": "Opening the comparison with nothing selected explains how to add products",
+    "type": "negative",
+    "priority": "P3",
+    "tags": [
+      "@regression",
+      "@comparison",
+      "@negative"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {},
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open /comparison directly without selecting anything",
+        "via": "comparisonPage.open()",
+        "expected": "'No products selected for comparison. Add products from the overview page.' and a 'Browse Products' link; no table"
+      }
+    ],
+    "expected": [
+      "The empty state guides the user"
+    ],
+    "cleanup": null
+  }
+}

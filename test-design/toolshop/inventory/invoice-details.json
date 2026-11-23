@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "aqd-inventory/v1",
+  "producer": "inventory",
+  "generatedAt": "2026-11-23T07:30:42.906Z",
+  "target": "toolshop",
+  "screen": "invoice-details",
+  "path": "/account/invoices/:id",
+  "items": [
+    {
+      "key": "heading:General Information",
+      "kind": "heading",
+      "level": 3,
+      "text": "General Information"
+    },
+    {
+      "key": "heading:Billing Address",
+      "kind": "heading",
+      "level": 3,
+      "text": "Billing Address"
+    },
+    {
+      "key": "heading:Payment Information",
+      "kind": "heading",
+      "level": 3,
+      "text": "Payment Information"
+    },
+    {
+      "key": "heading:Products",
+      "kind": "heading",
+      "level": 3,
+      "text": "Products"
+    },
+    {
+      "key": "column:Quantity",
+      "kind": "column",
+      "text": "Quantity"
+    },
+    {
+      "key": "column:Product",
+      "kind": "column",
+      "text": "Product"
+    },
+    {
+      "key": "column:Price",
+      "kind": "column",
+      "text": "Price"
+    },
+    {
+      "key": "column:Total",
+      "kind": "column",
+      "text": "Total"
+    },
+    {
+      "key": "field:invoice-number",
+      "kind": "field",
+      "testId": "invoice-number",
+      "type": "text",
+      "label": "Invoice Number"
+    },
+    {
+      "key": "field:invoice-date",
+      "kind": "field",
+      "testId": "invoice-date",
+      "type": "text",
+      "label": "Invoice Date"
+    },
+    {
+      "key": "field:total",
+      "kind": "field",
+      "testId": "total",
+      "type": "text",
+      "label": "Total"
+    },
+    {
+      "key": "field:street",
+      "kind": "field",
+      "testId": "street",
+      "type": "text",
+      "label": "Street"
+    },
+    {
+      "key": "field:postal_code",
+      "kind": "field",
+      "testId": "postal_code",
+      "type": "text",
+      "label": "Postal code"
+    },
+    {
+      "key": "field:city",
+      "kind": "field",
+      "testId": "city",
+      "type": "text",
+      "label": "City"
+    },
+    {
+      "key": "field:state",
+      "kind": "field",
+      "testId": "state",
+      "type": "text",
+      "label": "State"
+    },
+    {
+      "key": "field:country",
+      "kind": "field",
+      "testId": "country",
+      "type": "text",
+      "label": "Country"
+    },
+    {
+      "key": "field:payment-method",
+      "kind": "field",
+      "testId": "payment-method",
+      "type": "text",
+      "label": "Payment Method"
+    },
+    {
+      "key": "button:download-invoice",
+      "kind": "button",
+      "testId": "download-invoice",
+      "text": "Download PDF",
+      "disabled": true
+    }
+  ]
+}

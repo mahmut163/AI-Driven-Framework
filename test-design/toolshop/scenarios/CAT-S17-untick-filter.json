@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-20T07:24:16+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CAT-S17-untick-filter",
+    "title": "unticking a filter shows the full product list again",
+    "story": "catalog",
+    "criterion": "Unticking a filter shows the full product list again",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@catalog",
+      "@filter"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)",
+      "The catalog is read from the API at run time: the public site is shared (others add products and change categories) and resets hourly, so lists and counts are not fixed"
+    ],
+    "testData": {
+      "category": "Pliers"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page",
+        "via": "productListPage.open()",
+        "expected": "The product list is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Tick 'Pliers'",
+        "via": "toggleFilter('Pliers')",
+        "expected": "Only the 5 pliers products"
+      },
+      {
+        "id": 3,
+        "intent": "Untick 'Pliers'",
+        "via": "toggleFilter('Pliers')",
+        "expected": "The same first page as before filtering; pagination is back"
+      }
+    ],
+    "expected": [
+      "Filters can be removed"
+    ],
+    "cleanup": null
+  }
+}

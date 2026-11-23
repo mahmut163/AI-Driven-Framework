@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S27-products-unknown-product",
+    "title": "an unknown product id answers 404",
+    "story": "api-products",
+    "criterion": "An unknown product id answers 404",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@api",
+      "@negative"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)"
+    ],
+    "testData": {
+      "id": "unknownProductId"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Read a product id that does not exist",
+        "via": "GET products/{id}",
+        "expected": "404; 'Requested item not found'"
+      }
+    ],
+    "expected": [
+      "Missing products are reported clearly"
+    ],
+    "cleanup": null
+  }
+}

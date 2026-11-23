@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-20T07:24:16+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CAT-S20-out-of-stock",
+    "title": "out of stock products are marked in the list",
+    "story": "catalog",
+    "criterion": "Out of stock products are marked in the list",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@catalog"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "Expected values come from the API at run time (api.listing): visitors of the shared site add products and change categories, brands and stock"
+    ],
+    "testData": {
+      "products": "an out-of-stock and an in-stock product from api.listing() (inStock), found by search"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page and search for the out-of-stock product",
+        "via": "searchAndWait(name)",
+        "expected": "Its card says 'Out of stock'"
+      },
+      {
+        "id": 2,
+        "intent": "Search for the in-stock product",
+        "via": "searchAndWait(name)",
+        "expected": "Its card has no 'Out of stock' label"
+      }
+    ],
+    "expected": [
+      "Shoppers see availability before opening a product"
+    ],
+    "cleanup": null
+  }
+}

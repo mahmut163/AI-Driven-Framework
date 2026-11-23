@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T12:30:24+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "INV-S11-eco-discount",
+    "title": "mostly eco-friendly products give the labelled eco discount, shown in green",
+    "story": "invoices",
+    "criterion": "More than half eco-friendly items show the 'Eco-Friendly Discount (5%)' row with the amount in green",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@invoices",
+      "@discount",
+      "@visual"
+    ],
+    "preconditions": [
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "A new e2e customer, registered and logged in through the API (fixture signedInCustomer)",
+      "An order of this customer placed through the API (fixture placedOrder: own cart, address AT 1010, billing city/state from the postcode lookup)"
+    ],
+    "testData": {
+      "order": "2 x Safety Goggles (CO2 B) + 1 x Claw Hammer (D) = $60.00",
+      "expected": "eco discount $ 3.00, total $ 57.00, colour rgb(25, 135, 84)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the invoice's details page",
+        "via": "invoicesPage.openDetails(order.id)",
+        "expected": "The invoice is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Read the eco discount row",
+        "via": "labelOf(ecoDiscountField) / toHaveCSS('color')",
+        "expected": "Label 'Eco-Friendly Discount (5%)', $ 3.00 in green; total $ 57.00"
+      }
+    ],
+    "expected": [
+      "The eco discount is visible and marked as a saving"
+    ],
+    "cleanup": "Nothing to delete: the e2e account and its orders stay on the shared demo site until it resets its data"
+  }
+}

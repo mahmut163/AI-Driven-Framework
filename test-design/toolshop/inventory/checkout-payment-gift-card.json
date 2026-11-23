@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "aqd-inventory/v1",
+  "producer": "inventory",
+  "generatedAt": "2026-11-23T07:30:29.161Z",
+  "target": "toolshop",
+  "screen": "checkout-payment-gift-card",
+  "path": "/checkout",
+  "items": [
+    {
+      "key": "heading:Payment",
+      "kind": "heading",
+      "level": 3,
+      "text": "Payment"
+    },
+    {
+      "key": "field:payment-method",
+      "kind": "field",
+      "testId": "payment-method",
+      "type": "select-one",
+      "label": "Payment Method",
+      "options": [
+        "Choose your payment method",
+        "Bank Transfer",
+        "Cash on Delivery",
+        "Credit Card",
+        "Buy Now Pay Later",
+        "Gift Card"
+      ]
+    },
+    {
+      "key": "field:gift_card_number",
+      "kind": "field",
+      "testId": "gift_card_number",
+      "type": "text",
+      "label": "Gift Card Number",
+      "placeholder": "Gift Card Number",
+      "maxLength": 16
+    },
+    {
+      "key": "field:validation_code",
+      "kind": "field",
+      "testId": "validation_code",
+      "type": "text",
+      "label": "Validation Code",
+      "placeholder": "Validation Code",
+      "maxLength": 4
+    },
+    {
+      "key": "button:finish",
+      "kind": "button",
+      "testId": "finish",
+      "text": "Check payment",
+      "disabled": true
+    },
+    {
+      "key": "text:Enter the unique number found on your gift card. This number",
+      "kind": "text",
+      "text": "Enter the unique number found on your gift card. This number is usually located on the back of the card and consists of 16 letters and/or digits."
+    },
+    {
+      "key": "text:The validation code is a security feature found on your gift",
+      "kind": "text",
+      "text": "The validation code is a security feature found on your gift card, often located near the gift card number. Enter this 4-character code exactly as it appears on your card."
+    }
+  ]
+}

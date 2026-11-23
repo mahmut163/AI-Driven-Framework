@@ -1,0 +1,78 @@
+{
+  "_description": "Page registry of practicesoftwaretesting.com (Toolshop). As a remote site it has no 'routes'; triage and self-heal use the real DOM Playwright captured at the moment of failure.",
+  "pages": [
+    {
+      "name": "LoginPage",
+      "file": "ui-tests/toolshop/pages/login.page.ts",
+      "fixture": "loginPage"
+    },
+    {
+      "name": "ProductListPage",
+      "file": "ui-tests/toolshop/pages/product-list.page.ts",
+      "fixture": "productListPage"
+    },
+    {
+      "name": "ProductDetailPage",
+      "file": "ui-tests/toolshop/pages/product-detail.page.ts",
+      "fixture": "productDetailPage"
+    },
+    {
+      "name": "CheckoutPage",
+      "file": "ui-tests/toolshop/pages/checkout.page.ts",
+      "fixture": "checkoutPage"
+    },
+    {
+      "name": "ContactPage",
+      "file": "ui-tests/toolshop/pages/contact.page.ts",
+      "fixture": "contactPage"
+    },
+    {
+      "name": "ComparisonPage",
+      "file": "ui-tests/toolshop/pages/comparison.page.ts",
+      "fixture": "comparisonPage"
+    },
+    {
+      "name": "CategoryPage",
+      "file": "ui-tests/toolshop/pages/category.page.ts",
+      "fixture": "categoryPage"
+    },
+    {
+      "name": "RegisterPage",
+      "file": "ui-tests/toolshop/pages/register.page.ts",
+      "fixture": "registerPage"
+    },
+    {
+      "name": "AccountPage",
+      "file": "ui-tests/toolshop/pages/account.page.ts",
+      "fixture": "accountPage"
+    },
+    {
+      "name": "RentalsPage",
+      "file": "ui-tests/toolshop/pages/rentals.page.ts",
+      "fixture": "rentalsPage"
+    },
+    {
+      "name": "InvoicesPage",
+      "file": "ui-tests/toolshop/pages/invoices.page.ts",
+      "fixture": "invoicesPage"
+    }
+  ],
+  "components": [
+    {
+      "name": "HeaderComponent",
+      "file": "ui-tests/toolshop/components/header.component.ts"
+    },
+    {
+      "name": "ToastComponent",
+      "file": "ui-tests/toolshop/components/toast.component.ts"
+    },
+    {
+      "name": "ChatComponent",
+      "file": "ui-tests/toolshop/components/chat.component.ts"
+    },
+    {
+      "name": "ComparisonBarComponent",
+      "file": "ui-tests/toolshop/components/comparison-bar.component.ts"
+    }
+  ]
+}

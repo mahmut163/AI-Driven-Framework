@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S54-invoices-empty-order",
+    "title": "an order without billing address, payment or cart names every missing field (422)",
+    "story": "api-invoices",
+    "criterion": "An order needs a payment, a billing address and a cart",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@api",
+      "@negative"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)",
+      "A new e2e customer is registered and logged in through the API (fixture `customer`)"
+    ],
+    "testData": {
+      "body": "{}"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Order with an empty body",
+        "via": "POST invoices",
+        "expected": "422; errors for payment_method, payment_details, billing_street, billing_city, billing_country, cart_id"
+      }
+    ],
+    "expected": [
+      "Incomplete orders are refused"
+    ],
+    "cleanup": "Nothing to delete: the e2e customer, cart or order stays on the shared demo site until it resets its data"
+  }
+}

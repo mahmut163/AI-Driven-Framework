@@ -1,0 +1,104 @@
+# GitHub Actions karşılığı. Ana pipeline Jenkinsfile'dır; ikisi aynı aşamaları uygular.
+#
+#   Pull request:  kalite kontrolleri + birim testleri + eval + yerel demoda smoke
+#   Gece:      
+
+
+# GitHub Actions karşılığı. Ana pipeline Jenkinsfile'dır; ikisi aynı aşamaları uygular.
+#
+#   Pull request:  kalite kontrolleri + birim testleri + eval + yerel demoda smoke
+#   Gece:          tüm hedeflerde, tüm tarayıcılarda regresyon
+
+# GitHub Actions karşılığı. Ana pipeline Jenkinsfile'dır; ikisi aynı aşamaları uygular.
+#
+#   Pull request:  kalite kontrolleri + birim testleri + eval + yerel demoda smoke
+#   Gece:          tüm hedeflerde, tüm tarayıcılarda regresyon
+
+# GitHub Actions karşılığı. Ana pipeline Jenkinsfile'dır; ikisi aynı aşamaları uygular.
+#
+#   Pull request:  kalite kontrolleri + birim testleri + eval + yerel demoda smoke
+#   Gece:          tüm hedeflerde, tüm tarayıcılarda regresyon
+
+# GitHub Actions equivalent. The main pipeline is the Jenkinsfile; both run the same stages.
+#
+#   Pull request:  quality checks + unit tests + evals + smoke on the local demo
+#   Nightly:       regression on every target, every browser
+
+# GitHub Actions equivalent. The main pipeline is the Jenkinsfile; both run the same stages.
+#
+#   Pull request:  quality checks + unit tests + evals + smoke on the local demo
+#   Nightly:       regression on every target, every browser
+#
+# Test accounts come from repository secrets with the same names as in .env.example.
+# Everything a run produces is under output/ (config/settings.json -> paths).
+name: ui-tests
+
+on:
+  pull_request:
+  schedule:
+    - cron: '0 21 * * *'   # every night at 00:00 (Istanbul, UTC+3)
+  workflow_dispatch:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '20', cache: npm }
+      - run: npm ci
+      - name: TypeScript, ESLint, Prettier
+        run: npm run check
+      - name: Framework unit tests
+        run: npm run test:framework
+      - name: Scenarios (manual test cases in sync with the tests)
+        run: npm run scenarios:check
+      - name: Agent evals (mock)
+        # Mock-mode agents are deliberately flawed, so below-threshold is expected; we keep the result as a report.
+        run: npm run evals || true
+      - uses: actions/upload-artifact@v4
+        with: { name: eval-results, path: output/eval-results/ }
+
+  ui:
+    needs: checks
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [shopdemo, toolshop]
+    env:
+      QA_TARGET: ${{ matrix.target }}
+      # All browsers nightly, Chromium only on PRs
+      QA_BROWSERS: ${{ github.event_name == 'schedule' && 'chromium,firefox,webkit' || 'chromium' }}
+      SHOPDEMO_USER_EMAIL: ${{ secrets.SHOPDEMO_USER_EMAIL }}
+      SHOPDEMO_USER_PASSWORD: ${{ secrets.SHOPDEMO_USER_PASSWORD }}
+      TOOLSHOP_CUSTOMER_EMAIL: ${{ secrets.TOOLSHOP_CUSTOMER_EMAIL }}
+      TOOLSHOP_CUSTOMER_PASSWORD: ${{ secrets.TOOLSHOP_CUSTOMER_PASSWORD }}
+      TOOLSHOP_CUSTOMER_NAME: ${{ secrets.TOOLSHOP_CUSTOMER_NAME }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '20', cache: npm }
+      - run: npm ci
+      - name: Environment precheck
+        run: python -m qa_agents.cli.precheck --target ${{ matrix.target }}
+      - run: npx playwright install --with-deps
+      - name: Tests
+        run: npx playwright test --grep ${{ github.event_name == 'schedule' && '@regression' || '@smoke' }}
+      - name: Flaky / trend metrics
+        if: always()
+        run: python -m qa_agents.cli.metrics --target ${{ matrix.target }} || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: report-${{ matrix.target }}
+          path: |
+            output/playwright-report/${{ matrix.target }}/
+            output/reports/junit-${{ matrix.target }}.xml
+            output/reports/runs/${{ matrix.target }}/
+            output/reports/metrics_${{ matrix.target }}.*
+            output/test-results/${{ matrix.target }}/

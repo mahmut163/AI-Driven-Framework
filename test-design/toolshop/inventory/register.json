@@ -1,0 +1,151 @@
+{
+  "schemaVersion": "aqd-inventory/v1",
+  "producer": "inventory",
+  "generatedAt": "2026-11-23T07:30:11.177Z",
+  "target": "toolshop",
+  "screen": "register",
+  "path": "/auth/register",
+  "items": [
+    {
+      "key": "heading:Customer registration",
+      "kind": "heading",
+      "level": 3,
+      "text": "Customer registration"
+    },
+    {
+      "key": "field:first-name",
+      "kind": "field",
+      "testId": "first-name",
+      "type": "text",
+      "label": "First name",
+      "placeholder": "First name *",
+      "required": true
+    },
+    {
+      "key": "field:last-name",
+      "kind": "field",
+      "testId": "last-name",
+      "type": "text",
+      "label": "Last name",
+      "placeholder": "Your last name *",
+      "required": true
+    },
+    {
+      "key": "field:dob",
+      "kind": "field",
+      "testId": "dob",
+      "type": "text",
+      "label": "Date of Birth *",
+      "placeholder": "YYYY-MM-DD",
+      "required": true
+    },
+    {
+      "key": "field:country",
+      "kind": "field",
+      "testId": "country",
+      "type": "select-one",
+      "label": "Country",
+      "required": true,
+      "optionCount": 249
+    },
+    {
+      "key": "field:postal_code",
+      "kind": "field",
+      "testId": "postal_code",
+      "type": "text",
+      "label": "Postal code",
+      "placeholder": "Your Postcode *",
+      "required": true
+    },
+    {
+      "key": "field:house_number",
+      "kind": "field",
+      "testId": "house_number",
+      "type": "text",
+      "label": "House number",
+      "placeholder": "e.g. 42 *",
+      "required": true
+    },
+    {
+      "key": "field:street",
+      "kind": "field",
+      "testId": "street",
+      "type": "text",
+      "label": "Street",
+      "placeholder": "Your Street *",
+      "required": true
+    },
+    {
+      "key": "field:city",
+      "kind": "field",
+      "testId": "city",
+      "type": "text",
+      "label": "City",
+      "placeholder": "Your City *",
+      "required": true
+    },
+    {
+      "key": "field:state",
+      "kind": "field",
+      "testId": "state",
+      "type": "text",
+      "label": "State",
+      "placeholder": "Your State *",
+      "required": true
+    },
+    {
+      "key": "field:phone",
+      "kind": "field",
+      "testId": "phone",
+      "type": "text",
+      "label": "Phone",
+      "placeholder": "Your phone *",
+      "required": true
+    },
+    {
+      "key": "field:email",
+      "kind": "field",
+      "testId": "email",
+      "type": "text",
+      "label": "Email address",
+      "placeholder": "Your email *",
+      "required": true
+    },
+    {
+      "key": "field:password",
+      "kind": "field",
+      "testId": "password",
+      "type": "password",
+      "label": "Password",
+      "placeholder": "Your password"
+    },
+    {
+      "key": "button:unnamed button.btn.btn-outline-secondary",
+      "kind": "button",
+      "unnamed": true
+    },
+    {
+      "key": "button:register-submit",
+      "kind": "button",
+      "testId": "register-submit",
+      "text": "Register"
+    },
+    {
+      "key": "text:postcode-lookup-hint",
+      "kind": "text",
+      "testId": "postcode-lookup-hint",
+      "text": "Choose your country and enter the postal code and house number. Street, city and state will be filled in automatically."
+    },
+    {
+      "key": "text:Your password must: Be at least 8 characters long Contain bo",
+      "kind": "text",
+      "text": "Your password must: Be at least 8 characters long Contain both uppercase and lowercase letters Include at least one number Have at least one special symbol (e.g., @, #, $, etc.)"
+    },
+    {
+      "key": "element:register-form",
+      "kind": "element",
+      "testId": "register-form",
+      "tag": "form"
+    }
+  ]
+}

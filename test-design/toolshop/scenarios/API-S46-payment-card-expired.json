@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S46-payment-card-expired",
+    "title": "a credit card that expired last month is refused (422)",
+    "story": "api-payment",
+    "criterion": "An expired card is refused",
+    "type": "negative",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@api",
+      "@negative",
+      "@boundary"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)"
+    ],
+    "testData": {
+      "expiry": "cardExpiry(-1)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Check a card that expired last month",
+        "via": "POST payment/check",
+        "expected": "422; 'The payment details.expiration date field must be a date after today.'"
+      }
+    ],
+    "expected": [
+      "Expired cards cannot pay"
+    ],
+    "cleanup": null
+  }
+}

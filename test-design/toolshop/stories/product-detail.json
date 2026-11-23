@@ -1,0 +1,15 @@
+{
+  "story": "As a customer I want to see everything about a product and choose a quantity before buying, and be stopped when the product cannot be bought.",
+  "suite": "Product detail",
+  "acceptance_criteria": [
+    "The product page shows the name, price, description, category, brand, image and CO2 rating",
+    "The specifications table lists every specification with its value and unit",
+    "The quantity buttons increase and decrease by one and never go below 1",
+    "A typed quantity outside 1-99 is corrected to the nearest limit",
+    "An out of stock product shows the label and cannot be added to the cart",
+    "A visitor who is not logged in cannot add a product to favourites",
+    "Related products are other products of the same category and open their own page",
+    "An unknown product address shows no product and nothing to buy"
+  ],
+  "target_file": "ui-tests/toolshop/specs/product-detail.spec.ts"
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "aqd-inventory/v1",
+  "producer": "inventory",
+  "generatedAt": "2026-11-23T07:30:28.597Z",
+  "target": "toolshop",
+  "screen": "checkout-payment",
+  "path": "/checkout",
+  "items": [
+    {
+      "key": "heading:Payment",
+      "kind": "heading",
+      "level": 3,
+      "text": "Payment"
+    },
+    {
+      "key": "field:payment-method",
+      "kind": "field",
+      "testId": "payment-method",
+      "type": "select-one",
+      "label": "Payment Method",
+      "options": [
+        "Choose your payment method",
+        "Bank Transfer",
+        "Cash on Delivery",
+        "Credit Card",
+        "Buy Now Pay Later",
+        "Gift Card"
+      ]
+    },
+    {
+      "key": "button:finish",
+      "kind": "button",
+      "testId": "finish",
+      "text": "Check payment",
+      "disabled": true
+    }
+  ]
+}

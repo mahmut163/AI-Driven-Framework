@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-20T08:53:53+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CART-S17-unit-price",
+    "title": "each cart line shows the unit price and the line total is unit price times quantity",
+    "story": "cart",
+    "criterion": "Each cart line shows the unit price, and the line total is the unit price times the quantity",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@cart",
+      "@money"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "The cart is filled through the API (seedCart); prices are today's prices from the API (liveProducts)"
+    ],
+    "testData": {
+      "cart": "3 x Claw Hammer + 2 x Safety Goggles"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the cart",
+        "via": "checkoutPage.open()",
+        "expected": "The cart step is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Read each line's Price and Total",
+        "via": "unitPriceOf / linePriceOf",
+        "expected": "Price = today's product price; Total = price x quantity"
+      }
+    ],
+    "expected": [
+      "The unit price the customer sees is the shop's price"
+    ],
+    "cleanup": "Nothing to delete: an anonymous cart without an order"
+  }
+}

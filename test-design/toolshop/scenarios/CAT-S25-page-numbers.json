@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-23T06:03:14+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CAT-S25-page-numbers",
+    "title": "a page number opens that page and the arrows stop at the first and the last page",
+    "story": "catalog",
+    "criterion": "A page number opens that page, the last page fits the product count, and the arrows do nothing at the first and the last page",
+    "type": "positive",
+    "priority": "P3",
+    "tags": [
+      "@regression",
+      "@catalog",
+      "@boundary"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "Expected values come from the API at run time (api.listing): visitors of the shared site add products and change categories, brands and stock"
+    ],
+    "testData": {
+      "pages": "ceil(api.listing().length / 9)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page",
+        "via": "productListPage.open()",
+        "expected": "The first page of products"
+      },
+      {
+        "id": 2,
+        "intent": "Count the page numbers",
+        "via": "pageNumberButtons",
+        "expected": "As many as the products need"
+      },
+      {
+        "id": 3,
+        "intent": "Look at « on page 1",
+        "via": "previousPageItem",
+        "expected": "Switched off (its list item is 'disabled')"
+      },
+      {
+        "id": 4,
+        "intent": "Press the last page number",
+        "via": "goToPage(last)",
+        "expected": "That page is current; it holds the remaining products"
+      },
+      {
+        "id": 5,
+        "intent": "Look at » on the last page",
+        "via": "nextPageItem",
+        "expected": "Switched off"
+      }
+    ],
+    "expected": [
+      "Every product can be reached, and the arrows never lead off the list"
+    ],
+    "cleanup": null,
+    "openQuestions": [
+      "First run (2026-11-23): a click on « at page 1 is taken by the disabled list item, so the arrow cannot be used; the test checks that it is switched off instead of clicking it.",
+      "Accessibility note: the switched-off arrow buttons have no disabled or aria-disabled state, so a screen reader still announces them as active buttons."
+    ]
+  }
+}

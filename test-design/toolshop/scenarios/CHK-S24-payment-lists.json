@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-20T10:31:40+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CHK-S24-payment-lists",
+    "title": "the payment list offers the five methods and buy now pay later offers 3, 6, 9 and 12 instalments",
+    "story": "checkout",
+    "criterion": "The payment list offers exactly the five payment methods, and buy now pay later offers 3, 6, 9 and 12 instalments",
+    "type": "positive",
+    "priority": "P3",
+    "tags": [
+      "@regression",
+      "@checkout"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "The cart is filled through the API (seedCart: 1 x Claw Hammer)",
+      "A new e2e customer, registered and logged in through the API (fixture signedInCustomer)"
+    ],
+    "testData": {
+      "methods": "paymentMethodList",
+      "instalments": "instalments (3, 6, 9, 12)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Go to the payment step",
+        "via": "goToPaymentAs()",
+        "expected": "The payment form"
+      },
+      {
+        "id": 2,
+        "intent": "Read the payment method list",
+        "via": "paymentMethodOptions",
+        "expected": "Bank Transfer, Cash on Delivery, Credit Card, Buy Now Pay Later, Gift Card"
+      },
+      {
+        "id": 3,
+        "intent": "Choose Buy Now Pay Later and read the instalment list",
+        "via": "instalmentOptions",
+        "expected": "3, 6, 9 and 12 Monthly Installments"
+      }
+    ],
+    "expected": [
+      "Every payment option the shop offers is there, and nothing else"
+    ],
+    "cleanup": "Creates a real e2e customer account through the API on the shared demo site; the site has no account deletion and resets its data periodically"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S50-payment-unknown-method",
+    "title": "an unknown payment method is refused (422)",
+    "story": "api-payment",
+    "criterion": "Only the shop's five payment methods are accepted",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@api",
+      "@negative",
+      "@known-bug"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)"
+    ],
+    "testData": {
+      "method": "'e2e-unknown-method'"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Check a payment with a method the shop does not have",
+        "via": "POST payment/check",
+        "expected": "422"
+      }
+    ],
+    "expected": [
+      "Unknown methods are refused"
+    ],
+    "cleanup": null,
+    "openQuestions": [
+      "Known bug (new, found by this test): the API answers 200 'Payment was successful' for any unknown method (PaymentController has no else branch). POST invoices does check the list. The test is marked test.fail until it is fixed."
+    ]
+  }
+}

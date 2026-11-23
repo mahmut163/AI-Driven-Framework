@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-20T08:26:40+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "LOGIN-S21-page-texts",
+    "title": "the login page shows its heading, field labels, button text and Google sign-in",
+    "story": "login",
+    "criterion": "The login page shows its heading, the field labels, the login button text and the Google sign-in button",
+    "type": "positive",
+    "priority": "P3",
+    "tags": [
+      "@regression",
+      "@login",
+      "@ui-text"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {
+      "texts": "messages.login (pageTitle, emailLabel, passwordLabel, loginButton, googleButton)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page and click 'Sign in'",
+        "via": "loginPage.open()",
+        "expected": "The login form is visible"
+      },
+      {
+        "id": 2,
+        "intent": "Read the heading",
+        "via": "loginPage.heading",
+        "expected": "'Login'"
+      },
+      {
+        "id": 3,
+        "intent": "Read the accessible name of each field",
+        "via": "emailInput / passwordInput toHaveAccessibleName",
+        "expected": "'Email address *' and 'Password *': each label belongs to its field"
+      },
+      {
+        "id": 4,
+        "intent": "Read the login button and the Google button",
+        "via": "loginButton value / getByRole('button', {name})",
+        "expected": "'Login'; 'Sign in with Google' is visible"
+      }
+    ],
+    "expected": [
+      "The visitor (and a screen reader) can tell what each field is for"
+    ],
+    "cleanup": null
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "aqd-inventory/v1",
+  "producer": "inventory",
+  "generatedAt": "2026-11-23T07:30:12.573Z",
+  "target": "toolshop",
+  "screen": "contact",
+  "path": "/contact",
+  "items": [
+    {
+      "key": "heading:Contact",
+      "kind": "heading",
+      "level": 3,
+      "text": "Contact"
+    },
+    {
+      "key": "field:first-name",
+      "kind": "field",
+      "testId": "first-name",
+      "type": "text",
+      "label": "First name",
+      "placeholder": "Your first name *"
+    },
+    {
+      "key": "field:last-name",
+      "kind": "field",
+      "testId": "last-name",
+      "type": "text",
+      "label": "Last name",
+      "placeholder": "Your last name *"
+    },
+    {
+      "key": "field:email",
+      "kind": "field",
+      "testId": "email",
+      "type": "email",
+      "label": "Email address",
+      "placeholder": "Your email *"
+    },
+    {
+      "key": "field:subject",
+      "kind": "field",
+      "testId": "subject",
+      "type": "select-one",
+      "label": "Subject",
+      "options": [
+        "Select a subject *",
+        "Customer service",
+        "Webmaster",
+        "Return",
+        "Payments",
+        "Warranty",
+        "Status of my order"
+      ]
+    },
+    {
+      "key": "field:message",
+      "kind": "field",
+      "testId": "message",
+      "type": "textarea",
+      "label": "Message *"
+    },
+    {
+      "key": "field:attachment",
+      "kind": "field",
+      "testId": "attachment",
+      "type": "file",
+      "label": "Attachment"
+    },
+    {
+      "key": "button:contact-submit",
+      "kind": "button",
+      "testId": "contact-submit",
+      "text": "Send"
+    },
+    {
+      "key": "text:Only files with the txt extension are allowed, and files mus",
+      "kind": "text",
+      "text": "Only files with the txt extension are allowed, and files must be 0kb."
+    }
+  ]
+}

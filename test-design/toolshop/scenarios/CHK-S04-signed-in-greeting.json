@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T07:19:23+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CHK-S04-signed-in-greeting",
+    "title": "a signed-in customer is greeted by name and goes straight to the address",
+    "story": "checkout",
+    "criterion": "A signed-in customer is greeted by name at the sign-in step and can go straight on",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@checkout"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "Set-up through the API (not the subject of the test): a new e2e customer is registered and logged in (signedInCustomer); orders go to this account, never to a shared demo account"
+    ],
+    "testData": {
+      "customer": "signedInCustomer"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Set-up: fill this browser tab's cart through the API with Claw Hammer x1",
+        "via": "seedCart([...])",
+        "expected": "The cart exists; the header counter shows the item count"
+      },
+      {
+        "id": 2,
+        "intent": "Open the cart (/checkout)",
+        "via": "checkoutPage.open()",
+        "expected": "Step 1 'Cart' shows the cart table"
+      },
+      {
+        "id": 3,
+        "intent": "Click 'Proceed to checkout'",
+        "via": "proceedToSignIn()",
+        "expected": "'Hello e2e Reg..., you are already logged in. You can proceed to checkout.'"
+      },
+      {
+        "id": 4,
+        "intent": "Click 'Proceed to checkout' again",
+        "via": "proceedToAddress()",
+        "expected": "The billing address form is shown"
+      }
+    ],
+    "expected": [
+      "Logged-in customers skip the sign-in"
+    ],
+    "cleanup": "Creates an e2e customer through the API; no order"
+  }
+}

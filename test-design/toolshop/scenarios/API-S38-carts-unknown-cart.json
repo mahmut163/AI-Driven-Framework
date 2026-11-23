@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S38-carts-unknown-cart",
+    "title": "an unknown cart answers 404",
+    "story": "api-carts",
+    "criterion": "An unknown cart answers 404",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@api",
+      "@negative"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)"
+    ],
+    "testData": {
+      "cart id": "an id that does not exist"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Read an unknown cart",
+        "via": "GET carts/{id}",
+        "expected": "404"
+      },
+      {
+        "id": 2,
+        "intent": "Add a product to it",
+        "via": "POST carts/{id}",
+        "expected": "404; 'Cart not found'"
+      }
+    ],
+    "expected": [
+      "Missing carts are reported clearly"
+    ],
+    "cleanup": "Nothing to delete: the e2e customer, cart or order stays on the shared demo site until it resets its data",
+    "openQuestions": [
+      "The two endpoints word it differently: 'Requested item not found' (GET) and 'Cart not found' (POST)."
+    ]
+  }
+}

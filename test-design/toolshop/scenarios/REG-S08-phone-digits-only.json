@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T13:13:40+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "REG-S08-phone-digits-only",
+    "title": "a phone number with letters is rejected",
+    "story": "registration",
+    "criterion": "A phone number with letters is rejected",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@registration",
+      "@negative",
+      "@validation"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {
+      "phone": "invalidRegistrationValues.phone ('abc123')"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the registration page",
+        "via": "registerPage.open()",
+        "expected": "The registration form with 12 fields is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Fill in a valid registration with phone 'abc123' and press Register",
+        "via": "registerPage.register(buildRegistration({ phone }))",
+        "expected": "'Only numbers are allowed.' under the phone field"
+      },
+      {
+        "id": 3,
+        "intent": "Check where the user is",
+        "via": "page URL",
+        "expected": "Still on /auth/register; no account is created"
+      }
+    ],
+    "expected": [
+      "Phone accepts digits only"
+    ],
+    "cleanup": "Rejected before an account exists; nothing to clean",
+    "openQuestions": [
+      "International numbers ('+43 ...') contain '+' and spaces and are rejected by the digits-only rule. Intended?"
+    ]
+  }
+}

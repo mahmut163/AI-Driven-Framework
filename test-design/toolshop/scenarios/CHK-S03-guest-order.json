@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T07:19:23+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CHK-S03-guest-order",
+    "title": "a guest can place a cash-on-delivery order",
+    "story": "checkout",
+    "criterion": "A guest can place a cash-on-delivery order and gets an invoice number",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@checkout",
+      "@smoke"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)"
+    ],
+    "testData": {
+      "guest": "buildGuest() (e2e-guest-<time>@example.com)",
+      "address": "buildAddress() (Austria 1010, house 1)",
+      "payment": "Cash on Delivery"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Set-up: fill this browser tab's cart through the API with Claw Hammer x1",
+        "via": "seedCart([...])",
+        "expected": "The cart exists; the header counter shows the item count"
+      },
+      {
+        "id": 2,
+        "intent": "Open the cart (/checkout)",
+        "via": "checkoutPage.open()",
+        "expected": "Step 1 'Cart' shows the cart table"
+      },
+      {
+        "id": 3,
+        "intent": "Proceed and continue as guest with an e2e email and name",
+        "via": "continueAsGuest(guest)",
+        "expected": "'Continuing as guest: e2e Guest... (e2e-guest-...@example.com)'"
+      },
+      {
+        "id": 4,
+        "intent": "Proceed, enter the address",
+        "via": "proceedAsGuestButton / enterAddress(buildAddress())",
+        "expected": "Step 4 'Payment'"
+      },
+      {
+        "id": 5,
+        "intent": "Pay with Cash on Delivery: 'Check payment', then 'Confirm'",
+        "via": "payWith(paymentMethods.cashOnDelivery)",
+        "expected": "'Thanks for your order! Your invoice number is INV-...'"
+      }
+    ],
+    "expected": [
+      "Buying without an account works end to end"
+    ],
+    "cleanup": "Places a real guest order with an e2e email address"
+  }
+}

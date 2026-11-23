@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-23T06:03:14+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CAT-S28-price-handle-names",
+    "title": "the price range handles are named for screen readers",
+    "story": "catalog",
+    "criterion": "The two price handles are named for screen readers",
+    "type": "negative",
+    "priority": "P3",
+    "tags": [
+      "@regression",
+      "@catalog",
+      "@accessibility",
+      "@known-bug"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "Expected values come from the API at run time (api.listing): visitors of the shared site add products and change categories, brands and stock"
+    ],
+    "testData": {},
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page",
+        "via": "productListPage.open()",
+        "expected": "The first page of products"
+      },
+      {
+        "id": 2,
+        "intent": "Read the accessible names of both handles",
+        "via": "toHaveAccessibleName",
+        "expected": "Each name says which price it sets"
+      }
+    ],
+    "expected": [
+      "A screen-reader user knows which handle sets which price"
+    ],
+    "cleanup": null,
+    "openQuestions": [
+      "Known bug (checked on 2026-11-23): the names are 'ngx-slider' and 'ngx-slider-max'. Marked test.fail until fixed."
+    ]
+  }
+}

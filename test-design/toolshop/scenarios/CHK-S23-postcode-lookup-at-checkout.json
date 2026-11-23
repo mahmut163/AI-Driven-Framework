@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-20T10:31:40+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CHK-S23-postcode-lookup-at-checkout",
+    "title": "the postcode lookup at the checkout fills what the lookup API returns and explains a refused postcode",
+    "story": "checkout",
+    "criterion": "The postcode lookup at the checkout fills the values the lookup api returns and shows the message for a refused postcode",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@checkout",
+      "@integration"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "The cart is filled through the API (seedCart: 1 x Claw Hammer)",
+      "A new e2e customer, registered and logged in through the API (fixture signedInCustomer)"
+    ],
+    "testData": {
+      "address": "buildAddress() (AT 1010, 1)",
+      "oracle": "api.postcodeLookup(...)",
+      "refused": "postcodeOfWrongFormat '99999' (5 digits for Austria)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Ask the lookup API for the postcode",
+        "via": "api.postcodeLookup",
+        "expected": "A street, city and state"
+      },
+      {
+        "id": 2,
+        "intent": "Go to the address step and type country, postcode and house number",
+        "via": "fillAddress()",
+        "expected": "Street, city and state are the lookup's values"
+      },
+      {
+        "id": 3,
+        "intent": "Type a 5-digit Austrian postcode",
+        "via": "postalCodeInput.fill",
+        "expected": "The lookup error box shows 'The postal code format is not valid for the selected country.'"
+      }
+    ],
+    "expected": [
+      "The customer gets the right address, or is told why not"
+    ],
+    "cleanup": "Creates a real e2e customer account through the API on the shared demo site; the site has no account deletion and resets its data periodically",
+    "openQuestions": [
+      "The lookup error box text is taken from the API's 422 answer (checked 2026-11-20); its display on the page is seen in the first run."
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+ "story": "As a shopper I want to check out as a customer or as a guest, give my billing address and pay with the method I prefer, and be told exactly what is wrong when the payment is not accepted.",
+ "suite": "Checkout",
+ "acceptance_criteria": [
+  "A visitor who is not logged in must sign in or continue as guest at the sign-in step",
+  "The guest form shows a required error for every field",
+  "A guest can place a cash-on-delivery order and gets an invoice number",
+  "A signed-in customer is greeted by name at the sign-in step and can go straight on",
+  "The address step cannot continue while a required address field is empty",
+  "The order cannot be placed before a payment method is chosen",
+  "Bank transfer with valid details places the order",
+  "Bank transfer details in the wrong format are refused field by field",
+  "Credit card with valid details places the order",
+  "Credit card details in the wrong format are refused field by field",
+  "A credit card that expired last month is refused",
+  "A credit card that expires this month is accepted",
+  "Empty credit card fields are named in the error message",
+  "Gift card with valid details places the order",
+  "Gift card details in the wrong format are refused field by field",
+  "Buy now pay later cannot be confirmed without choosing the instalments",
+  "Buy now pay later with instalments places the order",
+  "After an order the cart is empty",
+  "A customer who signs in on the checkout's sign in tab is greeted by name and finds the account's address filled in",
+  "A wrong password on the sign in tab of the checkout shows the invalid email or password error",
+  "A guest email in the wrong format is refused with the email format error",
+  "The address step cannot continue while any one of the typed address fields is empty",
+  "The postcode lookup at the checkout fills the values the lookup api returns and shows the message for a refused postcode",
+  "The payment list offers exactly the five payment methods, and buy now pay later offers 3, 6, 9 and 12 instalments",
+  "A card payment cannot continue without the card holder name"
+ ],
+ "target_file": "ui-tests/toolshop/specs/checkout.spec.ts"
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T12:30:24+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "INV-S09-product-lines",
+    "title": "each product line shows quantity, unit price and line total under the column headings",
+    "story": "invoices",
+    "criterion": "Each product line shows the quantity, unit price and line total",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@invoices"
+    ],
+    "preconditions": [
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "A new e2e customer, registered and logged in through the API (fixture signedInCustomer)",
+      "An order of this customer placed through the API (fixture placedOrder: own cart, address AT 1010, billing city/state from the postcode lookup)"
+    ],
+    "testData": {
+      "order": "3 x Claw Hammer ($11.48) + 1 x Combination Pliers ($14.15)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the invoice's details page",
+        "via": "invoicesPage.openDetails(order.id)",
+        "expected": "The invoice is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Read the Products table",
+        "via": "productColumnHeadings / lineCell(...)",
+        "expected": "Columns Quantity, Product, Price, Total; hammer 3 x $11.48 = $34.44; pliers 1 x $14.15"
+      }
+    ],
+    "expected": [
+      "Every line is billed correctly"
+    ],
+    "cleanup": "Nothing to delete: the e2e account and its orders stay on the shared demo site until it resets its data"
+  }
+}

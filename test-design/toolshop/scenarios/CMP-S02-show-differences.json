@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T12:20:03+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CMP-S02-show-differences",
+    "title": "show differences only hides the specifications the products share",
+    "story": "comparison",
+    "criterion": "Show differences only hides the specifications the products share",
+    "type": "positive",
+    "priority": "P3",
+    "tags": [
+      "@regression",
+      "@comparison"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {
+      "same": "comparedPliers.sameSpecifications",
+      "different": "comparedPliers.differentSpecifications"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open Combination Pliers and press Compare, then open Long Nose Pliers and press Compare",
+        "via": "selectForComparison(productListPage, productDetailPage, [...])",
+        "expected": "The comparison bar shows '2 product(s) selected'"
+      },
+      {
+        "id": 2,
+        "intent": "Press 'Compare Now'",
+        "via": "productDetailPage.comparisonBar.compareNow()",
+        "expected": "The comparison page (/comparison) opens"
+      },
+      {
+        "id": 3,
+        "intent": "Tick 'Show differences only'",
+        "via": "comparisonPage.showDifferencesOnly.check()",
+        "expected": "Handle Material, Material and Warranty rows disappear; Length and Weight stay"
+      }
+    ],
+    "expected": [
+      "Equal specifications can be hidden"
+    ],
+    "cleanup": "The selection lives in the browser session; it is discarded with it",
+    "openQuestions": [
+      "Only specification rows are filtered: Category, CO2 Rating and Eco-Friendly stay visible even when equal (seen during exploration). Intended?"
+    ]
+  }
+}

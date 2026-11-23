@@ -1,0 +1,11 @@
+{
+  "story": "As a customer I want to search for products, add them to my cart and pay to place an order.",
+  "acceptance_criteria": [
+    "Searching lists only products whose name contains the search term, with their prices",
+    "Adding a product to the cart shows a notification and the cart counter shows the added quantity",
+    "In the cart the line total is the unit price times the quantity",
+    "Thor Hammer cannot be added to the cart more than once and the rule message appears",
+    "After entering an address and choosing cash on delivery, the completed order shows an invoice number"
+  ],
+  "target_file": "ui-tests/toolshop/specs/purchase.spec.ts"
+}

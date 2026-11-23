@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S33-carts-quantity-max",
+    "title": "a quantity above the maximum is refused with 422",
+    "story": "api-carts",
+    "criterion": "The quantity must not be greater than 99",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@api",
+      "@negative",
+      "@boundary"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)",
+      "A new empty cart is created through the API (setup.createCart())"
+    ],
+    "testData": {
+      "quantity": "rules.maxQuantity + 1 (100)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Add a product with quantity 100",
+        "via": "POST carts/{id}",
+        "expected": "422; 'The quantity field must not be greater than 99.'"
+      }
+    ],
+    "expected": [
+      "Quantities over 99 are refused"
+    ],
+    "cleanup": "Nothing to delete: the e2e customer, cart or order stays on the shared demo site until it resets its data"
+  }
+}

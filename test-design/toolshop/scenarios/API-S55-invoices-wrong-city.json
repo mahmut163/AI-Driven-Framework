@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S55-invoices-wrong-city",
+    "title": "a city that does not belong to the postcode is refused (422)",
+    "story": "api-invoices",
+    "criterion": "The billing city must belong to the postcode",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@api",
+      "@negative"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)",
+      "A new e2e customer is registered and logged in through the API (fixture `customer`)",
+      "A new empty cart"
+    ],
+    "testData": {
+      "city": "'e2e-not-this-city'"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Order with a city that does not match the postcode",
+        "via": "POST invoices",
+        "expected": "422; error for billing_country (address does not match)"
+      }
+    ],
+    "expected": [
+      "Billing addresses are checked"
+    ],
+    "cleanup": "Nothing to delete: the e2e customer, cart or order stays on the shared demo site until it resets its data"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T11:54:39+00:00",
+  "target": "shopdemo",
+  "scenario": {
+    "id": "SHOP-S09-place-order",
+    "title": "order number and total appear after checkout",
+    "story": "purchase",
+    "criterion": "After entering payment details and placing the order, the order number and the correct total appear",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@smoke",
+      "@checkout"
+    ],
+    "preconditions": [
+      "Standard user is logged in (session saved by setup/auth.setup.ts)",
+      "The cart is empty"
+    ],
+    "testData": {
+      "product": "products.smartwatch",
+      "payment": "buildCheckoutDetails() (test card 4111 1111 1111 1111)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the smartwatch product and add 1 to the cart",
+        "via": "productListPage.openProduct(...), productDetailPage.addToCart(1)",
+        "expected": "The cart counter shows 1"
+      },
+      {
+        "id": 2,
+        "intent": "Open the cart and proceed to checkout",
+        "via": "header.openCart(), cartPage.proceedToCheckout()",
+        "expected": "The checkout form opens"
+      },
+      {
+        "id": 3,
+        "intent": "Fill in the payment details and place the order",
+        "via": "checkoutPage.placeOrder(buildCheckoutDetails())",
+        "expected": "The order confirmation page opens"
+      },
+      {
+        "id": 4,
+        "intent": "Check the confirmation",
+        "via": "orderPage.orderNumber, orderPage.orderTotal",
+        "expected": "Order number matches SD-NNNNNN (rules.orderNumberPattern); total is 2.500 TL"
+      }
+    ],
+    "expected": [
+      "An order can be placed end to end and is confirmed with a number and the correct total"
+    ],
+    "cleanup": "Orders live in browser storage; nothing to clean"
+  }
+}

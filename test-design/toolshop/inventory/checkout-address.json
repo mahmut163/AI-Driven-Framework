@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "aqd-inventory/v1",
+  "producer": "inventory",
+  "generatedAt": "2026-11-23T07:30:28.053Z",
+  "target": "toolshop",
+  "screen": "checkout-address",
+  "path": "/checkout",
+  "items": [
+    {
+      "key": "heading:Billing Address",
+      "kind": "heading",
+      "level": 3,
+      "text": "Billing Address"
+    },
+    {
+      "key": "field:country",
+      "kind": "field",
+      "testId": "country",
+      "type": "select-one",
+      "label": "Country",
+      "optionCount": 249
+    },
+    {
+      "key": "field:postal_code",
+      "kind": "field",
+      "testId": "postal_code",
+      "type": "text",
+      "label": "Postal code",
+      "placeholder": "Your Postcode *"
+    },
+    {
+      "key": "field:house_number",
+      "kind": "field",
+      "testId": "house_number",
+      "type": "text",
+      "label": "House number",
+      "placeholder": "e.g. 42 *"
+    },
+    {
+      "key": "field:street",
+      "kind": "field",
+      "testId": "street",
+      "type": "text",
+      "label": "Street",
+      "placeholder": "Your Street *"
+    },
+    {
+      "key": "field:city",
+      "kind": "field",
+      "testId": "city",
+      "type": "text",
+      "label": "City",
+      "placeholder": "Your City *"
+    },
+    {
+      "key": "field:state",
+      "kind": "field",
+      "testId": "state",
+      "type": "text",
+      "label": "State",
+      "placeholder": "State *"
+    },
+    {
+      "key": "button:proceed-3",
+      "kind": "button",
+      "testId": "proceed-3",
+      "text": "Proceed to checkout"
+    },
+    {
+      "key": "text:postcode-lookup-hint",
+      "kind": "text",
+      "testId": "postcode-lookup-hint",
+      "text": "Enter country, postal code and house number. We will fill in the rest automatically."
+    }
+  ]
+}

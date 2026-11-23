@@ -1,0 +1,15 @@
+{
+  "story": "As an API client I want the payment details of every payment method checked before an order is placed.",
+  "suite": "Payment check (API)",
+  "acceptance_criteria": [
+    "Valid details of every payment method are accepted",
+    "Bank details in the wrong format are refused field by field",
+    "A credit card needs number, expiry, CVV and holder",
+    "An expired card is refused",
+    "A card is valid until the end of its expiry month",
+    "Buy now pay later needs the number of instalments",
+    "A gift card number in the wrong format is refused",
+    "Only the shop's five payment methods are accepted"
+  ],
+  "target_file": "api-tests/toolshop/specs/payment.spec.ts"
+}

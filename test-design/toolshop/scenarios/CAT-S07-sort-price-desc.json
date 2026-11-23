@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-20T07:24:16+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CAT-S07-sort-price-desc",
+    "title": "sorting by price high to low orders the prices descending",
+    "story": "catalog",
+    "criterion": "Sorting by price high to low orders the prices descending",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@catalog",
+      "@sorting"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)",
+      "The catalog is read from the API at run time: the public site is shared (others add products and change categories) and resets hourly, so lists and counts are not fixed"
+    ],
+    "testData": {
+      "sort": "Price (High - Low)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page",
+        "via": "productListPage.open()",
+        "expected": "The product list is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Choose 'Price (High - Low)'",
+        "via": "sortBy(...)",
+        "expected": "Prices descending"
+      }
+    ],
+    "expected": [
+      "Most expensive first works"
+    ],
+    "cleanup": null
+  }
+}

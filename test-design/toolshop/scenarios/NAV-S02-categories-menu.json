@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T12:20:03+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "NAV-S02-categories-menu",
+    "title": "the categories menu lists every category and opens the category page",
+    "story": "navigation",
+    "criterion": "The categories menu lists every category and opens the category page",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@navigation",
+      "@catalog"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {
+      "menu": "categoryMenu",
+      "category": "handTools"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page and open 'Categories'",
+        "via": "header.categoriesMenu",
+        "expected": "Hand Tools, Power Tools, Other, Special Tools, Rentals"
+      },
+      {
+        "id": 2,
+        "intent": "Choose 'Hand Tools'",
+        "via": "header.categoryLink('hand-tools')",
+        "expected": "/category/hand-tools opens titled 'Category: Hand Tools' with at least one product"
+      }
+    ],
+    "expected": [
+      "Categories are reachable from the header"
+    ],
+    "cleanup": null
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T07:19:23+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CART-S08-rental-combo-discount",
+    "title": "a rental together with a bought product gets the rental discount",
+    "story": "cart",
+    "criterion": "A rental together with a bought product gets the 15% discount on the whole cart",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@cart",
+      "@calculation",
+      "@business-rule"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)"
+    ],
+    "testData": {
+      "items": "Claw Hammer x2 ($22.96) + Excavator x1 ($136.50, rental)",
+      "rule": "rules.rentalComboDiscountPercent (15)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Set-up: fill this browser tab's cart through the API with Claw Hammer x2 and Excavator x1",
+        "via": "seedCart([...])",
+        "expected": "The cart exists; the header counter shows the item count"
+      },
+      {
+        "id": 2,
+        "intent": "Open the cart (/checkout)",
+        "via": "checkoutPage.open()",
+        "expected": "Step 1 'Cart' shows the cart table"
+      },
+      {
+        "id": 3,
+        "intent": "Read the summary rows",
+        "via": "cartSummaryLabels / cartSubtotal / cartDiscount / cartTotal",
+        "expected": "Subtotal $159.46; 'Discount (15%)' - $23.92; Total $135.54"
+      }
+    ],
+    "expected": [
+      "Buying and renting in one order gives 15% off the whole cart"
+    ],
+    "cleanup": "Anonymous carts only; nothing to clean",
+    "openQuestions": [
+      "Source (API CartService::updateCartDiscounts): 15% when the cart has at least one rental and one bought product. The discount applies to the rental's hourly price too; is that intended?"
+    ]
+  }
+}

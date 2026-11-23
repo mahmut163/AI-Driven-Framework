@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S17-registration-eighteenth-birthday",
+    "title": "a customer who turns 18 today can register",
+    "story": "api-registration",
+    "criterion": "A customer can register on their 18th birthday",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@api",
+      "@boundary",
+      "@known-bug"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)"
+    ],
+    "testData": {
+      "dob": "exactly 18 years ago"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Register a customer whose 18th birthday is today",
+        "via": "POST users/register",
+        "expected": "201"
+      }
+    ],
+    "expected": [
+      "The minimum age is inclusive"
+    ],
+    "cleanup": "Nothing to delete: the e2e customer, cart or order stays on the shared demo site until it resets its data",
+    "openQuestions": [
+      "Known bug (REG-S15): the API answers 422 'Customer must be 18 years old.' ('before:' is strict). The test is marked test.fail until it is fixed."
+    ]
+  }
+}

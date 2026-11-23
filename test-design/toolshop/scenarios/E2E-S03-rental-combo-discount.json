@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T11:23:18+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "E2E-S03-rental-combo-discount",
+    "title": "renting a machine with a bought tool gives the combination discount up to the invoice",
+    "story": "e2e-journeys",
+    "criterion": "A rental bought together with a tool is 15% cheaper, in the cart and on the invoice",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@e2e",
+      "@discount"
+    ],
+    "preconditions": [
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "Clean browser: no session, empty cart (each journey runs on its own, in parallel with the others)"
+    ],
+    "testData": {
+      "cart": "Excavator (rental, 1 hour, $136.50) + Claw Hammer ($11.48)",
+      "rule": "rules.rentalComboDiscountPercent (15)",
+      "expected": "subtotal $147.98, discount $22.20, total $125.78"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Register a new customer with the registration form",
+        "via": "registerThroughTheForm(...)",
+        "expected": "The site sends the visitor to the login page"
+      },
+      {
+        "id": 2,
+        "intent": "Log in with the login form",
+        "via": "logInThroughTheForm(...)",
+        "expected": "The account page opens"
+      },
+      {
+        "id": 3,
+        "intent": "Categories -> Rentals, open the Excavator and rent it",
+        "via": "openCategory('rentals') / openRental / rent()",
+        "expected": "The cart counter shows 1"
+      },
+      {
+        "id": 4,
+        "intent": "Search and add a Claw Hammer",
+        "via": "openProduct / addToCart",
+        "expected": "The cart counter shows 2"
+      },
+      {
+        "id": 5,
+        "intent": "Open the cart",
+        "via": "header.openCart()",
+        "expected": "Subtotal $147.98, discount - $22.20, total $125.78"
+      },
+      {
+        "id": 6,
+        "intent": "Pay cash on delivery",
+        "via": "goToPaymentAs / payWith",
+        "expected": "An invoice number"
+      },
+      {
+        "id": 7,
+        "intent": "Open the invoice from My invoices",
+        "via": "openMyInvoices / openInvoice",
+        "expected": "Subtotal $ 147.98, discount $ 22.20, total $ 125.78"
+      }
+    ],
+    "expected": [
+      "The discount the cart promises is the discount the customer is billed"
+    ],
+    "cleanup": "Nothing to delete: the e2e account and its order stay on the shared demo site until it resets its data"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S04-auth-lockout",
+    "title": "three wrong passwords lock the account with 423, even for the right password",
+    "story": "api-auth",
+    "criterion": "Three wrong passwords in a row lock the account",
+    "type": "negative",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@api",
+      "@negative",
+      "@security"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)",
+      "A new e2e customer is registered and logged in through the API (fixture `customer`)"
+    ],
+    "testData": {
+      "rule": "rules.maxFailedLogins (3)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Log in three times with a wrong password",
+        "via": "POST users/login",
+        "expected": "401 each time"
+      },
+      {
+        "id": 2,
+        "intent": "Log in with the right password",
+        "via": "POST users/login",
+        "expected": "423; 'Account locked, too many failed attempts. Please contact the administrator.'"
+      }
+    ],
+    "expected": [
+      "Brute force is stopped after three attempts"
+    ],
+    "cleanup": "Nothing to delete: the e2e customer, cart or order stays on the shared demo site until it resets its data"
+  }
+}

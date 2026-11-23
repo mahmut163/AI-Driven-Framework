@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S25-products-search-no-match",
+    "title": "a search without matches returns an empty list",
+    "story": "api-products",
+    "criterion": "A search without matches returns an empty list",
+    "type": "negative",
+    "priority": "P3",
+    "tags": [
+      "@regression",
+      "@api",
+      "@negative"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)"
+    ],
+    "testData": {
+      "term": "searchTerms.noMatch"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Search for a term no product has",
+        "via": "GET products/search",
+        "expected": "200; data is empty"
+      }
+    ],
+    "expected": [
+      "No match is not an error"
+    ],
+    "cleanup": null
+  }
+}

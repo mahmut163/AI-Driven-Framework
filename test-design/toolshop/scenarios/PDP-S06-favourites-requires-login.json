@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T12:20:03+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "PDP-S06-favourites-requires-login",
+    "title": "a visitor who is not logged in cannot add a product to favourites",
+    "story": "product-detail",
+    "criterion": "A visitor who is not logged in cannot add a product to favourites",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@product",
+      "@negative",
+      "@favourites"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {},
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Search for 'Combination Pliers' on the home page and open it",
+        "via": "productListPage.openProduct(products.combinationPliers.name)",
+        "expected": "The product page opens"
+      },
+      {
+        "id": 2,
+        "intent": "Press 'Add to favourites'",
+        "via": "productDetailPage.addToFavoritesButton",
+        "expected": "Notification 'Unauthorized, can not add product to your favorite list.'"
+      }
+    ],
+    "expected": [
+      "Favourites need an account"
+    ],
+    "cleanup": null,
+    "openQuestions": [
+      "The button is active for visitors and only fails after the click; should it ask the visitor to sign in instead?"
+    ]
+  }
+}

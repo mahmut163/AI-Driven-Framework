@@ -1,0 +1,10 @@
+# Dependencies and caches
+node_modules/
+__pycache__/
+.npm/
+
+# Everything a run produces (config/settings.json -> paths): reports, traces, sessions, agent workspace...
+output/
+
+# Local secrets and accounts; .env.example is the committed template
+.env

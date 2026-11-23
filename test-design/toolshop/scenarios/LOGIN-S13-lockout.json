@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T07:05:45+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "LOGIN-S13-lockout",
+    "title": "three wrong passwords lock the account even for the right password",
+    "story": "login",
+    "criterion": "After three wrong passwords the account is locked and even the right password is refused",
+    "type": "negative",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@login",
+      "@negative",
+      "@security",
+      "@boundary"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)",
+      "A shared demo account is NEVER used here: it would be locked for everyone after 3 wrong passwords"
+    ],
+    "testData": {
+      "customer": "newCustomer (registered through the API)",
+      "attempts": "rules.maxFailedLogins (3) wrong passwords"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Set-up: register a brand-new e2e customer through the API (not the subject of this test)",
+        "via": "newCustomer fixture -> api.registerCustomer()",
+        "expected": "HTTP 201; the test knows the new email and password"
+      },
+      {
+        "id": 2,
+        "intent": "Open the home page and click 'Sign in'",
+        "via": "loginPage.open()",
+        "expected": "The login form is visible"
+      },
+      {
+        "id": 3,
+        "intent": "Log in 3 times with the right email and a wrong password, waiting for each answer",
+        "via": "loginPage.attemptLogin(email, wrongPasswordFor(password)) x3",
+        "expected": "'Invalid email or password' after every attempt"
+      },
+      {
+        "id": 4,
+        "intent": "Log in with the RIGHT password",
+        "via": "loginPage.attemptLogin(email, password)",
+        "expected": "Error 'Account locked, too many failed attempts. Please contact the administrator.'"
+      },
+      {
+        "id": 5,
+        "intent": "Check where the user is",
+        "via": "page URL",
+        "expected": "Still on /auth/login"
+      }
+    ],
+    "expected": [
+      "Password guessing is stopped after 3 tries"
+    ],
+    "cleanup": "Creates a real e2e customer account through the API (e2e-reg-<time>@example.com) on the shared demo site; the site has no account deletion and resets its data periodically. The account stays locked; it is never used again",
+    "openQuestions": [
+      "The lock is permanent until an administrator unlocks it; there is no time-based unlock or email to the customer. Is that the intended policy?",
+      "The locked message appears only for registered emails, so it reveals that an account exists (unknown emails get 'Invalid email or password' forever)."
+    ]
+  }
+}

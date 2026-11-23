@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T13:13:40+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "REG-S01-register-and-login",
+    "title": "a new customer registers and logs in with the new account",
+    "story": "registration",
+    "criterion": "A new customer who fills in every field correctly is registered and can log in with the new account",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@registration",
+      "@smoke",
+      "@boundary"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {
+      "customer": "buildRegistration() (unique e2e-reg-<time>@example.com, born 18 years + 1 day ago, password of exactly 8 characters)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the registration page",
+        "via": "registerPage.open()",
+        "expected": "The registration form with 12 fields is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Fill in every field (country Austria, postcode 1010, house number 1; street/city/state come from the lookup) and press Register",
+        "via": "registerPage.register(buildRegistration())",
+        "expected": "The login page (/auth/login) opens"
+      },
+      {
+        "id": 3,
+        "intent": "Log in with the new e-mail and password",
+        "via": "loginPage.login(email, password)",
+        "expected": "The account page (/account) opens"
+      },
+      {
+        "id": 4,
+        "intent": "Look at the user menu",
+        "via": "header.userMenu",
+        "expected": "It shows the new customer's first and last name"
+      }
+    ],
+    "expected": [
+      "A new customer can register and use the account right away; the youngest allowed age and the shortest allowed password are accepted"
+    ],
+    "cleanup": "Creates a real customer account on the shared demo site (e2e-reg-<time>@example.com). The site has no account deletion; it resets its data periodically",
+    "openQuestions": [
+      "After registering, the user lands on the login page without a confirmation message. Should the page say that the account was created?"
+    ]
+  }
+}

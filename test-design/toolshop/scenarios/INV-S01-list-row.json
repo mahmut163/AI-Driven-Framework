@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T12:30:24+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "INV-S01-list-row",
+    "title": "the invoice list shows each order with its number, address, date and total",
+    "story": "invoices",
+    "criterion": "The invoice list shows each order with its number, billing street, date and total under the column headings",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@invoices"
+    ],
+    "preconditions": [
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "A new e2e customer, registered and logged in through the API (fixture signedInCustomer)",
+      "An order of this customer placed through the API (fixture placedOrder: own cart, address AT 1010, billing city/state from the postcode lookup)"
+    ],
+    "testData": {
+      "order": "2 x Claw Hammer = $22.96"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open My invoices",
+        "via": "invoicesPage.open()",
+        "expected": "Title 'Invoices'; columns Invoice Number, Billing Address, Invoice Date, Total"
+      },
+      {
+        "id": 2,
+        "intent": "Read the only row",
+        "via": "invoiceRow(number)",
+        "expected": "The invoice number, the billing street, today's date, $22.96"
+      }
+    ],
+    "expected": [
+      "The list identifies every order correctly"
+    ],
+    "cleanup": "Nothing to delete: the e2e account and its orders stay on the shared demo site until it resets its data"
+  }
+}

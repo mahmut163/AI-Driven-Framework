@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S44-payment-bank-invalid",
+    "title": "bank details in the wrong format are refused field by field (422)",
+    "story": "api-payment",
+    "criterion": "Bank details in the wrong format are refused field by field",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@api",
+      "@negative"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)"
+    ],
+    "testData": {
+      "details": "bankTransfers.invalid"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Check a bank transfer with every field in the wrong format",
+        "via": "POST payment/check",
+        "expected": "422; errors for bank_name, account_name and account_number"
+      }
+    ],
+    "expected": [
+      "Every wrong field is named"
+    ],
+    "cleanup": null
+  }
+}

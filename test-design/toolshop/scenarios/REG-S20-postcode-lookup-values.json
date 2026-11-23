@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-20T08:35:41+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "REG-S20-postcode-lookup-values",
+    "title": "the postcode lookup fills the street, city and state that the lookup API returns",
+    "story": "registration",
+    "criterion": "The street, city and state filled in are the ones the shop's address lookup api returns",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@registration",
+      "@integration"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)",
+      "The shop's postcode lookup API is reachable"
+    ],
+    "testData": {
+      "address": "buildRegistration() (AT 1010, house number 1)",
+      "oracle": "api.postcodeLookup(country, postcode, house number)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Ask the shop's lookup API for the postcode",
+        "via": "api.postcodeLookup(...)",
+        "expected": "A street, city and state"
+      },
+      {
+        "id": 2,
+        "intent": "Open the registration page",
+        "via": "registerPage.open()",
+        "expected": "The registration form is shown"
+      },
+      {
+        "id": 3,
+        "intent": "Choose the country, type postcode and house number",
+        "via": "registerPage.lookUpAddress()",
+        "expected": "The form calls the lookup"
+      },
+      {
+        "id": 4,
+        "intent": "Read street, city and state",
+        "via": "registerPage.street / city / state",
+        "expected": "Exactly the values of the lookup"
+      }
+    ],
+    "expected": [
+      "The form fills the right address, not just any text"
+    ],
+    "cleanup": null
+  }
+}

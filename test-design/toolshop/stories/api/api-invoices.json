@@ -1,0 +1,14 @@
+{
+  "story": "As a customer using the API I want to order my cart and read my own invoices, and nobody else's.",
+  "suite": "Orders and invoices (API)",
+  "acceptance_criteria": [
+    "Ordering a cart creates an invoice with the cart's total",
+    "The customer sees their orders in their invoices",
+    "A customer cannot read another customer's invoice",
+    "An order needs a payment, a billing address and a cart",
+    "The billing city must belong to the postcode",
+    "Invoices need a login",
+    "An unknown invoice answers 404"
+  ],
+  "target_file": "api-tests/toolshop/specs/invoices.spec.ts"
+}

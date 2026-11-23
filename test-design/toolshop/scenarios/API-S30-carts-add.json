@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S30-carts-add",
+    "title": "an added product is in the cart with its quantity",
+    "story": "api-carts",
+    "criterion": "An added product is in the cart with its quantity",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@api"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)",
+      "A new empty cart is created through the API (setup.createCart())"
+    ],
+    "testData": {
+      "product": "Claw Hammer x2"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Add 2 Claw Hammers",
+        "via": "POST carts/{id}",
+        "expected": "200"
+      },
+      {
+        "id": 2,
+        "intent": "Read the cart",
+        "via": "GET carts/{id}",
+        "expected": "One line: Claw Hammer, quantity 2"
+      }
+    ],
+    "expected": [
+      "Products can be added"
+    ],
+    "cleanup": "Nothing to delete: the e2e customer, cart or order stays on the shared demo site until it resets its data"
+  }
+}

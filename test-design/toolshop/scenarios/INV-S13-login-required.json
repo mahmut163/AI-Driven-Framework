@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T12:30:24+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "INV-S13-login-required",
+    "title": "the invoices ask for a login first",
+    "story": "invoices",
+    "criterion": "The invoice pages need a login",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@invoices",
+      "@security"
+    ],
+    "preconditions": [
+      "practicesoftwaretesting.com is reachable (precheck passed)",
+      "Clean browser, not logged in"
+    ],
+    "testData": {},
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open /account/invoices",
+        "via": "invoicesPage.open()",
+        "expected": "The login page opens instead"
+      }
+    ],
+    "expected": [
+      "No invoice data without a login"
+    ],
+    "cleanup": null
+  }
+}

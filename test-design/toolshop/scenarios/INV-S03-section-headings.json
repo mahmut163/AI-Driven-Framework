@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T12:30:24+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "INV-S03-section-headings",
+    "title": "the invoice details are grouped under their four section headings",
+    "story": "invoices",
+    "criterion": "The details page groups the invoice under General Information, Billing Address, Payment Information and Products",
+    "type": "positive",
+    "priority": "P3",
+    "tags": [
+      "@regression",
+      "@invoices"
+    ],
+    "preconditions": [
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "A new e2e customer, registered and logged in through the API (fixture signedInCustomer)",
+      "An order of this customer placed through the API (fixture placedOrder: own cart, address AT 1010, billing city/state from the postcode lookup)"
+    ],
+    "testData": {},
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the invoice's details page",
+        "via": "invoicesPage.openDetails(order.id)",
+        "expected": "The invoice is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Read the section headings",
+        "via": "sectionHeadings",
+        "expected": "General Information, Billing Address, Payment Information, Products"
+      }
+    ],
+    "expected": [
+      "The page structure is complete"
+    ],
+    "cleanup": "Nothing to delete: the e2e account and its orders stay on the shared demo site until it resets its data"
+  }
+}

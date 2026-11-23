@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T11:23:18+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "E2E-S02-guest-becomes-customer",
+    "title": "a visitor fills the cart, creates an account at checkout, orders and finds the order after signing in again",
+    "story": "e2e-journeys",
+    "criterion": "A visitor can decide to create an account at checkout without losing the cart, and finds the order later",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@e2e"
+    ],
+    "preconditions": [
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "Clean browser: no session, empty cart (each journey runs on its own, in parallel with the others)"
+    ],
+    "testData": {
+      "cart": "Claw Hammer + Combination Pliers = $25.63",
+      "payment": "Cash on Delivery"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Without an account, add a Claw Hammer and Combination Pliers",
+        "via": "openProduct / addToCart",
+        "expected": "Cart total $25.63"
+      },
+      {
+        "id": 2,
+        "intent": "At the sign-in step, follow 'Register your account'",
+        "via": "checkoutPage.goToRegistration()",
+        "expected": "The registration page opens"
+      },
+      {
+        "id": 3,
+        "intent": "Register, then log in",
+        "via": "registerPage.register / logInThroughTheForm",
+        "expected": "The account page opens"
+      },
+      {
+        "id": 4,
+        "intent": "Open the cart",
+        "via": "header.openCart()",
+        "expected": "Both products still there, total $25.63"
+      },
+      {
+        "id": 5,
+        "intent": "Order with cash on delivery",
+        "via": "goToPaymentAs / payWith",
+        "expected": "An invoice number"
+      },
+      {
+        "id": 6,
+        "intent": "Sign out, log in again, open My invoices",
+        "via": "signOut / logInThroughTheForm / openMyInvoices",
+        "expected": "Exactly one invoice: this number, $25.63"
+      }
+    ],
+    "expected": [
+      "Nothing is lost on the way from visitor to customer, and the order stays with the account"
+    ],
+    "cleanup": "Nothing to delete: the e2e account and its order stay on the shared demo site until it resets its data"
+  }
+}

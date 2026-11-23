@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T12:41:19+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "INV-S04-general-information",
+    "title": "general information shows the number, date and total, and no subtotal or discount rows without a discount",
+    "story": "invoices",
+    "criterion": "General information shows the invoice number, date and total; subtotal and discount rows only appear with a discount",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@invoices"
+    ],
+    "preconditions": [
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "A new e2e customer, registered and logged in through the API (fixture signedInCustomer)",
+      "An order of this customer placed through the API (fixture placedOrder: own cart, address AT 1010, billing city/state from the postcode lookup)"
+    ],
+    "testData": {
+      "order": "2 x Claw Hammer = $22.96, no discount"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the invoice's details page",
+        "via": "invoicesPage.openDetails(order.id)",
+        "expected": "The invoice is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Read General Information",
+        "via": "invoiceNumberField / invoiceDateField / subtotalField / totalField",
+        "expected": "The order's number and date; total $ 22.96"
+      },
+      {
+        "id": 3,
+        "intent": "Look for subtotal and discount rows",
+        "via": "subtotalField / discountField / ecoDiscountField",
+        "expected": "None is shown (the subtotal would only repeat the total)"
+      }
+    ],
+    "expected": [
+      "The amounts are right and nothing misleading is shown"
+    ],
+    "cleanup": "Nothing to delete: the e2e account and its orders stay on the shared demo site until it resets its data"
+  }
+}

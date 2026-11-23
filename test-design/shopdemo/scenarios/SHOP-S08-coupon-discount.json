@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T11:54:39+00:00",
+  "target": "shopdemo",
+  "scenario": {
+    "id": "SHOP-S08-coupon-discount",
+    "title": "INDIRIM10 coupon takes 10 percent off the subtotal",
+    "story": "purchase",
+    "criterion": "Applying the INDIRIM10 coupon deducts 10% from the cart total",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@cart",
+      "@pricing"
+    ],
+    "preconditions": [
+      "Standard user is logged in (session saved by setup/auth.setup.ts)",
+      "The cart is empty",
+      "Cart prepared without the UI: 2 x headphones (seedCart)"
+    ],
+    "testData": {
+      "coupon": "coupons.welcome10 (INDIRIM10, 10%)",
+      "product": "products.headphones",
+      "quantity": 2
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the cart",
+        "via": "cartPage.open()",
+        "expected": "Subtotal is 2.400 TL"
+      },
+      {
+        "id": 2,
+        "intent": "Apply coupon INDIRIM10",
+        "via": "cartPage.applyCoupon(coupon.code)",
+        "expected": "Discount line shows 240 TL (10% of the subtotal)"
+      },
+      {
+        "id": 3,
+        "intent": "Check the totals",
+        "via": "cartPage.subtotal / discount / total",
+        "expected": "Subtotal 2.400 TL, discount 240 TL, total 2.160 TL"
+      }
+    ],
+    "expected": [
+      "The coupon reduces the total by exactly 10%"
+    ],
+    "cleanup": "The cart lives in browser storage; nothing to clean"
+  }
+}

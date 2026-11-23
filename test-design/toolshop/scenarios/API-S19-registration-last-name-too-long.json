@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S19-registration-last-name-too-long",
+    "title": "a last name longer than the limit is refused with 422",
+    "story": "api-registration",
+    "criterion": "The last name has at most 20 characters",
+    "type": "negative",
+    "priority": "P3",
+    "tags": [
+      "@regression",
+      "@api",
+      "@negative",
+      "@boundary"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)"
+    ],
+    "testData": {
+      "lastName": "21 characters (rules.lastNameMaxLength + 1)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Register with a 21-character last name",
+        "via": "POST users/register",
+        "expected": "422; an error for last_name"
+      }
+    ],
+    "expected": [
+      "Field limits are enforced by the API"
+    ],
+    "cleanup": "Nothing to delete: the e2e customer, cart or order stays on the shared demo site until it resets its data"
+  }
+}

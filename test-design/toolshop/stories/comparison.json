@@ -1,0 +1,13 @@
+{
+  "story": "As a customer I want to compare products side by side so that I can choose between them.",
+  "suite": "Comparison",
+  "acceptance_criteria": [
+    "Two products added from their pages are compared side by side with price and availability",
+    "Show differences only hides the specifications the products share",
+    "Removing a product from the comparison leaves the others",
+    "Clear all empties the comparison",
+    "At most 4 products can be compared at once",
+    "Opening the comparison with nothing selected explains how to add products"
+  ],
+  "target_file": "ui-tests/toolshop/specs/comparison.spec.ts"
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S51-invoices-order",
+    "title": "a customer orders a cart and gets an invoice with the right total",
+    "story": "api-invoices",
+    "criterion": "Ordering a cart creates an invoice with the cart's total",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@api",
+      "@smoke",
+      "@e2e-data"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)",
+      "A new e2e customer is registered and logged in through the API (fixture `customer`)"
+    ],
+    "testData": {
+      "cart": "2 x Claw Hammer (11.48)",
+      "billing": "buildAddress() + GET postcode-lookup"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Create a cart with Claw Hammer(s) and order it with cash on delivery; billing city and state from the postcode lookup",
+        "via": "POST invoices",
+        "expected": "201; an invoice"
+      },
+      {
+        "id": 2,
+        "intent": "Read the invoice in the response",
+        "via": "-",
+        "expected": "invoice_number like INV-2026000091; total 22.96"
+      }
+    ],
+    "expected": [
+      "Orders are billed correctly"
+    ],
+    "cleanup": "Nothing to delete: the e2e customer, cart or order stays on the shared demo site until it resets its data"
+  }
+}

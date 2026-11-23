@@ -1,0 +1,10 @@
+{
+  "story": "As a customer I want to go all the way from finding products to a stored order, the way I really use the shop.",
+  "suite": "End-to-end journeys",
+  "acceptance_criteria": [
+    "A new customer can find products, change the cart, pay and get the invoice of exactly that order",
+    "A visitor can decide to create an account at checkout without losing the cart, and finds the order later",
+    "A rental bought together with a tool is 15% cheaper, in the cart and on the invoice"
+  ],
+  "target_file": "ui-tests/toolshop/specs/e2e-journeys.spec.ts"
+}

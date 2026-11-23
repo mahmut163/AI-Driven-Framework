@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>ShopDemo - Sepet (v1)</title>
+  <style>
+    body { font-family: sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; }
+    header { display: flex; justify-content: space-between; margin-bottom: 24px; }
+    input, button { padding: 8px; margin: 4px 0; }
+    .card { border: 1px solid #ccc; border-radius: 8px; padding: 12px; margin: 8px 0; }
+    .error { color: #b00020; } .warning { color: #8a5a00; font-weight: bold; } .ok { color: #1b6e2d; }
+    table { width: 100%; border-collapse: collapse; } td { padding: 6px; border-bottom: 1px solid #eee; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/products/"><strong>ShopDemo</strong></a>
+    <a id="cart-link" href="/cart/">Sepet (<span data-testid="cart-count">0</span>)</a>
+  </header>
+  <h1>Sepet</h1>
+  <table><tbody id="rows"></tbody></table>
+  <!-- Satır şablonu: <tr data-testid="cart-item"> ... <input data-testid="item-qty"> -->
+  <p>Ara toplam: <span data-testid="subtotal">0 TL</span></p>
+  <p><input id="coupon" placeholder="Kupon kodu"> <button id="apply-coupon" type="button">Uygula</button></p>
+  <p>İndirim: <span data-testid="discount">0 TL</span></p>
+  <p><strong>Toplam: <span data-testid="total">0 TL</span></strong></p>
+  <button id="checkout" type="button">Ödemeye geç</button>
+  <script src="/shop.js"></script>
+  <script>
+    const rows = document.getElementById('rows');
+    function renderTotals() {
+      const cart = getCart();
+      const s = subtotal(cart);
+      const d = discountFor(cart, localStorage.getItem('coupon') || '');
+      document.querySelector('[data-testid="subtotal"]').textContent = fmt(s);
+      document.querySelector('[data-testid="discount"]').textContent = fmt(d);
+      document.querySelector('[data-testid="total"]').textContent = fmt(s - d);
+    }
+    function render() {
+      rows.innerHTML = getCart().map((i, idx) => {
+        const p = product(i.id);
+        return `<tr data-testid="cart-item"><td>${p.name}</td>` +
+          `<td><input data-testid="item-qty" type="number" min="1" value="${i.qty}" data-idx="${idx}"></td>` +
+          `<td data-testid="line-total">${fmt(p.price * i.qty)}</td></tr>`;
+      }).join('');
+      renderTotals();
+    }
+    rows.addEventListener('input', (e) => {
+      if (!e.target.matches('[data-testid="item-qty"]')) return;
+      const cart = getCart();
+      cart[Number(e.target.dataset.idx)].qty = Math.max(1, Number(e.target.value) || 1);
+      saveCart(cart);
+      const p = product(cart[Number(e.target.dataset.idx)].id);
+      e.target.closest('tr').querySelector('[data-testid="line-total"]').textContent =
+        fmt(p.price * cart[Number(e.target.dataset.idx)].qty);
+      renderTotals();
+    });
+    document.getElementById('apply-coupon').addEventListener('click', () => {
+      localStorage.setItem('coupon', document.getElementById('coupon').value.trim().toUpperCase());
+      renderTotals();
+    });
+    document.getElementById('checkout').addEventListener('click', () => { location.href = '/checkout/'; });
+    render();
+  </script>
+</body>
+</html>

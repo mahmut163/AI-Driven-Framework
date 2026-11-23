@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T12:20:03+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "NAV-S03-language",
+    "title": "the chosen language translates the header and survives a reload",
+    "story": "navigation",
+    "criterion": "Choosing a language translates the header and is remembered after a reload",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@navigation",
+      "@i18n"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {
+      "language": "de",
+      "labels": "menuLabels.de"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page and choose DE in the language menu",
+        "via": "header.selectLanguage('de')",
+        "expected": "Header shows Kontakt, Kategorien, Einloggen"
+      },
+      {
+        "id": 2,
+        "intent": "Reload the page",
+        "via": "page.reload()",
+        "expected": "The language menu still shows DE and Home reads 'Start'"
+      }
+    ],
+    "expected": [
+      "The interface language is applied and remembered"
+    ],
+    "cleanup": "The choice is stored in the browser (localStorage 'language'); a clean context starts in EN",
+    "openQuestions": [
+      "Seven languages are offered (DE, EL, EN, ES, FR, NL, TR); only DE is checked here. Full translation coverage is a separate check."
+    ]
+  }
+}

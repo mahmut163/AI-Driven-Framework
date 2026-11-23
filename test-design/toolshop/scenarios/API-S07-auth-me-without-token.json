@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S07-auth-me-without-token",
+    "title": "the profile without a token is refused with 401",
+    "story": "api-auth",
+    "criterion": "The profile needs a token",
+    "type": "negative",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@api",
+      "@negative",
+      "@security"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)"
+    ],
+    "testData": {},
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Read the profile without a token",
+        "via": "GET users/me",
+        "expected": "401; message 'Unauthorized'"
+      }
+    ],
+    "expected": [
+      "Private data needs a login"
+    ],
+    "cleanup": null
+  }
+}

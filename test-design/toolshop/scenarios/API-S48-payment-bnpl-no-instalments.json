@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S48-payment-bnpl-no-instalments",
+    "title": "buy now pay later without a number of instalments is refused (422)",
+    "story": "api-payment",
+    "criterion": "Buy now pay later needs the number of instalments",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@api",
+      "@negative"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)"
+    ],
+    "testData": {
+      "details": "{}"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Check buy now pay later without instalments",
+        "via": "POST payment/check",
+        "expected": "422; 'The payment details.monthly installments field is required.'"
+      }
+    ],
+    "expected": [
+      "Instalments are required"
+    ],
+    "cleanup": null
+  }
+}

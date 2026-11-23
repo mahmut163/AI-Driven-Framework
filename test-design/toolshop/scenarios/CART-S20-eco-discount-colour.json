@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-20T08:53:53+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CART-S20-eco-discount-colour",
+    "title": "the eco discount in the cart is shown in green",
+    "story": "cart",
+    "criterion": "The eco discount in the cart is shown in green, like a saving",
+    "type": "positive",
+    "priority": "P3",
+    "tags": [
+      "@regression",
+      "@cart",
+      "@visual",
+      "@discount"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "The cart is filled through the API (seedCart); prices are today's prices from the API (liveProducts)"
+    ],
+    "testData": {
+      "cart": "2 x Safety Goggles (CO2 B) + 1 x Claw Hammer (D)",
+      "colour": "rules.successColor rgb(25, 135, 84)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the cart",
+        "via": "checkoutPage.open()",
+        "expected": "The cart step is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Read the eco discount amount's colour",
+        "via": "cartEcoDiscount toHaveCSS('color')",
+        "expected": "Green, as on the invoice"
+      }
+    ],
+    "expected": [
+      "A saving looks like a saving"
+    ],
+    "cleanup": "Nothing to delete: an anonymous cart without an order"
+  }
+}

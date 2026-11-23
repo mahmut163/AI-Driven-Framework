@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T07:29:23+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CHK-S18-cart-empty-after-order",
+    "title": "after an order the cart is empty",
+    "story": "checkout",
+    "criterion": "After an order the cart is empty",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@checkout"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "Set-up through the API (not the subject of the test): a new e2e customer is registered and logged in (signedInCustomer); orders go to this account, never to a shared demo account"
+    ],
+    "testData": {
+      "payment": "Cash on Delivery"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Set-up: fill this browser tab's cart through the API with Claw Hammer x1",
+        "via": "seedCart([...])",
+        "expected": "The cart exists; the header counter shows the item count"
+      },
+      {
+        "id": 2,
+        "intent": "Open the cart (/checkout)",
+        "via": "checkoutPage.open()",
+        "expected": "Step 1 'Cart' shows the cart table"
+      },
+      {
+        "id": 3,
+        "intent": "Go through 'Proceed to checkout', the sign-in step (it greets the e2e customer by name) and a valid Austrian address",
+        "via": "checkoutPage.goToPaymentAs(signedInCustomer, buildAddress())",
+        "expected": "Step 4 'Payment' is shown"
+      },
+      {
+        "id": 4,
+        "intent": "Pay with Cash on Delivery",
+        "via": "payWith(paymentMethods.cashOnDelivery)",
+        "expected": "Invoice number shown"
+      },
+      {
+        "id": 5,
+        "intent": "Open the cart again",
+        "via": "checkoutPage.open()",
+        "expected": "No header counter, no product lines, no 'Proceed to checkout' button"
+      }
+    ],
+    "expected": [
+      "An order empties the cart"
+    ],
+    "cleanup": "Places a real order on the test's own e2e account (the site has no order deletion)",
+    "openQuestions": [
+      "The 'cart is empty' message itself does not appear here: after an order the browser has no cart, which hits the blank-page bug of CART-S15."
+    ]
+  }
+}

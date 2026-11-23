@@ -1,0 +1,15 @@
+{
+  "story": "As an API client I want to log in with email and password and use the token, so that only the customer can reach their own data.",
+  "suite": "Login and session (API)",
+  "acceptance_criteria": [
+    "The right email and password return a bearer token with its lifetime",
+    "A wrong password is refused with 401 Unauthorized",
+    "A login request without email and password is refused",
+    "Three wrong passwords in a row lock the account",
+    "Fewer wrong passwords than the limit do not lock the account",
+    "The token returns the profile of its own customer, without the password",
+    "The profile needs a token",
+    "A forged or broken token is refused"
+  ],
+  "target_file": "api-tests/toolshop/specs/auth.spec.ts"
+}

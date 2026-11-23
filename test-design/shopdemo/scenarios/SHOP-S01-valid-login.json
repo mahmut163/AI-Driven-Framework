@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T11:54:39+00:00",
+  "target": "shopdemo",
+  "scenario": {
+    "id": "SHOP-S01-valid-login",
+    "title": "valid user logs in and is redirected to the product list",
+    "story": "login",
+    "criterion": "A user who logs in with a valid email and password is redirected to the product list",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@smoke",
+      "@login"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "The local demo app is running (Playwright starts it)"
+    ],
+    "testData": {
+      "user": "users.standard (SHOPDEMO_USER_EMAIL / SHOPDEMO_USER_PASSWORD from .env)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the login page",
+        "via": "loginPage.open()",
+        "expected": "Email and password fields and the login button are visible"
+      },
+      {
+        "id": 2,
+        "intent": "Enter the standard user's email and password and press Login",
+        "via": "loginPage.loginAs(users.standard)",
+        "expected": "The product list page opens (URL contains /products/)"
+      }
+    ],
+    "expected": [
+      "A valid user reaches the product list"
+    ],
+    "cleanup": null
+  }
+}

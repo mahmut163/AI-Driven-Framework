@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S22-products-past-last-page",
+    "title": "a page past the last one is empty, not an error",
+    "story": "api-products",
+    "criterion": "A page after the last one is empty",
+    "type": "negative",
+    "priority": "P3",
+    "tags": [
+      "@regression",
+      "@api",
+      "@negative",
+      "@boundary"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)"
+    ],
+    "testData": {},
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Read last_page + 1",
+        "via": "GET products?page=<last+1>",
+        "expected": "200; data is empty"
+      }
+    ],
+    "expected": [
+      "Paging past the end is harmless"
+    ],
+    "cleanup": null
+  }
+}

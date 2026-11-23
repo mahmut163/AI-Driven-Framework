@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T07:05:45+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "LOGIN-S16-form-links",
+    "title": "the login form links to registration and password recovery",
+    "story": "login",
+    "criterion": "The login form links to registration and to password recovery",
+    "type": "positive",
+    "priority": "P3",
+    "tags": [
+      "@regression",
+      "@login",
+      "@navigation"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {},
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page and click 'Sign in'",
+        "via": "loginPage.open()",
+        "expected": "The login form is visible"
+      },
+      {
+        "id": 2,
+        "intent": "Click 'Register your account'",
+        "via": "loginPage.registerLink",
+        "expected": "The registration page (/auth/register) opens"
+      },
+      {
+        "id": 3,
+        "intent": "Open the home page and click 'Sign in'",
+        "via": "loginPage.open()",
+        "expected": "The login form is visible"
+      },
+      {
+        "id": 4,
+        "intent": "Click 'Forgot your Password?'",
+        "via": "loginPage.forgotPasswordLink",
+        "expected": "The password recovery page (/auth/forgot-password) opens"
+      }
+    ],
+    "expected": [
+      "A user without an account or without a password finds the way on"
+    ],
+    "cleanup": null
+  }
+}

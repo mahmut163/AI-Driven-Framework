@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T07:19:23+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CHK-S02-guest-required-fields",
+    "title": "the guest form shows a required error for every field",
+    "story": "checkout",
+    "criterion": "The guest form shows a required error for every field",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@checkout",
+      "@negative",
+      "@validation"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)"
+    ],
+    "testData": {},
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Set-up: fill this browser tab's cart through the API with Claw Hammer x1",
+        "via": "seedCart([...])",
+        "expected": "The cart exists; the header counter shows the item count"
+      },
+      {
+        "id": 2,
+        "intent": "Open the cart (/checkout)",
+        "via": "checkoutPage.open()",
+        "expected": "Step 1 'Cart' shows the cart table"
+      },
+      {
+        "id": 3,
+        "intent": "Proceed, open 'Continue as Guest' and submit the empty form",
+        "via": "guestTab / guestSubmitButton",
+        "expected": "'Email is required', 'First name is required', 'Last name is required'; no 'Proceed' button"
+      }
+    ],
+    "expected": [
+      "A guest must give email and name"
+    ],
+    "cleanup": "Anonymous carts only; nothing to clean",
+    "openQuestions": [
+      "The guest first name needs at least 2 characters, but a 1-character name shows no message: only the 'required' error has a text."
+    ]
+  }
+}

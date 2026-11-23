@@ -1,0 +1,27 @@
+{
+ "story": "As a shopper I want to see and change what is in my cart, with every price, discount and total calculated correctly.",
+ "suite": "Cart",
+ "acceptance_criteria": [
+  "The cart lists every product with its unit price, quantity and line total, and the total of all lines",
+  "Changing a quantity in the cart updates the line total and the cart total",
+  "A quantity below 1 is corrected to 1",
+  "A quantity above 99 is limited to 99 with a warning",
+  "Removing a product from the cart updates the cart total",
+  "Removing the last product leaves an empty cart",
+  "Adding the same product twice adds up in one cart line",
+  "A rental together with a bought product gets the 15% discount on the whole cart",
+  "A rental alone gets no discount",
+  "More than half of the items rated CO2 A or B gets the 5% eco discount",
+  "Exactly half of the items rated CO2 A or B gets no eco discount",
+  "A rental in the cart says that its price is per hour",
+  "Continue shopping returns to the product list",
+  "The cart is kept after the page is reloaded",
+  "An empty cart shows a message and no checkout button",
+  "The cart shows the step indicator with Cart as the current step, the column headings and a label for each quantity",
+  "Each cart line shows the unit price, and the line total is the unit price times the quantity",
+  "The remove button can be reached by keyboard and has a name for screen readers",
+  "The header counter follows quantity changes and removals in the cart",
+  "The eco discount in the cart is shown in green, like a saving"
+ ],
+ "target_file": "ui-tests/toolshop/specs/cart.spec.ts"
+}

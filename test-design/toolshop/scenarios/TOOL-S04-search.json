@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T11:54:39+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "TOOL-S04-search",
+    "title": "search lists only matching products with their prices",
+    "story": "purchase",
+    "criterion": "Searching lists only products whose name contains the search term, with their prices",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@catalog"
+    ],
+    "preconditions": [
+      "A demo customer is logged in (session saved by setup/auth.setup.ts)",
+      "The cart is empty"
+    ],
+    "testData": {
+      "term": "searchTerms.clawHammer ('Claw Hammer')"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page",
+        "via": "productListPage.open()",
+        "expected": "Product cards are shown"
+      },
+      {
+        "id": 2,
+        "intent": "Search for 'Claw Hammer'",
+        "via": "productListPage.search(term)",
+        "expected": "At least one result is shown"
+      },
+      {
+        "id": 3,
+        "intent": "Check every result name",
+        "via": "productListPage.resultNames()",
+        "expected": "Every name contains 'Claw Hammer'"
+      },
+      {
+        "id": 4,
+        "intent": "Check the Claw Hammer card",
+        "via": "productListPage.product(products.clawHammer.name)",
+        "expected": "Price shown as $11.48"
+      }
+    ],
+    "expected": [
+      "Search returns only matching products, with prices"
+    ],
+    "cleanup": null
+  }
+}

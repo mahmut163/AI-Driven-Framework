@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S45-payment-card-empty",
+    "title": "a credit card without details names every missing field (422)",
+    "story": "api-payment",
+    "criterion": "A credit card needs number, expiry, CVV and holder",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@api",
+      "@negative"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)"
+    ],
+    "testData": {
+      "details": "{}"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Check a credit card without details",
+        "via": "POST payment/check",
+        "expected": "422; errors for credit_card_number, expiration_date, cvv and card_holder_name"
+      }
+    ],
+    "expected": [
+      "Every missing field is named"
+    ],
+    "cleanup": null
+  }
+}

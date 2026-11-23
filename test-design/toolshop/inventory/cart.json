@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "aqd-inventory/v1",
+  "producer": "inventory",
+  "generatedAt": "2026-11-23T07:30:20.231Z",
+  "target": "toolshop",
+  "screen": "cart",
+  "path": "/checkout",
+  "items": [
+    {
+      "key": "column:Item",
+      "kind": "column",
+      "text": "Item"
+    },
+    {
+      "key": "column:Quantity",
+      "kind": "column",
+      "text": "Quantity"
+    },
+    {
+      "key": "column:Price",
+      "kind": "column",
+      "text": "Price"
+    },
+    {
+      "key": "column:Total",
+      "kind": "column",
+      "text": "Total"
+    },
+    {
+      "key": "column:(empty)",
+      "kind": "column"
+    },
+    {
+      "key": "field:product-quantity",
+      "kind": "field",
+      "testId": "product-quantity",
+      "type": "number",
+      "label": "Quantity for Claw Hammer"
+    },
+    {
+      "key": "button:unnamed a.btn.btn-danger",
+      "kind": "button",
+      "unnamed": true
+    },
+    {
+      "key": "button:continue-shopping",
+      "kind": "button",
+      "testId": "continue-shopping",
+      "text": "Continue Shopping"
+    },
+    {
+      "key": "button:proceed-1",
+      "kind": "button",
+      "testId": "proceed-1",
+      "text": "Proceed to checkout"
+    },
+    {
+      "key": "element:product-title",
+      "kind": "element",
+      "testId": "product-title",
+      "tag": "span"
+    },
+    {
+      "key": "element:product-price",
+      "kind": "element",
+      "testId": "product-price",
+      "tag": "span"
+    },
+    {
+      "key": "element:line-price",
+      "kind": "element",
+      "testId": "line-price",
+      "tag": "span"
+    },
+    {
+      "key": "element:cart-total",
+      "kind": "element",
+      "testId": "cart-total",
+      "tag": "td"
+    }
+  ]
+}

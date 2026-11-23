@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T12:20:03+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "PDP-S02-specifications",
+    "title": "the specifications table lists every specification with its value",
+    "story": "product-detail",
+    "criterion": "The specifications table lists every specification with its value and unit",
+    "type": "positive",
+    "priority": "P3",
+    "tags": [
+      "@regression",
+      "@product"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)",
+      "The expected values are read from the API at run time (api.productDetails): visitors of the shared site edit categories, brands and specifications"
+    ],
+    "testData": {
+      "specifications": "api.productDetails(...).specifications (at least one row)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Search for 'Combination Pliers' on the home page and open it",
+        "via": "productListPage.openProduct(products.combinationPliers.name)",
+        "expected": "The product page opens"
+      },
+      {
+        "id": 2,
+        "intent": "Read the Specifications table",
+        "via": "productDetailPage.specificationRows, specificationValue(name)",
+        "expected": "One row per specification the shop holds, each with its value and unit (e.g. Length 200mm)"
+      }
+    ],
+    "expected": [
+      "Specifications are complete and show value with unit"
+    ],
+    "cleanup": null,
+    "openQuestions": [
+      "The product page writes value and unit together ('200mm', '2years') while the comparison page writes '200 mm'. Which format is intended?"
+    ]
+  }
+}

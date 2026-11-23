@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-23T06:03:14+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CAT-S24-card-co2-rating",
+    "title": "every product card highlights the CO2 rating the shop holds for it",
+    "story": "catalog",
+    "criterion": "Every product card highlights the rating the shop holds for that product",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@catalog"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "Expected values come from the API at run time (api.listing): visitors of the shared site add products and change categories, brands and stock"
+    ],
+    "testData": {
+      "oracle": "api.listing() co2Rating by name"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page",
+        "via": "productListPage.open()",
+        "expected": "The first page of products"
+      },
+      {
+        "id": 2,
+        "intent": "Read the highlighted CO₂ letter of each card",
+        "via": "co2RatingOf(name)",
+        "expected": "The product's rating from the API"
+      }
+    ],
+    "expected": [
+      "The rating the customer sees is the product's rating"
+    ],
+    "cleanup": null
+  }
+}

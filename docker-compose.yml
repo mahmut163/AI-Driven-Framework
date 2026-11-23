@@ -1,0 +1,23 @@
+# Run locally in the same environment as CI.
+#
+#   docker compose build
+#   docker compose run --rm qa                                         # local demo, smoke
+#   docker compose run --rm qa npm run test:toolshop:regression
+#   docker compose run --rm -e QA_BROWSERS=chromium,firefox,webkit qa npm run test:regression
+#   docker compose run --rm qa npm run agents -- --runner playwright --auto-approve
+#
+# Accounts come from .env (not copied into the image). Everything a run produces lands in output/ on your machine.
+services:
+  qa:
+    build: .
+    image: agentic-qa-demo:latest
+    ipc: host            # recommended for Chromium's shared memory use
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      QA_TARGET: ${QA_TARGET:-shopdemo}
+      QA_BROWSERS: ${QA_BROWSERS:-chromium}
+    volumes:
+      - ./output:/app/output
+      - ./ui:/app/ui     # the repo's current tests (no rebuild needed)

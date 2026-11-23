@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T12:20:03+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CONTACT-S08-attachment-not-empty",
+    "title": "a .txt attachment with content is rejected",
+    "story": "contact",
+    "criterion": "A .txt attachment with content is rejected because it must be empty",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@contact",
+      "@negative",
+      "@attachment"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {
+      "attachment": "attachments.nonEmptyText (e2e-notes.txt, 22 bytes)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the contact page",
+        "via": "contactPage.open()",
+        "expected": "The contact form is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Fill in a valid form, attach a .txt file with content and press Send",
+        "via": "contactPage.send(buildContactMessage({ attachment: attachments.nonEmptyText }))",
+        "expected": "'File should be empty.' under the attachment"
+      },
+      {
+        "id": 3,
+        "intent": "Look for a confirmation",
+        "via": "contactPage.successMessage",
+        "expected": "No confirmation; nothing is sent"
+      }
+    ],
+    "expected": [
+      "Attachments must be empty (0 kb), as the hint under the field says"
+    ],
+    "cleanup": null
+  }
+}

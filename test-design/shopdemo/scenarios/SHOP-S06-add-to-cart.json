@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T11:54:39+00:00",
+  "target": "shopdemo",
+  "scenario": {
+    "id": "SHOP-S06-add-to-cart",
+    "title": "product is added to the cart and the cart counter updates",
+    "story": "purchase",
+    "criterion": "A product can be added to the cart from its detail page and the cart counter updates",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@smoke",
+      "@cart"
+    ],
+    "preconditions": [
+      "Standard user is logged in (session saved by setup/auth.setup.ts)",
+      "The cart is empty"
+    ],
+    "testData": {
+      "product": "products.headphones",
+      "quantity": 1
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the product list and open the headphones product",
+        "via": "productListPage.openProduct(products.headphones.name)",
+        "expected": "The product detail page opens"
+      },
+      {
+        "id": 2,
+        "intent": "Add 1 item to the cart",
+        "via": "productDetailPage.addToCart(1)",
+        "expected": "Notification 'Ürün sepete eklendi' appears"
+      },
+      {
+        "id": 3,
+        "intent": "Look at the cart counter in the header",
+        "via": "productDetailPage.header.cartCount",
+        "expected": "The counter shows 1"
+      }
+    ],
+    "expected": [
+      "Adding from the detail page puts the product in the cart"
+    ],
+    "cleanup": "The cart lives in browser storage; nothing to clean"
+  }
+}

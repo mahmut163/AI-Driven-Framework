@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T12:20:03+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CMP-S05-maximum-four",
+    "title": "no more than the maximum number of products can be compared",
+    "story": "comparison",
+    "criterion": "At most 4 products can be compared at once",
+    "type": "negative",
+    "priority": "P3",
+    "tags": [
+      "@regression",
+      "@comparison",
+      "@negative",
+      "@boundary"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {
+      "products": "Combination Pliers, Pliers, Bolt Cutters, Slip Joint Pliers, Claw Hammer",
+      "maximum": "rules.maxComparedProducts (4)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Press Compare on five different products, one after another",
+        "via": "selectForComparison(productListPage, productDetailPage, [5 products])",
+        "expected": "The bar shows '4 product(s) selected'"
+      },
+      {
+        "id": 2,
+        "intent": "Press 'Compare Now'",
+        "via": "productDetailPage.comparisonBar.compareNow()",
+        "expected": "The comparison page (/comparison) opens"
+      },
+      {
+        "id": 3,
+        "intent": "Count the compared products",
+        "via": "comparisonPage.productNames",
+        "expected": "4 products"
+      }
+    ],
+    "expected": [
+      "The comparison is capped at four products"
+    ],
+    "cleanup": "The selection lives in the browser session; it is discarded with it",
+    "openQuestions": [
+      "The fifth click is ignored without any message (seen during exploration). The user should be told the limit is 4."
+    ]
+  }
+}

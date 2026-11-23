@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S24-products-search-case",
+    "title": "search ignores upper and lower case",
+    "story": "api-products",
+    "criterion": "Search is not case sensitive",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@api"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)"
+    ],
+    "testData": {
+      "terms": "'pliers' and 'PLIERS'"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Search for 'pliers' and for 'PLIERS'",
+        "via": "GET products/search",
+        "expected": "Both find the same number of products"
+      }
+    ],
+    "expected": [
+      "Case does not matter"
+    ],
+    "cleanup": null
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-20T10:31:40+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CHK-S25-card-holder-required",
+    "title": "a card payment cannot go on without the card holder name",
+    "story": "checkout",
+    "criterion": "A card payment cannot continue without the card holder name",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@checkout",
+      "@negative",
+      "@known-bug"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "The cart is filled through the API (seedCart: 1 x Claw Hammer)",
+      "A new e2e customer, registered and logged in through the API (fixture signedInCustomer)"
+    ],
+    "testData": {
+      "card": "buildCreditCard(), then the holder emptied"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Go to the payment step, choose Credit Card and fill a valid card",
+        "via": "fillCreditCard()",
+        "expected": "The button is enabled"
+      },
+      {
+        "id": 2,
+        "intent": "Empty the card holder name",
+        "via": "cardHolderInput.fill('')",
+        "expected": "One field error; the button is disabled"
+      }
+    ],
+    "expected": [
+      "No card payment without a holder"
+    ],
+    "cleanup": "Creates a real e2e customer account through the API on the shared demo site; the site has no account deletion and resets its data periodically",
+    "openQuestions": [
+      "KNOWN BUG (first run 2026-11-20, page snapshot): with the holder emptied no error appears and 'Check payment' stays enabled; the form does not require the holder. Marked test.fail until fixed.",
+      "Also to confirm: the site's source text for this error is 'Only letters and spaces are allowed.' (en.json, credit-card.name-required), which would not tell the customer that the name is missing."
+    ]
+  }
+}

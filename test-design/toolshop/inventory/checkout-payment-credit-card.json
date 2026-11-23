@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "aqd-inventory/v1",
+  "producer": "inventory",
+  "generatedAt": "2026-11-23T07:30:28.859Z",
+  "target": "toolshop",
+  "screen": "checkout-payment-credit-card",
+  "path": "/checkout",
+  "items": [
+    {
+      "key": "heading:Payment",
+      "kind": "heading",
+      "level": 3,
+      "text": "Payment"
+    },
+    {
+      "key": "field:payment-method",
+      "kind": "field",
+      "testId": "payment-method",
+      "type": "select-one",
+      "label": "Payment Method",
+      "options": [
+        "Choose your payment method",
+        "Bank Transfer",
+        "Cash on Delivery",
+        "Credit Card",
+        "Buy Now Pay Later",
+        "Gift Card"
+      ]
+    },
+    {
+      "key": "field:credit_card_number",
+      "kind": "field",
+      "testId": "credit_card_number",
+      "type": "text",
+      "label": "Credit Card Number",
+      "placeholder": "Credit Card Number"
+    },
+    {
+      "key": "field:expiration_date",
+      "kind": "field",
+      "testId": "expiration_date",
+      "type": "text",
+      "label": "Expiration Date",
+      "placeholder": "Expiration Date"
+    },
+    {
+      "key": "field:cvv",
+      "kind": "field",
+      "testId": "cvv",
+      "type": "text",
+      "label": "CVV",
+      "placeholder": "CVV"
+    },
+    {
+      "key": "field:card_holder_name",
+      "kind": "field",
+      "testId": "card_holder_name",
+      "type": "text",
+      "label": "Card Holder Name",
+      "placeholder": "Card Holder Name"
+    },
+    {
+      "key": "button:finish",
+      "kind": "button",
+      "testId": "finish",
+      "text": "Check payment"
+    },
+    {
+      "key": "text:Enter your 16-digit credit card number as it appears on the ",
+      "kind": "text",
+      "text": "Enter your 16-digit credit card number as it appears on the card, in the format 0000-0000-0000-0000. Ensure that you include the hyphens for proper formatting."
+    },
+    {
+      "key": "text:The CVV is a 3-digit or 4-digit number. It's used for added ",
+      "kind": "text",
+      "text": "The CVV is a 3-digit or 4-digit number. It's used for added security during card-not-present transactions."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T12:20:03+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "NAV-S01-header-links",
+    "title": "the header links open the home, contact and sign-in pages",
+    "story": "navigation",
+    "criterion": "The header links open the home, contact and sign-in pages",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@smoke",
+      "@navigation"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {},
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page",
+        "via": "productListPage.open()",
+        "expected": "The header is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Click 'Contact'",
+        "via": "header.contactLink",
+        "expected": "/contact opens with the 'Contact' heading"
+      },
+      {
+        "id": 3,
+        "intent": "Click 'Sign in'",
+        "via": "header.signInLink",
+        "expected": "/auth/login opens"
+      },
+      {
+        "id": 4,
+        "intent": "Click the Toolshop logo",
+        "via": "header.logo",
+        "expected": "The home page opens"
+      },
+      {
+        "id": 5,
+        "intent": "Go to Contact again and click 'Home'",
+        "via": "header.contactLink, header.homeLink",
+        "expected": "The home page opens"
+      }
+    ],
+    "expected": [
+      "Every header link reaches its page"
+    ],
+    "cleanup": null
+  }
+}

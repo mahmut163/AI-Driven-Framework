@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-20T10:31:40+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CHK-S22-address-each-field-required",
+    "title": "the address step stays closed while any one address field is empty",
+    "story": "checkout",
+    "criterion": "The address step cannot continue while any one of the typed address fields is empty",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@checkout",
+      "@negative"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "The cart is filled through the API (seedCart: 1 x Claw Hammer)",
+      "A new e2e customer, registered and logged in through the API (fixture signedInCustomer)"
+    ],
+    "testData": {
+      "address": "buildAddress()"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Go to the address step and fill a valid address",
+        "via": "goToAddressAs() / fillAddress()",
+        "expected": "Proceed is enabled"
+      },
+      {
+        "id": 2,
+        "intent": "Empty postal code, house number, street, city and state one at a time, and fill each again",
+        "via": "typedAddressFields()",
+        "expected": "Disabled while one is empty, enabled again after"
+      }
+    ],
+    "expected": [
+      "No order with an incomplete address"
+    ],
+    "cleanup": "Creates a real e2e customer account through the API on the shared demo site; the site has no account deletion and resets its data periodically",
+    "openQuestions": [
+      "The country cannot be emptied by a user (list without an empty choice), so it is not part of the loop."
+    ]
+  }
+}

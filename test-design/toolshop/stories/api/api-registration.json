@@ -1,0 +1,18 @@
+{
+  "story": "As an API client I want to register customers, and the API to refuse incomplete, duplicate or unsafe registrations.",
+  "suite": "Customer registration (API)",
+  "acceptance_criteria": [
+    "A complete, valid registration creates the customer",
+    "An empty registration names every required field",
+    "An email can be registered only once",
+    "The password must contain an upper-case letter",
+    "The password must contain a digit",
+    "The password must contain a symbol",
+    "A password from a public data leak is refused",
+    "Customers must be at least 18 years old",
+    "A customer can register on their 18th birthday",
+    "Customers must be younger than 75",
+    "The last name has at most 20 characters"
+  ],
+  "target_file": "api-tests/toolshop/specs/register.spec.ts"
+}

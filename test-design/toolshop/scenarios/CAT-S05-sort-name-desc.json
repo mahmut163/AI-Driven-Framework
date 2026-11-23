@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-20T07:24:16+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CAT-S05-sort-name-desc",
+    "title": "sorting by name Z to A orders the products in reverse alphabetical order",
+    "story": "catalog",
+    "criterion": "Sorting by name Z to A orders the products in reverse alphabetical order",
+    "type": "positive",
+    "priority": "P3",
+    "tags": [
+      "@regression",
+      "@catalog",
+      "@sorting"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)",
+      "The catalog is read from the API at run time: the public site is shared (others add products and change categories) and resets hourly, so lists and counts are not fixed"
+    ],
+    "testData": {
+      "sort": "Name (Z - A)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page",
+        "via": "productListPage.open()",
+        "expected": "The product list is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Choose 'Name (Z - A)'",
+        "via": "sortBy(...)",
+        "expected": "The names are in reverse alphabetical order"
+      }
+    ],
+    "expected": [
+      "Reverse alphabetical sorting works"
+    ],
+    "cleanup": null
+  }
+}

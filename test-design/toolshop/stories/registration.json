@@ -1,0 +1,27 @@
+{
+ "story": "As a new customer I want to create an account with my personal details, address and a strong password, and be told exactly what is wrong when the form is not accepted.",
+ "suite": "Registration",
+ "acceptance_criteria": [
+  "A new customer who fills in every field correctly is registered and can log in with the new account",
+  "Submitting the empty form shows a required error for every field",
+  "A date of birth not in YYYY-MM-DD format is rejected",
+  "A customer younger than 18 years cannot register",
+  "A customer who turns 18 today can register",
+  "A customer aged 75 or older cannot register",
+  "An invalid email address is rejected",
+  "An email address that is already registered is rejected",
+  "A phone number with letters is rejected",
+  "A password one character shorter than the minimum is rejected",
+  "A password without an uppercase letter, a digit or a symbol is rejected",
+  "A password that appeared in a data leak is rejected",
+  "Names longer than the allowed length are rejected",
+  "The postcode lookup fills street, city and state",
+  "The password field explains the four password rules",
+  "The registration page shows its heading, a label for every field and the address hint",
+  "The email address of an existing account typed in capitals is rejected like the original",
+  "The eye button shows the typed password and hides it again",
+  "The password strength meter rises from weak to a strong level as the password gets stronger",
+  "The street, city and state filled in are the ones the shop's address lookup api returns"
+ ],
+ "target_file": "ui-tests/toolshop/specs/registration.spec.ts"
+}

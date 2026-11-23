@@ -1,0 +1,12 @@
+{
+  "story": "As a visitor I want to move around the shop from the header on any screen size and in my own language.",
+  "suite": "Navigation",
+  "acceptance_criteria": [
+    "The header links open the home, contact and sign-in pages",
+    "The categories menu lists every category and opens the category page",
+    "Choosing a language translates the header and is remembered after a reload",
+    "On a small screen the menu is collapsed behind the menu button",
+    "The chat assistant opens with its quick actions and closes again"
+  ],
+  "target_file": "ui-tests/toolshop/specs/navigation.spec.ts"
+}

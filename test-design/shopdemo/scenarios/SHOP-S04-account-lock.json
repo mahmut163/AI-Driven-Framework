@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T11:54:39+00:00",
+  "target": "shopdemo",
+  "scenario": {
+    "id": "SHOP-S04-account-lock",
+    "title": "the account is locked after repeated failed attempts",
+    "story": "login",
+    "criterion": "After 5 failed attempts the account is locked and a lock warning appears",
+    "type": "negative",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@login",
+      "@negative",
+      "@security"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "The local demo app is running (Playwright starts it)"
+    ],
+    "testData": {
+      "user": "users.standard (email only)",
+      "password": "invalidPassword",
+      "attempts": "rules.maxLoginAttempts (5)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the login page",
+        "via": "loginPage.open()",
+        "expected": "The login form is visible"
+      },
+      {
+        "id": 2,
+        "intent": "Try to log in with a wrong password 5 times in a row",
+        "via": "loginPage.login(users.standard.email, invalidPassword) x5",
+        "expected": "Each attempt is refused"
+      },
+      {
+        "id": 3,
+        "intent": "Check the page after the 5th attempt",
+        "via": "loginPage.lockWarning",
+        "expected": "The lock warning 'Hesabınız kilitlendi' is visible"
+      }
+    ],
+    "expected": [
+      "After the allowed number of failed attempts the account is locked and the user is told so"
+    ],
+    "cleanup": "The demo app keeps the attempt counter in page memory; reloading the page unlocks it",
+    "openQuestions": [
+      "Does the lock survive a page reload, and does it expire? Not specified in the story (the demo app forgets it on reload)."
+    ]
+  }
+}

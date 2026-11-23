@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "aqd-inventory/v1",
+  "producer": "inventory",
+  "generatedAt": "2026-11-23T07:30:28.978Z",
+  "target": "toolshop",
+  "screen": "checkout-payment-buy-now-pay-later",
+  "path": "/checkout",
+  "items": [
+    {
+      "key": "heading:Payment",
+      "kind": "heading",
+      "level": 3,
+      "text": "Payment"
+    },
+    {
+      "key": "field:payment-method",
+      "kind": "field",
+      "testId": "payment-method",
+      "type": "select-one",
+      "label": "Payment Method",
+      "options": [
+        "Choose your payment method",
+        "Bank Transfer",
+        "Cash on Delivery",
+        "Credit Card",
+        "Buy Now Pay Later",
+        "Gift Card"
+      ]
+    },
+    {
+      "key": "field:monthly_installments",
+      "kind": "field",
+      "testId": "monthly_installments",
+      "type": "select-one",
+      "label": "Monthly Installments",
+      "options": [
+        "Choose your monthly installments",
+        "3 Monthly Installments",
+        "6 Monthly Installments",
+        "9 Monthly Installments",
+        "12 Monthly Installments"
+      ]
+    },
+    {
+      "key": "button:finish",
+      "kind": "button",
+      "testId": "finish",
+      "text": "Check payment",
+      "disabled": true
+    },
+    {
+      "key": "text:This option allows you to spread the cost of your purchase o",
+      "kind": "text",
+      "text": "This option allows you to spread the cost of your purchase over several months."
+    }
+  ]
+}

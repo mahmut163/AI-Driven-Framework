@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T12:30:24+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "INV-S10-rental-combination-discount",
+    "title": "a rental with a bought product shows the labelled combination discount and the rental note",
+    "story": "invoices",
+    "criterion": "A rental with a bought product shows the 'Discount (15%)' row and marks the rental line",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@invoices",
+      "@discount"
+    ],
+    "preconditions": [
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "A new e2e customer, registered and logged in through the API (fixture signedInCustomer)",
+      "An order of this customer placed through the API (fixture placedOrder: own cart, address AT 1010, billing city/state from the postcode lookup)"
+    ],
+    "testData": {
+      "order": "Excavator (rental) + Claw Hammer",
+      "expected": "Discount (15%) $ 22.20, total $ 125.78"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the invoice's details page",
+        "via": "invoicesPage.openDetails(order.id)",
+        "expected": "The invoice is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Read the discount row and the lines",
+        "via": "labelOf(discountField) / lineCell(..., 'product')",
+        "expected": "Label 'Discount (15%)', $ 22.20, total $ 125.78; the Excavator line has the rental note, the hammer line not"
+      }
+    ],
+    "expected": [
+      "The discount is explained, not only applied"
+    ],
+    "cleanup": "Nothing to delete: the e2e account and its orders stay on the shared demo site until it resets its data"
+  }
+}

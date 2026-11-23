@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T07:19:23+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CHK-S01-sign-in-or-guest",
+    "title": "a visitor must sign in or continue as guest before the address step",
+    "story": "checkout",
+    "criterion": "A visitor who is not logged in must sign in or continue as guest at the sign-in step",
+    "type": "negative",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@checkout",
+      "@negative",
+      "@security"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)"
+    ],
+    "testData": {
+      "item": "Claw Hammer x1"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Set-up: fill this browser tab's cart through the API with Claw Hammer x1",
+        "via": "seedCart([...])",
+        "expected": "The cart exists; the header counter shows the item count"
+      },
+      {
+        "id": 2,
+        "intent": "Open the cart (/checkout)",
+        "via": "checkoutPage.open()",
+        "expected": "Step 1 'Cart' shows the cart table"
+      },
+      {
+        "id": 3,
+        "intent": "Click 'Proceed to checkout'",
+        "via": "proceedToSignIn()",
+        "expected": "Tabs 'Sign in' and 'Continue as Guest'; no 'Proceed' button to the address"
+      }
+    ],
+    "expected": [
+      "An anonymous visitor cannot reach the address step"
+    ],
+    "cleanup": "Anonymous carts only; nothing to clean",
+    "openQuestions": [
+      "The sign-in form here allows passwords of 6..40 characters, the login page 3..40 and registration requires 8: three different rules for one password."
+    ]
+  }
+}

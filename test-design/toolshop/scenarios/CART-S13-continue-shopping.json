@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T07:19:23+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CART-S13-continue-shopping",
+    "title": "continue shopping returns to the product list",
+    "story": "cart",
+    "criterion": "Continue shopping returns to the product list",
+    "type": "positive",
+    "priority": "P3",
+    "tags": [
+      "@regression",
+      "@cart",
+      "@navigation"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)"
+    ],
+    "testData": {
+      "item": "Claw Hammer x1"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Set-up: fill this browser tab's cart through the API with Claw Hammer x1",
+        "via": "seedCart([...])",
+        "expected": "The cart exists; the header counter shows the item count"
+      },
+      {
+        "id": 2,
+        "intent": "Open the cart (/checkout)",
+        "via": "checkoutPage.open()",
+        "expected": "Step 1 'Cart' shows the cart table"
+      },
+      {
+        "id": 3,
+        "intent": "Click 'Continue Shopping'",
+        "via": "continueShoppingButton",
+        "expected": "The home page (product list) opens"
+      }
+    ],
+    "expected": [
+      "Shoppers can go back without losing the cart"
+    ],
+    "cleanup": "Anonymous carts only; nothing to clean"
+  }
+}

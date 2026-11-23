@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S06-auth-me-with-token",
+    "title": "the token opens the profile of its own customer",
+    "story": "api-auth",
+    "criterion": "The token returns the profile of its own customer, without the password",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@api"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)",
+      "A new e2e customer is registered and logged in through the API (fixture `customer`)"
+    ],
+    "testData": {},
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Read the profile with the customer's token",
+        "via": "GET users/me",
+        "expected": "200; email, first and last name of the customer; no password field"
+      }
+    ],
+    "expected": [
+      "A token belongs to one customer"
+    ],
+    "cleanup": "Nothing to delete: the e2e customer, cart or order stays on the shared demo site until it resets its data"
+  }
+}

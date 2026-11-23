@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T13:13:40+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "REG-S06-invalid-email",
+    "title": "an invalid email address is rejected at registration",
+    "story": "registration",
+    "criterion": "An invalid email address is rejected",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@registration",
+      "@negative",
+      "@validation"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {
+      "email": "invalidRegistrationValues.email ('e2e-not-an-email')"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the registration page",
+        "via": "registerPage.open()",
+        "expected": "The registration form with 12 fields is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Fill in a valid registration with an email without '@' and press Register",
+        "via": "registerPage.register(buildRegistration({ email }))",
+        "expected": "'Email format is invalid' under the email field"
+      },
+      {
+        "id": 3,
+        "intent": "Check where the user is",
+        "via": "page URL",
+        "expected": "Still on /auth/register; no account is created"
+      }
+    ],
+    "expected": [
+      "Malformed email addresses are refused"
+    ],
+    "cleanup": "Rejected before an account exists; nothing to clean"
+  }
+}

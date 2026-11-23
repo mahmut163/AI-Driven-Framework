@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S49-payment-gift-card-invalid",
+    "title": "a gift card in the wrong format is refused (422)",
+    "story": "api-payment",
+    "criterion": "A gift card number in the wrong format is refused",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@api",
+      "@negative"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)"
+    ],
+    "testData": {
+      "details": "giftCards.invalid"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Check a gift card with a malformed number and code",
+        "via": "POST payment/check",
+        "expected": "422; an error for gift_card_number"
+      }
+    ],
+    "expected": [
+      "Malformed gift cards are refused"
+    ],
+    "cleanup": null
+  }
+}

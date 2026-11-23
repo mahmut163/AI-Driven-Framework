@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>ShopDemo - Sipariş (v1)</title>
+  <style>
+    body { font-family: sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; }
+    header { display: flex; justify-content: space-between; margin-bottom: 24px; }
+    input, button { padding: 8px; margin: 4px 0; }
+    .card { border: 1px solid #ccc; border-radius: 8px; padding: 12px; margin: 8px 0; }
+    .error { color: #b00020; } .warning { color: #8a5a00; font-weight: bold; } .ok { color: #1b6e2d; }
+    table { width: 100%; border-collapse: collapse; } td { padding: 6px; border-bottom: 1px solid #eee; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/products/"><strong>ShopDemo</strong></a>
+    <a id="cart-link" href="/cart/">Sepet (<span data-testid="cart-count">0</span>)</a>
+  </header>
+  <h1>Siparişiniz alındı</h1>
+  <p>Sipariş numarası: <strong data-testid="order-number"></strong></p>
+  <p>Toplam: <strong data-testid="order-total"></strong></p>
+  <p><a href="/products/">Alışverişe devam et</a></p>
+  <script src="/shop.js"></script>
+  <script>
+    const order = JSON.parse(localStorage.getItem('lastOrder') || 'null');
+    if (order) {
+      document.querySelector('[data-testid="order-number"]').textContent = order.id;
+      document.querySelector('[data-testid="order-total"]').textContent = fmt(order.total);
+    }
+  </script>
+</body>
+</html>

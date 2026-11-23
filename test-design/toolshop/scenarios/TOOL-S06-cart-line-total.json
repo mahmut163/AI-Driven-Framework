@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T11:54:39+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "TOOL-S06-cart-line-total",
+    "title": "cart line total is unit price times quantity",
+    "story": "purchase",
+    "criterion": "In the cart the line total is the unit price times the quantity",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@cart",
+      "@pricing"
+    ],
+    "preconditions": [
+      "A demo customer is logged in (session saved by setup/auth.setup.ts)",
+      "The cart is empty"
+    ],
+    "testData": {
+      "product": "products.clawHammer ($11.48)",
+      "quantity": 3
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open Claw Hammer and add 3 to the cart",
+        "via": "productListPage.openProduct(...), productDetailPage.addToCart(3)",
+        "expected": "The cart counter shows 3"
+      },
+      {
+        "id": 2,
+        "intent": "Open the cart",
+        "via": "productDetailPage.header.openCart()",
+        "expected": "The cart step of checkout is shown"
+      },
+      {
+        "id": 3,
+        "intent": "Check the Claw Hammer line and the cart total",
+        "via": "checkoutPage.cartLine(name), checkoutPage.cartTotal",
+        "expected": "Both show $34.44 (3 x $11.48, computed from test data)"
+      }
+    ],
+    "expected": [
+      "Line total and cart total are unit price x quantity"
+    ],
+    "cleanup": "The cart belongs to this browser session; it is discarded with it"
+  }
+}

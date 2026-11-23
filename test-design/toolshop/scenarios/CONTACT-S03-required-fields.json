@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T12:20:03+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CONTACT-S03-required-fields",
+    "title": "the empty form shows a required error for every required field",
+    "story": "contact",
+    "criterion": "Submitting the empty form shows a required error for each required field",
+    "type": "negative",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@contact",
+      "@negative",
+      "@validation"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {},
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the contact page",
+        "via": "contactPage.open()",
+        "expected": "The contact form is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Press Send without filling anything",
+        "via": "contactPage.submit()",
+        "expected": "'First name is required', 'Last name is required', 'Email is required', 'Subject is required', 'Message is required' under their fields"
+      },
+      {
+        "id": 3,
+        "intent": "Look for a confirmation",
+        "via": "contactPage.successMessage",
+        "expected": "No confirmation; nothing is sent"
+      }
+    ],
+    "expected": [
+      "Every required field is validated and named"
+    ],
+    "cleanup": null
+  }
+}

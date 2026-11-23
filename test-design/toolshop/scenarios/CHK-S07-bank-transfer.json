@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T07:19:23+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CHK-S07-bank-transfer",
+    "title": "bank transfer with valid details places the order",
+    "story": "checkout",
+    "criterion": "Bank transfer with valid details places the order",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@checkout",
+      "@payment"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "Set-up through the API (not the subject of the test): a new e2e customer is registered and logged in (signedInCustomer); orders go to this account, never to a shared demo account"
+    ],
+    "testData": {
+      "details": "bankTransfers.valid (Test Bank / e2e O'Neil-Test Jr. / 123456789)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Set-up: fill this browser tab's cart through the API with Claw Hammer x1",
+        "via": "seedCart([...])",
+        "expected": "The cart exists; the header counter shows the item count"
+      },
+      {
+        "id": 2,
+        "intent": "Open the cart (/checkout)",
+        "via": "checkoutPage.open()",
+        "expected": "Step 1 'Cart' shows the cart table"
+      },
+      {
+        "id": 3,
+        "intent": "Go through 'Proceed to checkout', the sign-in step (it greets the e2e customer by name) and a valid Austrian address",
+        "via": "checkoutPage.goToPaymentAs(signedInCustomer, buildAddress())",
+        "expected": "Step 4 'Payment' is shown"
+      },
+      {
+        "id": 4,
+        "intent": "Choose bankTransfer",
+        "via": "checkoutPage.choosePayment(paymentMethods.bankTransfer)",
+        "expected": "The method's fields appear"
+      },
+      {
+        "id": 5,
+        "intent": "Fill bank name, account name, account number",
+        "via": "fillBankTransfer(bankTransfers.valid)",
+        "expected": "No field errors"
+      },
+      {
+        "id": 6,
+        "intent": "'Check payment', then 'Confirm'",
+        "via": "placeOrder()",
+        "expected": "'Payment was successful', then the invoice number INV-..."
+      }
+    ],
+    "expected": [
+      "Bank transfer orders go through; apostrophes, periods and hyphens are allowed in the account name"
+    ],
+    "cleanup": "Places a real order on the test's own e2e account (the site has no order deletion)"
+  }
+}

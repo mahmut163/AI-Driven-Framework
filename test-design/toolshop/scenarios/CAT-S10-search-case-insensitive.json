@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-20T07:24:16+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CAT-S10-search-case-insensitive",
+    "title": "searching is not case sensitive",
+    "story": "catalog",
+    "criterion": "Searching is not case sensitive",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@catalog",
+      "@search"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)",
+      "The catalog is read from the API at run time: the public site is shared (others add products and change categories) and resets hourly, so lists and counts are not fixed"
+    ],
+    "testData": {
+      "term": "'PLIERS'"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page",
+        "via": "productListPage.open()",
+        "expected": "The product list is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Search for 'PLIERS'",
+        "via": "searchAndWait('PLIERS')",
+        "expected": "The same products as for 'pliers'"
+      }
+    ],
+    "expected": [
+      "Upper and lower case find the same products"
+    ],
+    "cleanup": null
+  }
+}

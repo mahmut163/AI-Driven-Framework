@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S29-carts-create",
+    "title": "a new cart is created empty with 201",
+    "story": "api-carts",
+    "criterion": "A new cart is created empty",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@api",
+      "@smoke"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)"
+    ],
+    "testData": {},
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Create a cart",
+        "via": "POST carts",
+        "expected": "201; an id"
+      },
+      {
+        "id": 2,
+        "intent": "Read the cart",
+        "via": "GET carts/{id}",
+        "expected": "200; no items"
+      }
+    ],
+    "expected": [
+      "Carts can be created"
+    ],
+    "cleanup": "Nothing to delete: the e2e customer, cart or order stays on the shared demo site until it resets its data"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-20T08:26:40+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "LOGIN-S22-email-case-insensitive",
+    "title": "the email address is not case sensitive",
+    "story": "login",
+    "criterion": "The email address is not case sensitive: the address typed in capitals logs the customer in",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@login",
+      "@usability"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)",
+      "A shared demo account is NEVER used here"
+    ],
+    "testData": {
+      "customer": "newCustomer (registered through the API)",
+      "email": "newCustomer.email in capitals"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page and click 'Sign in'",
+        "via": "loginPage.open()",
+        "expected": "The login form is visible"
+      },
+      {
+        "id": 2,
+        "intent": "Log in with the email address in capitals and the right password",
+        "via": "loginPage.login(email.toUpperCase(), password)",
+        "expected": "The account page opens with the customer's name in the menu"
+      }
+    ],
+    "expected": [
+      "Customers are not locked out by the letter case of their address"
+    ],
+    "cleanup": "Creates a real e2e customer account through the API (e2e-reg-<time>@example.com) on the shared demo site; the site has no account deletion and resets its data periodically"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "_description": "Page registry: each page object's file, its fixture name in tests and its page in the demo app. Components are not fixtures; pages hold them as fields (e.g. productDetailPage.header.cartCount). When adding a page, update this file and ui-tests/shopdemo/fixtures/index.ts.",
+  "pages": [
+    {
+      "name": "LoginPage",
+      "file": "ui-tests/shopdemo/pages/login.page.ts",
+      "fixture": "loginPage",
+      "routes": [
+        "login"
+      ]
+    },
+    {
+      "name": "ProductListPage",
+      "file": "ui-tests/shopdemo/pages/product-list.page.ts",
+      "fixture": "productListPage",
+      "routes": [
+        "products"
+      ]
+    },
+    {
+      "name": "ProductDetailPage",
+      "file": "ui-tests/shopdemo/pages/product-detail.page.ts",
+      "fixture": "productDetailPage",
+      "routes": [
+        "product"
+      ]
+    },
+    {
+      "name": "CartPage",
+      "file": "ui-tests/shopdemo/pages/cart.page.ts",
+      "fixture": "cartPage",
+      "routes": [
+        "cart"
+      ]
+    },
+    {
+      "name": "CheckoutPage",
+      "file": "ui-tests/shopdemo/pages/checkout.page.ts",
+      "fixture": "checkoutPage",
+      "routes": [
+        "checkout"
+      ]
+    },
+    {
+      "name": "OrderConfirmationPage",
+      "file": "ui-tests/shopdemo/pages/order-confirmation.page.ts",
+      "fixture": "orderPage",
+      "routes": [
+        "order"
+      ]
+    }
+  ],
+  "components": [
+    {
+      "name": "HeaderComponent",
+      "file": "ui-tests/shopdemo/components/header.component.ts",
+      "routes": [
+        "products",
+        "product",
+        "cart",
+        "checkout",
+        "order"
+      ]
+    }
+  ]
+}

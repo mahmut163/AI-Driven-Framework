@@ -1,0 +1,21 @@
+{
+  "story": "As a customer I want to see my orders and every detail of an invoice correctly, and nobody else's.",
+  "suite": "Invoices",
+  "acceptance_criteria": [
+    "The invoice list shows each order with its number, billing street, date and total under the column headings",
+    "A customer without orders sees an empty list, not an error",
+    "The details page groups the invoice under General Information, Billing Address, Payment Information and Products",
+    "General information shows the invoice number, date and total; subtotal and discount rows only appear with a discount",
+    "The billing address on the invoice is exactly the address of the order",
+    "Cash on delivery shows only the payment method",
+    "A bank transfer shows the bank name, account name and account number as entered",
+    "A card payment shows the card holder, but never the full card number or the CVV",
+    "Each product line shows the quantity, unit price and line total",
+    "A rental with a bought product shows the 'Discount (15%)' row and marks the rental line",
+    "More than half eco-friendly items show the 'Eco-Friendly Discount (5%)' row with the amount in green",
+    "A customer cannot open another customer's invoice by its address",
+    "The invoice can be downloaded as a PDF once the shop has generated it",
+    "The invoice pages need a login"
+  ],
+  "target_file": "ui-tests/toolshop/specs/invoices.spec.ts"
+}

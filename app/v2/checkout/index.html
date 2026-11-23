@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>ShopDemo - Ödeme (v2)</title>
+  <style>
+    body { font-family: sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; }
+    header { display: flex; justify-content: space-between; margin-bottom: 24px; }
+    input, button { padding: 8px; margin: 4px 0; }
+    .card { border: 1px solid #ccc; border-radius: 8px; padding: 12px; margin: 8px 0; }
+    .error { color: #b00020; } .warning { color: #8a5a00; font-weight: bold; } .ok { color: #1b6e2d; }
+    table { width: 100%; border-collapse: collapse; } td { padding: 6px; border-bottom: 1px solid #eee; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/products/"><strong>ShopDemo</strong></a>
+    <a id="cart-link" href="/cart/">Sepet (<span data-testid="cart-count">0</span>)</a>
+  </header>
+  <h1>Ödeme</h1>
+  <form id="checkout-form" novalidate>
+    <p><input id="full-name" placeholder="Ad soyad"></p>
+    <p><input id="address" placeholder="Adres"></p>
+    <p><input id="card-number" placeholder="Kart numarası"></p>
+    <p>Ödenecek tutar: <strong data-testid="checkout-total"></strong></p>
+    <button id="place-order" type="submit">Siparişi tamamla</button>
+    <div data-testid="checkout-error" class="error" hidden></div>
+  </form>
+  <script src="/shop.js"></script>
+  <script>
+    const cart = getCart();
+    const total = subtotal(cart) - discountFor(cart, localStorage.getItem('coupon') || '');
+    document.querySelector('[data-testid="checkout-total"]').textContent = fmt(total);
+    document.getElementById('checkout-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const filled = ['full-name', 'address', 'card-number'].every((id) => document.getElementById(id).value.trim());
+      const err = document.querySelector('[data-testid="checkout-error"]');
+      if (!cart.length) { err.textContent = 'Sepetiniz boş'; err.hidden = false; return; }
+      if (!filled) { err.textContent = 'Tüm alanlar zorunludur'; err.hidden = false; return; }
+      const id = 'SD-' + String(Math.floor(100000 + Math.random() * 900000));
+      localStorage.setItem('lastOrder', JSON.stringify({ id, total }));
+      localStorage.removeItem('cart');
+      localStorage.removeItem('coupon');
+      location.href = '/order/';
+    });
+  </script>
+</body>
+</html>

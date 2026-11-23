@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T12:20:03+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CONTACT-S07-attachment-wrong-type",
+    "title": "an attachment that is not a .txt file is rejected",
+    "story": "contact",
+    "criterion": "An attachment that is not a .txt file is rejected",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@contact",
+      "@negative",
+      "@attachment"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {
+      "attachment": "attachments.emptyPdf (e2e-empty.pdf, 0 bytes)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the contact page",
+        "via": "contactPage.open()",
+        "expected": "The contact form is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Fill in a valid form, attach an empty .pdf and press Send",
+        "via": "contactPage.send(buildContactMessage({ attachment: attachments.emptyPdf }))",
+        "expected": "'File should have a txt extension.' under the attachment"
+      },
+      {
+        "id": 3,
+        "intent": "Look for a confirmation",
+        "via": "contactPage.successMessage",
+        "expected": "No confirmation; nothing is sent"
+      }
+    ],
+    "expected": [
+      "Only .txt files are allowed"
+    ],
+    "cleanup": null
+  }
+}

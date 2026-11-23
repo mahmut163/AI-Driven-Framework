@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T12:30:24+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "INV-S02-list-empty",
+    "title": "a customer without orders sees an empty invoice list",
+    "story": "invoices",
+    "criterion": "A customer without orders sees an empty list, not an error",
+    "type": "negative",
+    "priority": "P3",
+    "tags": [
+      "@regression",
+      "@invoices",
+      "@negative"
+    ],
+    "preconditions": [
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "A new e2e customer, registered and logged in through the API (fixture signedInCustomer)"
+    ],
+    "testData": {},
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open My invoices",
+        "via": "invoicesPage.open()",
+        "expected": "Title 'Invoices', logged in as the customer, no rows"
+      }
+    ],
+    "expected": [
+      "No orders is a normal state"
+    ],
+    "cleanup": "Nothing to delete: the e2e account and its orders stay on the shared demo site until it resets its data"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "aqd-inventory/v1",
+  "producer": "inventory",
+  "generatedAt": "2026-11-23T07:30:42.214Z",
+  "target": "toolshop",
+  "screen": "invoice-list",
+  "path": "/account/invoices",
+  "items": [
+    {
+      "key": "heading:Invoices",
+      "kind": "heading",
+      "level": 1,
+      "text": "Invoices"
+    },
+    {
+      "key": "column:Invoice Number",
+      "kind": "column",
+      "text": "Invoice Number"
+    },
+    {
+      "key": "column:Billing Address",
+      "kind": "column",
+      "text": "Billing Address"
+    },
+    {
+      "key": "column:Invoice Date",
+      "kind": "column",
+      "text": "Invoice Date"
+    },
+    {
+      "key": "column:Total",
+      "kind": "column",
+      "text": "Total"
+    },
+    {
+      "key": "column:(empty)",
+      "kind": "column"
+    }
+  ]
+}

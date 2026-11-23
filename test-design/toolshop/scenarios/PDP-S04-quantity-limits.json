@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T12:20:03+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "PDP-S04-quantity-limits",
+    "title": "a typed quantity outside the allowed range is corrected to the nearest limit",
+    "story": "product-detail",
+    "criterion": "A typed quantity outside 1-99 is corrected to the nearest limit",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@product",
+      "@negative",
+      "@boundary"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {
+      "range": "rules.minQuantity..rules.maxQuantity (1..99)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Search for 'Combination Pliers' on the home page and open it",
+        "via": "productListPage.openProduct(products.combinationPliers.name)",
+        "expected": "The product page opens"
+      },
+      {
+        "id": 2,
+        "intent": "Type 0 in the quantity field and leave it",
+        "via": "productDetailPage.typeQuantity(0)",
+        "expected": "The field shows 1"
+      },
+      {
+        "id": 3,
+        "intent": "Type 100 in the quantity field and leave it",
+        "via": "productDetailPage.typeQuantity(100)",
+        "expected": "The field shows 99"
+      }
+    ],
+    "expected": [
+      "Out-of-range quantities cannot be entered"
+    ],
+    "cleanup": null,
+    "openQuestions": [
+      "The value is corrected silently; should the user be told that 99 is the maximum?"
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T07:19:23+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CART-S05-remove-product",
+    "title": "removing a product updates the cart total",
+    "story": "cart",
+    "criterion": "Removing a product from the cart updates the cart total",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@cart"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)"
+    ],
+    "testData": {
+      "items": "Claw Hammer x1, Combination Pliers x1"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Set-up: fill this browser tab's cart through the API with Claw Hammer x1 and Combination Pliers x1",
+        "via": "seedCart([...])",
+        "expected": "The cart exists; the header counter shows the item count"
+      },
+      {
+        "id": 2,
+        "intent": "Open the cart (/checkout)",
+        "via": "checkoutPage.open()",
+        "expected": "Step 1 'Cart' shows the cart table"
+      },
+      {
+        "id": 3,
+        "intent": "Click the red delete button on the Claw Hammer line",
+        "via": "checkoutPage.remove(name)",
+        "expected": "Notification 'Product deleted.'"
+      },
+      {
+        "id": 4,
+        "intent": "Read the cart",
+        "via": "cartLine / cartTotal",
+        "expected": "No Claw Hammer line; total $14.15"
+      }
+    ],
+    "expected": [
+      "Products can be removed and the total follows"
+    ],
+    "cleanup": "Anonymous carts only; nothing to clean",
+    "openQuestions": [
+      "The delete button has no text, label or test id (accessibility: screen readers announce nothing useful)."
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T07:19:23+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CART-S10-eco-discount",
+    "title": "more than half eco-friendly items get the eco discount",
+    "story": "cart",
+    "criterion": "More than half of the items rated CO2 A or B gets the 5% eco discount",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@cart",
+      "@calculation",
+      "@business-rule"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)"
+    ],
+    "testData": {
+      "items": "Safety Goggles x2 (CO2 B, $24.26) + Claw Hammer x1 (CO2 D): 2 of 3 items eco",
+      "rule": "rules.ecoDiscountPercent (5), share > rules.ecoShareThreshold (0.5)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Set-up: fill this browser tab's cart through the API with Safety Goggles x2 and Claw Hammer x1",
+        "via": "seedCart([...])",
+        "expected": "The cart exists; the header counter shows the item count"
+      },
+      {
+        "id": 2,
+        "intent": "Open the cart (/checkout)",
+        "via": "checkoutPage.open()",
+        "expected": "Step 1 'Cart' shows the cart table"
+      },
+      {
+        "id": 3,
+        "intent": "Read the summary rows",
+        "via": "cartSummaryLabels / cartEcoDiscount / cartTotal",
+        "expected": "Subtotal $60.00; 'Eco-Friendly Discount (5%)' - $3.00; Total $57.00"
+      }
+    ],
+    "expected": [
+      "Mostly eco-friendly carts get 5% off"
+    ],
+    "cleanup": "Anonymous carts only; nothing to clean",
+    "openQuestions": [
+      "The eco discount is calculated only in the browser (cart.component.ts), not by the API. Does the invoice show the same total? (check in the Account/Invoices module)"
+    ]
+  }
+}

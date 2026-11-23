@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T07:19:23+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CART-S06-remove-last-product",
+    "title": "removing the last product leaves an empty cart",
+    "story": "cart",
+    "criterion": "Removing the last product leaves an empty cart",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@cart"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)"
+    ],
+    "testData": {
+      "item": "Claw Hammer x1"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Set-up: fill this browser tab's cart through the API with Claw Hammer x1",
+        "via": "seedCart([...])",
+        "expected": "The cart exists; the header counter shows the item count"
+      },
+      {
+        "id": 2,
+        "intent": "Open the cart (/checkout)",
+        "via": "checkoutPage.open()",
+        "expected": "Step 1 'Cart' shows the cart table"
+      },
+      {
+        "id": 3,
+        "intent": "Delete the only line",
+        "via": "checkoutPage.remove(name)",
+        "expected": "'The cart is empty. Nothing to display.'; no 'Proceed to checkout' button"
+      }
+    ],
+    "expected": [
+      "An empty cart cannot be checked out"
+    ],
+    "cleanup": "Anonymous carts only; nothing to clean"
+  }
+}

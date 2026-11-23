@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S47-payment-card-this-month",
+    "title": "a credit card that expires at the end of this month is accepted",
+    "story": "api-payment",
+    "criterion": "A card is valid until the end of its expiry month",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@api",
+      "@boundary",
+      "@known-bug"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)"
+    ],
+    "testData": {
+      "expiry": "cardExpiry(0)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Check a card that expires this month",
+        "via": "POST payment/check",
+        "expected": "200"
+      }
+    ],
+    "expected": [
+      "Cards are valid through their expiry month"
+    ],
+    "cleanup": null,
+    "openQuestions": [
+      "Known bug (CHK-S12): the API refuses it ('after:today' compares with the 1st of the month). The test is marked test.fail until it is fixed."
+    ]
+  }
+}

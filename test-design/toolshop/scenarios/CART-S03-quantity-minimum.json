@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T07:19:23+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CART-S03-quantity-minimum",
+    "title": "a quantity below the minimum is corrected to the minimum",
+    "story": "cart",
+    "criterion": "A quantity below 1 is corrected to 1",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@cart",
+      "@negative",
+      "@boundary"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)"
+    ],
+    "testData": {
+      "item": "Claw Hammer x2",
+      "typed": "rules.minQuantity - 1 (0)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Set-up: fill this browser tab's cart through the API with Claw Hammer x2",
+        "via": "seedCart([...])",
+        "expected": "The cart exists; the header counter shows the item count"
+      },
+      {
+        "id": 2,
+        "intent": "Open the cart (/checkout)",
+        "via": "checkoutPage.open()",
+        "expected": "Step 1 'Cart' shows the cart table"
+      },
+      {
+        "id": 3,
+        "intent": "Type 0 into the quantity and leave the field",
+        "via": "checkoutPage.setQuantity(name, 0)",
+        "expected": "The field shows 1"
+      },
+      {
+        "id": 4,
+        "intent": "Read the line total",
+        "via": "linePriceOf",
+        "expected": "$11.48 (1 x unit price)"
+      }
+    ],
+    "expected": [
+      "A line can never have less than 1 item"
+    ],
+    "cleanup": "Anonymous carts only; nothing to clean",
+    "openQuestions": [
+      "The correction is silent: no message tells the user why 0 became 1. Removing is done with the delete button."
+    ]
+  }
+}

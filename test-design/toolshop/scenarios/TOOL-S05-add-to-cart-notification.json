@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T11:54:39+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "TOOL-S05-add-to-cart-notification",
+    "title": "adding to the cart shows a notification and updates the counter",
+    "story": "purchase",
+    "criterion": "Adding a product to the cart shows a notification and the cart counter shows the added quantity",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@smoke",
+      "@cart"
+    ],
+    "preconditions": [
+      "A demo customer is logged in (session saved by setup/auth.setup.ts)",
+      "The cart is empty"
+    ],
+    "testData": {
+      "product": "products.clawHammer",
+      "quantity": 2
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Search for Claw Hammer and open its detail page",
+        "via": "productListPage.openProduct(products.clawHammer.name)",
+        "expected": "The product detail page opens"
+      },
+      {
+        "id": 2,
+        "intent": "Set quantity 2 and add to cart",
+        "via": "productDetailPage.addToCart(2)",
+        "expected": "Notification 'Product added to shopping cart.' (messages.cart.productAdded)"
+      },
+      {
+        "id": 3,
+        "intent": "Look at the cart counter in the header",
+        "via": "productDetailPage.header.cartQuantity",
+        "expected": "The counter shows 2"
+      }
+    ],
+    "expected": [
+      "Adding a product is confirmed and counted"
+    ],
+    "cleanup": "The cart belongs to this browser session; it is discarded with it"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S34-carts-unknown-product",
+    "title": "an unknown product cannot be added (422)",
+    "story": "api-carts",
+    "criterion": "Only existing products can be added",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@api",
+      "@negative"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)",
+      "A new empty cart is created through the API (setup.createCart())"
+    ],
+    "testData": {
+      "product_id": "unknownProductId"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Add a product id that does not exist",
+        "via": "POST carts/{id}",
+        "expected": "422; 'The selected product id is invalid.'"
+      }
+    ],
+    "expected": [
+      "The cart holds only real products"
+    ],
+    "cleanup": "Nothing to delete: the e2e customer, cart or order stays on the shared demo site until it resets its data"
+  }
+}

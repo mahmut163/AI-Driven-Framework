@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T13:13:40+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "REG-S12-name-too-long",
+    "title": "first and last names longer than allowed are rejected",
+    "story": "registration",
+    "criterion": "Names longer than the allowed length are rejected",
+    "type": "negative",
+    "priority": "P3",
+    "tags": [
+      "@regression",
+      "@registration",
+      "@negative",
+      "@boundary"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {
+      "firstName": "41 characters (max 40)",
+      "lastName": "21 characters (max 20)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the registration page",
+        "via": "registerPage.open()",
+        "expected": "The registration form with 12 fields is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Fill in a valid registration with a 41-character first name and a 21-character last name and press Register",
+        "via": "registerPage.register(buildRegistration({ firstName, lastName }))",
+        "expected": "Server errors 'The first name field must not be greater than 40 characters.' and '... last name ... 20 characters.'"
+      },
+      {
+        "id": 3,
+        "intent": "Check where the user is",
+        "via": "page URL",
+        "expected": "Still on /auth/register; no account is created"
+      }
+    ],
+    "expected": [
+      "Name length limits are enforced"
+    ],
+    "cleanup": "Rejected before an account exists; nothing to clean",
+    "openQuestions": [
+      "The limits are only enforced by the server; the fields accept longer text without a maxlength. Last name allows only 20 characters, which is short for real names."
+    ]
+  }
+}

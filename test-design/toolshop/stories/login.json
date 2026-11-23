@@ -1,0 +1,30 @@
+{
+ "story": "As a customer I want to log in with my email and password to reach my account, see exactly why when I cannot, and have my account protected against guessing.",
+ "suite": "Login",
+ "acceptance_criteria": [
+  "A valid customer who logs in reaches the account page and sees their name in the menu",
+  "An unregistered email gets the invalid email or password error",
+  "A wrong password for an existing account gets the same invalid email or password error",
+  "A password typed with a different letter case is rejected",
+  "An SQL injection attempt in the password is refused like any wrong password",
+  "Leaving both fields empty shows the email and password required errors",
+  "Leaving only the email empty shows only the email required error",
+  "Leaving only the password empty shows only the password required error",
+  "Badly formatted email addresses are rejected with an email format error",
+  "A password shorter than 3 or longer than 40 characters gets a length error",
+  "Passwords of exactly 3 and 40 characters pass the length check and reach the server",
+  "Spaces typed around the email address are ignored and the customer logs in",
+  "After three wrong passwords the account is locked and even the right password is refused",
+  "After two wrong passwords the right password still logs the customer in",
+  "The eye button shows the typed password and hides it again",
+  "The login form links to registration and to password recovery",
+  "A visitor who is not logged in is sent from the account pages to the login page",
+  "A broken session token does not open the account page",
+  "A logged-in customer stays logged in after reloading the page",
+  "Signing out ends the session and the account pages ask for login again",
+  "The login page shows its heading, the field labels, the login button text and the Google sign-in button",
+  "The email address is not case sensitive: the address typed in capitals logs the customer in",
+  "The login error is announced to screen readers as soon as it appears"
+ ],
+ "target_file": "ui-tests/toolshop/specs/login.spec.ts"
+}

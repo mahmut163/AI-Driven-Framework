@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T11:54:39+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "TOOL-S08-checkout-invoice",
+    "title": "cash-on-delivery order shows an invoice number",
+    "story": "purchase",
+    "criterion": "After entering an address and choosing cash on delivery, the completed order shows an invoice number",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@smoke",
+      "@checkout"
+    ],
+    "preconditions": [
+      "The saved demo session is replaced: set-up through the API registers and logs in a new e2e customer (signedInCustomer), so the order never goes to a shared demo account",
+      "The cart is empty"
+    ],
+    "testData": {
+      "product": "products.clawHammer",
+      "address": "buildAddress() (Austria, 1010, house 1)",
+      "payment": "Cash on Delivery"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Add 1 Claw Hammer to the cart and open the cart",
+        "via": "productDetailPage.addToCart(), header.openCart()",
+        "expected": "Cart counter 1; cart step shown"
+      },
+      {
+        "id": 2,
+        "intent": "Proceed past the cart; the sign-in step greets the e2e customer by name; proceed",
+        "via": "checkoutPage.proceedToSignIn(), signInStep, proceedToAddress()",
+        "expected": "'Hello e2e Reg..., you are already logged in.'; the address step is shown"
+      },
+      {
+        "id": 3,
+        "intent": "Enter country, postcode and house number; let the site fill street/city/state",
+        "via": "checkoutPage.enterAddress(buildAddress())",
+        "expected": "Street, city and state are filled from the postcode"
+      },
+      {
+        "id": 4,
+        "intent": "Choose Cash on Delivery, check the payment, then confirm",
+        "via": "checkoutPage.payWith(paymentMethods.cashOnDelivery)",
+        "expected": "The payment success message appears, then the same button turns into 'Confirm' and places the order"
+      },
+      {
+        "id": 5,
+        "intent": "Read the confirmation",
+        "via": "checkoutPage.orderConfirmation",
+        "expected": "'Thanks for your order!' and an invoice number like INV-2026000091 (rules.invoiceNumberPattern)"
+      }
+    ],
+    "expected": [
+      "An order can be completed end to end and receives an invoice number"
+    ],
+    "cleanup": "Places a real order on the test's own e2e account (the site has no order deletion); never on a demo account",
+    "openQuestions": [
+      "Overwriting the postcode-filled city makes the server reject the order (422); the test must not do that",
+      "Changed 2026-11-19: this test used to order with the shared demo account from the saved session; orders now go to the test's own e2e account."
+    ]
+  }
+}

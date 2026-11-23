@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T12:20:03+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CONTACT-S05-message-too-short",
+    "title": "a message one character shorter than the minimum is rejected",
+    "story": "contact",
+    "criterion": "A message shorter than 50 characters is rejected",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@contact",
+      "@negative",
+      "@boundary"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {
+      "message": "textOfLength(49)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the contact page",
+        "via": "contactPage.open()",
+        "expected": "The contact form is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Fill in a valid form with a 49-character message and press Send",
+        "via": "contactPage.send(buildContactMessage({ message: textOfLength(49) }))",
+        "expected": "'Message must be minimal 50 characters' under the message"
+      },
+      {
+        "id": 3,
+        "intent": "Look for a confirmation",
+        "via": "contactPage.successMessage",
+        "expected": "No confirmation; nothing is sent"
+      }
+    ],
+    "expected": [
+      "The lower boundary minus one is refused"
+    ],
+    "cleanup": null
+  }
+}

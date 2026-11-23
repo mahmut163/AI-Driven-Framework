@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "aqd-inventory/v1",
+  "producer": "inventory",
+  "generatedAt": "2026-11-23T07:30:03.129Z",
+  "target": "toolshop",
+  "screen": "product-detail",
+  "path": "/product/:id",
+  "items": [
+    {
+      "key": "heading:Combination Pliers",
+      "kind": "heading",
+      "level": 1,
+      "text": "Combination Pliers"
+    },
+    {
+      "key": "heading:Specifications",
+      "kind": "heading",
+      "level": 3,
+      "text": "Specifications"
+    },
+    {
+      "key": "heading:Related products",
+      "kind": "heading",
+      "level": 2,
+      "text": "Related products"
+    },
+    {
+      "key": "field:quantity",
+      "kind": "field",
+      "testId": "quantity",
+      "type": "number",
+      "label": "Quantity"
+    },
+    {
+      "key": "button:decrease-quantity",
+      "kind": "button",
+      "testId": "decrease-quantity",
+      "name": "Decrease quantity"
+    },
+    {
+      "key": "button:increase-quantity",
+      "kind": "button",
+      "testId": "increase-quantity",
+      "name": "Increase quantity"
+    },
+    {
+      "key": "button:add-to-cart",
+      "kind": "button",
+      "testId": "add-to-cart",
+      "text": "Add to cart"
+    },
+    {
+      "key": "button:add-to-favorites",
+      "kind": "button",
+      "testId": "add-to-favorites",
+      "text": "Add to favourites"
+    },
+    {
+      "key": "button:add-to-compare",
+      "kind": "button",
+      "testId": "add-to-compare",
+      "text": "Compare"
+    },
+    {
+      "key": "link:Helinton Fantin",
+      "kind": "link",
+      "text": "Helinton Fantin",
+      "href": "https://unsplash.com/@fantin"
+    },
+    {
+      "key": "link:Unsplash",
+      "kind": "link",
+      "text": "Unsplash",
+      "href": "https://unsplash.com/photos/W8BNwvOvW4M"
+    },
+    {
+      "key": "element:unit-price",
+      "kind": "element",
+      "testId": "unit-price",
+      "tag": "span"
+    },
+    {
+      "key": "element:co2-rating-badge",
+      "kind": "element",
+      "testId": "co2-rating-badge",
+      "tag": "div"
+    },
+    {
+      "key": "element:product-description",
+      "kind": "element",
+      "testId": "product-description",
+      "tag": "p"
+    },
+    {
+      "key": "element:product-specs",
+      "kind": "element",
+      "testId": "product-specs",
+      "tag": "table"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T12:20:03+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "PDP-S05-out-of-stock",
+    "title": "an out of stock product cannot be added to the cart",
+    "story": "product-detail",
+    "criterion": "An out of stock product shows the label and cannot be added to the cart",
+    "type": "negative",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@product",
+      "@negative",
+      "@cart"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {
+      "product": "products.longNosePliers (seeded as out of stock)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Search for 'Long Nose Pliers' and open it",
+        "via": "productListPage.openProduct(products.longNosePliers.name)",
+        "expected": "The product page opens"
+      },
+      {
+        "id": 2,
+        "intent": "Look at the stock information",
+        "via": "productDetailPage.outOfStock",
+        "expected": "'Out of stock' in red"
+      },
+      {
+        "id": 3,
+        "intent": "Try the purchase controls",
+        "via": "productDetailPage.addToCartButton, quantityInput, increase/decreaseQuantityButton",
+        "expected": "All four are disabled"
+      }
+    ],
+    "expected": [
+      "A product that is not in stock cannot be bought"
+    ],
+    "cleanup": null,
+    "openQuestions": [
+      "Stock comes from the shared site's data; if someone restocks the product the test data must change, not the test"
+    ]
+  }
+}

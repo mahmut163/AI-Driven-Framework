@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-20T08:53:53+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CART-S16-page-texts",
+    "title": "the cart shows the checkout steps, the column headings and a label for each quantity",
+    "story": "cart",
+    "criterion": "The cart shows the step indicator with Cart as the current step, the column headings and a label for each quantity",
+    "type": "positive",
+    "priority": "P3",
+    "tags": [
+      "@regression",
+      "@cart",
+      "@ui-text",
+      "@accessibility"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "The cart is filled through the API (seedCart); prices are today's prices from the API (liveProducts)"
+    ],
+    "testData": {
+      "cart": "1 x Claw Hammer"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the cart",
+        "via": "checkoutPage.open()",
+        "expected": "The cart step is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Read the step indicator",
+        "via": "stepLabels / currentStepLabel",
+        "expected": "Cart, Sign in, Billing Address, Payment; Cart is current"
+      },
+      {
+        "id": 3,
+        "intent": "Read the column headings",
+        "via": "cartColumnHeadings",
+        "expected": "Item, Quantity, Price, Total, (empty)"
+      },
+      {
+        "id": 4,
+        "intent": "Read the quantity field's accessible name",
+        "via": "quantityOf(name)",
+        "expected": "'Quantity for Claw Hammer'"
+      }
+    ],
+    "expected": [
+      "The customer knows where they are and what each column means"
+    ],
+    "cleanup": "Nothing to delete: an anonymous cart without an order"
+  }
+}

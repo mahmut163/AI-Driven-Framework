@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T12:20:03+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CONTACT-S09-subject-options",
+    "title": "the subject list offers the six support topics",
+    "story": "contact",
+    "criterion": "The subject list offers exactly the six support topics",
+    "type": "positive",
+    "priority": "P3",
+    "tags": [
+      "@regression",
+      "@contact"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {
+      "subjects": "subjects (data/contact.ts)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the contact page",
+        "via": "contactPage.open()",
+        "expected": "The contact form is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Open the subject list",
+        "via": "contactPage.subjectChoices",
+        "expected": "Customer service, Webmaster, Return, Payments, Warranty, Status of my order (in this order), after the 'Select a subject *' placeholder"
+      }
+    ],
+    "expected": [
+      "The subject list matches the support topics"
+    ],
+    "cleanup": null
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "aqd-inventory/v1",
+  "producer": "inventory",
+  "generatedAt": "2026-11-23T07:30:20.623Z",
+  "target": "toolshop",
+  "screen": "checkout-guest",
+  "path": "/checkout",
+  "items": [
+    {
+      "key": "heading:Continue as Guest",
+      "kind": "heading",
+      "level": 3,
+      "text": "Continue as Guest"
+    },
+    {
+      "key": "field:guest-email",
+      "kind": "field",
+      "testId": "guest-email",
+      "type": "email",
+      "label": "Email address *",
+      "placeholder": "Your email",
+      "required": true
+    },
+    {
+      "key": "field:guest-first-name",
+      "kind": "field",
+      "testId": "guest-first-name",
+      "type": "text",
+      "label": "First name *",
+      "placeholder": "Your first name",
+      "required": true
+    },
+    {
+      "key": "field:guest-last-name",
+      "kind": "field",
+      "testId": "guest-last-name",
+      "type": "text",
+      "label": "Last name *",
+      "placeholder": "Your last name",
+      "required": true
+    },
+    {
+      "key": "button:guest-submit",
+      "kind": "button",
+      "testId": "guest-submit",
+      "text": "Continue as Guest"
+    },
+    {
+      "key": "link:Sign in",
+      "kind": "link",
+      "text": "Sign in",
+      "href": "#signin-tab"
+    },
+    {
+      "key": "link:Continue as Guest",
+      "kind": "link",
+      "text": "Continue as Guest",
+      "href": "#guest-tab"
+    }
+  ]
+}

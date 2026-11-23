@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S35-carts-thor-hammer",
+    "title": "only one Thor Hammer is allowed in a cart (400)",
+    "story": "api-carts",
+    "criterion": "A cart can hold only one Thor Hammer",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@api",
+      "@negative"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)",
+      "A new empty cart is created through the API (setup.createCart())"
+    ],
+    "testData": {
+      "product": "Thor Hammer",
+      "rule": "rules.maxThorHammers (1)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Add one Thor Hammer",
+        "via": "POST carts/{id}",
+        "expected": "200"
+      },
+      {
+        "id": 2,
+        "intent": "Add another Thor Hammer",
+        "via": "POST carts/{id}",
+        "expected": "400; 'You can only have one Thor Hammer in the cart.'"
+      }
+    ],
+    "expected": [
+      "The business limit is enforced by the API"
+    ],
+    "cleanup": "Nothing to delete: the e2e customer, cart or order stays on the shared demo site until it resets its data"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T12:20:03+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CONTACT-S01-send-message",
+    "title": "a complete message is sent and confirmed",
+    "story": "contact",
+    "criterion": "A visitor who fills in all required fields gets a thank-you confirmation",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@smoke",
+      "@contact"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {
+      "message": "buildContactMessage() (subject Webmaster, message 70 characters)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the contact page",
+        "via": "contactPage.open()",
+        "expected": "The contact form is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Fill in first name, last name, email, subject and a message of 70 characters",
+        "via": "contactPage.fill(buildContactMessage())",
+        "expected": "No field shows an error"
+      },
+      {
+        "id": 3,
+        "intent": "Press Send",
+        "via": "contactPage.submit()",
+        "expected": "'Thanks for your message! We will contact you shortly.' (messages.contact.sent)"
+      },
+      {
+        "id": 4,
+        "intent": "Look at the form",
+        "via": "contactPage.submitButton",
+        "expected": "The form is replaced by the confirmation (Send button gone)"
+      }
+    ],
+    "expected": [
+      "A valid message is accepted and confirmed"
+    ],
+    "cleanup": "Sends a real message to the shared demo site; sender is e2e-contact-<timestamp>@example.com and the text starts with 'e2e automated check' so it is recognisable as test traffic"
+  }
+}

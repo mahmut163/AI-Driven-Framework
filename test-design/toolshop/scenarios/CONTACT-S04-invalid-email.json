@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T12:20:03+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CONTACT-S04-invalid-email",
+    "title": "an invalid email address is rejected",
+    "story": "contact",
+    "criterion": "An invalid email address is rejected with a format error",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@contact",
+      "@negative",
+      "@validation"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {
+      "email": "invalidEmails.noAtSign ('e2e-not-an-email')"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the contact page",
+        "via": "contactPage.open()",
+        "expected": "The contact form is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Fill in a valid message but an email without '@' and press Send",
+        "via": "contactPage.send(buildContactMessage({ email }))",
+        "expected": "'Email format is invalid' under the email field"
+      },
+      {
+        "id": 3,
+        "intent": "Look for a confirmation",
+        "via": "contactPage.successMessage",
+        "expected": "No confirmation; nothing is sent"
+      }
+    ],
+    "expected": [
+      "Malformed email addresses are refused"
+    ],
+    "cleanup": null,
+    "openQuestions": [
+      "'a@b' (no top-level domain) is accepted by the form (seen during exploration on 2026-11-18). Should the address require a domain like 'example.com'?"
+    ]
+  }
+}

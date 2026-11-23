@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T13:13:40+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "REG-S02-required-fields",
+    "title": "the empty registration form shows a required error for every field",
+    "story": "registration",
+    "criterion": "Submitting the empty form shows a required error for every field",
+    "type": "negative",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@registration",
+      "@negative",
+      "@validation"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {},
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the registration page",
+        "via": "registerPage.open()",
+        "expected": "The registration form with 12 fields is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Press Register without filling anything",
+        "via": "registerPage.submit()",
+        "expected": "A required error under each of the 12 fields: First name, Last name, Date of Birth, Country, Postcode, House number, Street, City, State, Phone, Email, Password"
+      },
+      {
+        "id": 3,
+        "intent": "Check where the user is",
+        "via": "page URL",
+        "expected": "Still on /auth/register"
+      }
+    ],
+    "expected": [
+      "Every field is mandatory and named in its error"
+    ],
+    "cleanup": null,
+    "openQuestions": [
+      "The password field shows three messages at once when empty ('Password is required', 'minimal 6 characters', 'invalid characters'); only the first applies."
+    ]
+  }
+}

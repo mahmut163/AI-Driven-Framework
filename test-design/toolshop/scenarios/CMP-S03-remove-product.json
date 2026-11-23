@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T12:20:03+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CMP-S03-remove-product",
+    "title": "removing a product from the comparison leaves the others",
+    "story": "comparison",
+    "criterion": "Removing a product from the comparison leaves the others",
+    "type": "positive",
+    "priority": "P3",
+    "tags": [
+      "@regression",
+      "@comparison"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {},
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open Combination Pliers and press Compare, then open Long Nose Pliers and press Compare",
+        "via": "selectForComparison(productListPage, productDetailPage, [...])",
+        "expected": "The comparison bar shows '2 product(s) selected'"
+      },
+      {
+        "id": 2,
+        "intent": "Press 'Compare Now'",
+        "via": "productDetailPage.comparisonBar.compareNow()",
+        "expected": "The comparison page (/comparison) opens"
+      },
+      {
+        "id": 3,
+        "intent": "Press × above Long Nose Pliers",
+        "via": "comparisonPage.removeProduct('Long Nose Pliers')",
+        "expected": "Only the Combination Pliers column is left"
+      }
+    ],
+    "expected": [
+      "A single product can be removed"
+    ],
+    "cleanup": "The selection lives in the browser session; it is discarded with it"
+  }
+}

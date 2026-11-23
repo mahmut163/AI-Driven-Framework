@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T07:05:45+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "LOGIN-S09-email-format",
+    "title": "badly formatted email addresses are rejected with a format error",
+    "story": "login",
+    "criterion": "Badly formatted email addresses are rejected with an email format error",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@login",
+      "@negative",
+      "@validation"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {
+      "emails": "invalidLoginEmails: 'e2e-no-at-sign', 'e2e@', '@example.com', 'e2e user@example.com'"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page and click 'Sign in'",
+        "via": "loginPage.open()",
+        "expected": "The login form is visible"
+      },
+      {
+        "id": 2,
+        "intent": "For each email: type it with a valid password and press Login",
+        "via": "loginPage.login(email, unknownUser.password)",
+        "expected": "'Email format is invalid' for every one"
+      },
+      {
+        "id": 3,
+        "intent": "Look for a server answer",
+        "via": "loginPage.loginError",
+        "expected": "None: nothing was sent"
+      }
+    ],
+    "expected": [
+      "Malformed emails never reach the server"
+    ],
+    "cleanup": null,
+    "openQuestions": [
+      "Refused in the browser; nothing is sent to the server",
+      "Measured 2026-11-19: 'a@b' (no dot in the domain) is ACCEPTED as valid by the form, as in the contact form. Should a top-level domain be required?"
+    ]
+  }
+}

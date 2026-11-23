@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T12:30:24+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "INV-S12-other-customers-invoice",
+    "title": "another customer cannot see an invoice through its address",
+    "story": "invoices",
+    "criterion": "A customer cannot open another customer's invoice by its address",
+    "type": "negative",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@invoices",
+      "@security"
+    ],
+    "preconditions": [
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "A new e2e customer, registered and logged in through the API (fixture signedInCustomer)",
+      "A second e2e customer with an order of their own (placed through the API)"
+    ],
+    "testData": {
+      "stranger": "a second new e2e customer with an order"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the stranger's invoice by its id",
+        "via": "invoicesPage.openDetails(strangersOrder.id)",
+        "expected": "'This invoice doesn't exist.'; no invoice fields, the number appears nowhere"
+      }
+    ],
+    "expected": [
+      "Invoices are private on the screen too (API-S53 covers the API)"
+    ],
+    "cleanup": "Nothing to delete: the e2e account and its orders stay on the shared demo site until it resets its data"
+  }
+}

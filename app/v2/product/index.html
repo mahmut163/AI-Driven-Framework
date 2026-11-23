@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>ShopDemo - Ürün (v2)</title>
+  <style>
+    body { font-family: sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; }
+    header { display: flex; justify-content: space-between; margin-bottom: 24px; }
+    input, button { padding: 8px; margin: 4px 0; }
+    .card { border: 1px solid #ccc; border-radius: 8px; padding: 12px; margin: 8px 0; }
+    .error { color: #b00020; } .warning { color: #8a5a00; font-weight: bold; } .ok { color: #1b6e2d; }
+    table { width: 100%; border-collapse: collapse; } td { padding: 6px; border-bottom: 1px solid #eee; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/products/"><strong>ShopDemo</strong></a>
+    <a id="cart-link" href="/cart/">Sepet (<span data-testid="cart-count">0</span>)</a>
+  </header>
+  <!-- v2 değişikliği: sepete ekleme butonunun id'si yeniden adlandırıldı (self-heal vakası). -->
+  <main>
+    <h1 id="product-name"></h1>
+    <p data-testid="product-price"></p>
+    <label>Adet <input id="qty" type="number" min="1" value="1"></label>
+    <button id="add-to-basket" type="button">Sepete ekle</button>
+    <p data-testid="cart-toast" class="ok" hidden>Ürün sepete eklendi</p>
+    <p><a id="go-to-cart" href="/cart/">Sepete git</a></p>
+  </main>
+  <script src="/shop.js"></script>
+  <script>
+    const pid = Number(new URLSearchParams(location.search).get('id')) || 1;
+    const p = product(pid);
+    document.getElementById('product-name').textContent = p.name;
+    document.querySelector('main [data-testid="product-price"]').textContent = fmt(p.price);
+    document.getElementById('add-to-basket').addEventListener('click', () => {
+      const q = Math.max(1, Number(document.getElementById('qty').value) || 1);
+      addToCart(p.id, q);
+      document.querySelector('[data-testid="cart-toast"]').hidden = false;
+    });
+  </script>
+</body>
+</html>

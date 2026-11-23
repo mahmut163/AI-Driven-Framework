@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-20T08:26:40+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "LOGIN-S23-error-announced",
+    "title": "the login error is announced to screen readers",
+    "story": "login",
+    "criterion": "The login error is announced to screen readers as soon as it appears",
+    "type": "negative",
+    "priority": "P3",
+    "tags": [
+      "@regression",
+      "@login",
+      "@accessibility",
+      "@negative"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {
+      "user": "unknownUser (no such account; no demo account is touched)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page and click 'Sign in'",
+        "via": "loginPage.open()",
+        "expected": "The login form is visible"
+      },
+      {
+        "id": 2,
+        "intent": "Log in with an unknown email",
+        "via": "loginPage.attemptLogin(unknownUser...)",
+        "expected": "'Invalid email or password'"
+      },
+      {
+        "id": 3,
+        "intent": "Check how the error is announced",
+        "via": "loginError aria-live",
+        "expected": "aria-live='assertive' on the error box"
+      }
+    ],
+    "expected": [
+      "A blind user hears why the login failed"
+    ],
+    "cleanup": null
+  }
+}

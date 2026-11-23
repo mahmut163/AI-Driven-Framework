@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-20T08:53:53+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CART-S18-remove-by-keyboard",
+    "title": "the remove button can be reached by keyboard and has a name",
+    "story": "cart",
+    "criterion": "The remove button can be reached by keyboard and has a name for screen readers",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@cart",
+      "@accessibility",
+      "@known-bug"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "The cart is filled through the API (seedCart); prices are today's prices from the API (liveProducts)"
+    ],
+    "testData": {
+      "cart": "1 x Claw Hammer"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the cart",
+        "via": "checkoutPage.open()",
+        "expected": "The cart step is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Focus the quantity field and press Tab",
+        "via": "keyboard Tab",
+        "expected": "The remove button of that line has the focus"
+      },
+      {
+        "id": 3,
+        "intent": "Read the button's accessible name",
+        "via": "toHaveAccessibleName",
+        "expected": "Not empty"
+      },
+      {
+        "id": 4,
+        "intent": "Press Enter",
+        "via": "keyboard Enter",
+        "expected": "The line is removed"
+      }
+    ],
+    "expected": [
+      "Keyboard and screen-reader users can remove a product"
+    ],
+    "cleanup": "Nothing to delete: an anonymous cart without an order",
+    "openQuestions": [
+      "Known bug (checked on 2026-11-20): the button is an <a> without href, text or aria-label; it cannot take focus. Marked test.fail until fixed."
+    ]
+  }
+}

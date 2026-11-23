@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T12:20:03+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "PDP-S08-unknown-product",
+    "title": "an unknown product address shows no product and nothing to buy",
+    "story": "product-detail",
+    "criterion": "An unknown product address shows no product and nothing to buy",
+    "type": "negative",
+    "priority": "P3",
+    "tags": [
+      "@regression",
+      "@product",
+      "@negative"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {
+      "id": "unknownProductId (01AAAAAAAAAAAAAAAAAAAAAAAA)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open /product/<unknown id> directly",
+        "via": "productDetailPage.openById(unknownProductId)",
+        "expected": "The page loads (the 'Related products' heading is shown)"
+      },
+      {
+        "id": 2,
+        "intent": "Look for the product",
+        "via": "productDetailPage.productName, addToCartButton",
+        "expected": "No product name and no Add to cart button"
+      }
+    ],
+    "expected": [
+      "A wrong address never offers something to buy"
+    ],
+    "cleanup": null,
+    "openQuestions": [
+      "The page stays empty without a 'product not found' message. Old links (product ids change when the site resets) lead here; a message would help the user."
+    ]
+  }
+}

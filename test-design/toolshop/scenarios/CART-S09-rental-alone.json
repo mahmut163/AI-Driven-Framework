@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T07:19:23+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CART-S09-rental-alone",
+    "title": "a rental alone gets no discount",
+    "story": "cart",
+    "criterion": "A rental alone gets no discount",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@cart",
+      "@business-rule",
+      "@boundary"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)"
+    ],
+    "testData": {
+      "item": "Excavator x1 (rental)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Set-up: fill this browser tab's cart through the API with Excavator x1",
+        "via": "seedCart([...])",
+        "expected": "The cart exists; the header counter shows the item count"
+      },
+      {
+        "id": 2,
+        "intent": "Open the cart (/checkout)",
+        "via": "checkoutPage.open()",
+        "expected": "Step 1 'Cart' shows the cart table"
+      },
+      {
+        "id": 3,
+        "intent": "Read the summary",
+        "via": "cartDiscount / cartTotal",
+        "expected": "No discount row; total $136.50"
+      }
+    ],
+    "expected": [
+      "The combo discount needs both kinds of product"
+    ],
+    "cleanup": "Anonymous carts only; nothing to clean"
+  }
+}

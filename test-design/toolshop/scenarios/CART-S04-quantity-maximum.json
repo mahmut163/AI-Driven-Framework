@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T07:19:23+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CART-S04-quantity-maximum",
+    "title": "a quantity above the maximum is limited to the maximum with a warning",
+    "story": "cart",
+    "criterion": "A quantity above 99 is limited to 99 with a warning",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@cart",
+      "@negative",
+      "@boundary"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)"
+    ],
+    "testData": {
+      "item": "Slip Joint Pliers x1 ($9.17)",
+      "typed": "rules.maxQuantity + 1 (100)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Set-up: fill this browser tab's cart through the API with Slip Joint Pliers x1",
+        "via": "seedCart([...])",
+        "expected": "The cart exists; the header counter shows the item count"
+      },
+      {
+        "id": 2,
+        "intent": "Open the cart (/checkout)",
+        "via": "checkoutPage.open()",
+        "expected": "Step 1 'Cart' shows the cart table"
+      },
+      {
+        "id": 3,
+        "intent": "Type 100 into the quantity and leave the field",
+        "via": "checkoutPage.setQuantity(name, 100)",
+        "expected": "Warning 'You can order at most 99 of this product.'; the field shows 99"
+      },
+      {
+        "id": 4,
+        "intent": "Read the line total",
+        "via": "linePriceOf",
+        "expected": "$907.83 (99 x $9.17)"
+      }
+    ],
+    "expected": [
+      "At most 99 of a product per order"
+    ],
+    "cleanup": "Anonymous carts only; nothing to clean",
+    "openQuestions": [
+      "Amounts of $1,000 or more are shown with a thousands separator; a cheap product keeps this check simple."
+    ]
+  }
+}

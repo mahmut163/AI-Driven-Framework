@@ -1,0 +1,10 @@
+{
+  "story": "As a customer I want to log in with my email and password so that I can shop.",
+  "acceptance_criteria": [
+    "A user who logs in with a valid email and password is redirected to the product list",
+    "An error message appears when the password is wrong",
+    "Login is blocked and a required-field warning appears when email and password are left empty",
+    "After 5 failed attempts the account is locked and a lock warning appears"
+  ],
+  "target_file": "ui-tests/shopdemo/specs/login.spec.ts"
+}

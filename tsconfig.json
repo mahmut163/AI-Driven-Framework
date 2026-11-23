@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "node16",
+    "moduleResolution": "node16",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "types": ["node"],
+    // Shared test data, API client and helpers: import from "@test-support/<target>/data/..." in any layer.
+    "paths": { "@test-support/*": ["./test-support/*"] }
+  },
+  "include": [
+    "ui-tests/**/*.ts",
+    "api-tests/**/*.ts",
+    "test-support/**/*.ts",
+    "output/workspace/ui-tests/**/*.ts",
+    "playwright.config.ts"
+  ]
+}

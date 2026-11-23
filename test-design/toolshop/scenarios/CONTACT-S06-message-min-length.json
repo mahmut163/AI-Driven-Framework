@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T12:20:03+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CONTACT-S06-message-min-length",
+    "title": "a message of exactly the minimum length is accepted",
+    "story": "contact",
+    "criterion": "A message of exactly 50 characters is accepted",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@contact",
+      "@boundary"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {
+      "message": "textOfLength(50)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the contact page",
+        "via": "contactPage.open()",
+        "expected": "The contact form is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Fill in a valid form with a message of exactly 50 characters and press Send",
+        "via": "contactPage.send(buildContactMessage({ message: textOfLength(50) }))",
+        "expected": "No message error; the thank-you confirmation is shown"
+      }
+    ],
+    "expected": [
+      "The lower boundary itself is accepted"
+    ],
+    "cleanup": "Sends a real message to the shared demo site; sender is e2e-contact-<timestamp>@example.com and the text starts with 'e2e automated check' so it is recognisable as test traffic",
+    "openQuestions": [
+      "No maximum length is enforced on the message (260 characters were accepted during exploration). Is there an upper limit?"
+    ]
+  }
+}

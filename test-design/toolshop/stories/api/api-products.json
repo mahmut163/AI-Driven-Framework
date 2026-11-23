@@ -1,0 +1,16 @@
+{
+  "story": "As an API client I want to list, search and read products, with the same paging and data the shop shows.",
+  "suite": "Product catalog (API)",
+  "acceptance_criteria": [
+    "The product list is paged, nine products per page",
+    "Every listed product has an id, name, price, brand and category",
+    "A page after the last one is empty",
+    "Search finds every product whose name contains the term",
+    "Search is not case sensitive",
+    "A search without matches returns an empty list",
+    "One product is returned with price, brand, category and specifications",
+    "An unknown product id answers 404",
+    "Filtering by brand returns only that brand's products"
+  ],
+  "target_file": "api-tests/toolshop/specs/products.spec.ts"
+}

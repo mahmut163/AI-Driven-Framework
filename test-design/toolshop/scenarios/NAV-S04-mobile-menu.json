@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T12:20:03+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "NAV-S04-mobile-menu",
+    "title": "on a small screen the menu opens from the menu button",
+    "story": "navigation",
+    "criterion": "On a small screen the menu is collapsed behind the menu button",
+    "type": "positive",
+    "priority": "P3",
+    "tags": [
+      "@regression",
+      "@navigation",
+      "@responsive"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {
+      "viewport": "viewports.mobile (375 x 812)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page on a 375 px wide screen",
+        "via": "page.setViewportSize(viewports.mobile), productListPage.open()",
+        "expected": "The menu links are hidden"
+      },
+      {
+        "id": 2,
+        "intent": "Press the menu button",
+        "via": "header.menuToggle",
+        "expected": "The menu opens and 'Contact' is visible"
+      }
+    ],
+    "expected": [
+      "The header works on phones"
+    ],
+    "cleanup": null
+  }
+}

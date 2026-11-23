@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T07:05:45+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "LOGIN-S20-sign-out",
+    "title": "signing out ends the session and the account pages ask for login again",
+    "story": "login",
+    "criterion": "Signing out ends the session and the account pages ask for login again",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@login",
+      "@session",
+      "@security"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {
+      "users": "users.customers"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page and click 'Sign in'",
+        "via": "loginPage.open()",
+        "expected": "The login form is visible"
+      },
+      {
+        "id": 2,
+        "intent": "Log in with a demo account",
+        "via": "loginPage.loginWithAvailableAccount(users.customers)",
+        "expected": "The account page (/account) opens"
+      },
+      {
+        "id": 3,
+        "intent": "Open the user menu and click 'Sign out'",
+        "via": "header.signOut()",
+        "expected": "The page reloads; the 'Sign in' link is shown"
+      },
+      {
+        "id": 4,
+        "intent": "Open /account directly",
+        "via": "accountPage.open()",
+        "expected": "The login page (/auth/login) opens"
+      }
+    ],
+    "expected": [
+      "After signing out the account is not reachable from this browser"
+    ],
+    "cleanup": null,
+    "openQuestions": [
+      "Sign out only deletes the token in the browser; the server is not told (source: header logout() calls tokenStorage.signOut()). A copied token stays valid until it expires. Should sign out invalidate it on the server?"
+    ]
+  }
+}

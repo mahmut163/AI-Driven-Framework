@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T07:05:45+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "LOGIN-S07-email-required",
+    "title": "an empty email alone shows only the email required error",
+    "story": "login",
+    "criterion": "Leaving only the email empty shows only the email required error",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@login",
+      "@negative",
+      "@validation"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {
+      "password": "unknownUser.password"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page and click 'Sign in'",
+        "via": "loginPage.open()",
+        "expected": "The login form is visible"
+      },
+      {
+        "id": 2,
+        "intent": "Type only a password and press Login",
+        "via": "loginPage.login('', password)",
+        "expected": "'Email is required'; no password error"
+      }
+    ],
+    "expected": [
+      "Each field reports only its own problem"
+    ],
+    "cleanup": null,
+    "openQuestions": [
+      "Refused in the browser; nothing is sent to the server"
+    ]
+  }
+}

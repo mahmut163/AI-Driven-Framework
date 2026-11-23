@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "aqd-inventory/v1",
+  "producer": "inventory",
+  "generatedAt": "2026-11-23T07:30:10.272Z",
+  "target": "toolshop",
+  "screen": "login",
+  "path": "/auth/login",
+  "items": [
+    {
+      "key": "heading:Login",
+      "kind": "heading",
+      "level": 3,
+      "text": "Login"
+    },
+    {
+      "key": "field:email",
+      "kind": "field",
+      "testId": "email",
+      "type": "email",
+      "label": "Email address *",
+      "placeholder": "Your email",
+      "required": true
+    },
+    {
+      "key": "field:password",
+      "kind": "field",
+      "testId": "password",
+      "type": "password",
+      "label": "Password *",
+      "placeholder": "Your password"
+    },
+    {
+      "key": "button:Sign in with Google",
+      "kind": "button",
+      "text": "Sign in with Google",
+      "name": "Sign in with Google"
+    },
+    {
+      "key": "button:unnamed button.btn.btn-outline-secondary",
+      "kind": "button",
+      "unnamed": true
+    },
+    {
+      "key": "button:login-submit",
+      "kind": "button",
+      "testId": "login-submit",
+      "text": "Login",
+      "name": "Login"
+    },
+    {
+      "key": "link:register-link",
+      "kind": "link",
+      "testId": "register-link",
+      "text": "Register your account",
+      "href": "/auth/register"
+    },
+    {
+      "key": "link:forgot-password-link",
+      "kind": "link",
+      "testId": "forgot-password-link",
+      "text": "Forgot your Password?",
+      "href": "/auth/forgot-password"
+    },
+    {
+      "key": "element:login-form",
+      "kind": "element",
+      "testId": "login-form",
+      "tag": "form"
+    }
+  ]
+}

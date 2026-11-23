@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T07:05:45+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "LOGIN-S14-below-lockout",
+    "title": "two wrong passwords do not lock the account",
+    "story": "login",
+    "criterion": "After two wrong passwords the right password still logs the customer in",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@login",
+      "@boundary",
+      "@security"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)",
+      "A shared demo account is NEVER used here: it would be locked for everyone after 3 wrong passwords"
+    ],
+    "testData": {
+      "customer": "newCustomer (registered through the API)",
+      "attempts": "rules.maxFailedLogins - 1 (2) wrong passwords"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Set-up: register a brand-new e2e customer through the API (not the subject of this test)",
+        "via": "newCustomer fixture -> api.registerCustomer()",
+        "expected": "HTTP 201; the test knows the new email and password"
+      },
+      {
+        "id": 2,
+        "intent": "Open the home page and click 'Sign in'",
+        "via": "loginPage.open()",
+        "expected": "The login form is visible"
+      },
+      {
+        "id": 3,
+        "intent": "Log in 2 times with a wrong password, waiting for each answer",
+        "via": "loginPage.attemptLogin(email, wrongPasswordFor(password)) x2",
+        "expected": "'Invalid email or password' each time"
+      },
+      {
+        "id": 4,
+        "intent": "Log in with the right password",
+        "via": "loginPage.login(email, password)",
+        "expected": "The account page (/account) opens"
+      }
+    ],
+    "expected": [
+      "One attempt below the limit the customer can still log in; a successful login resets the count"
+    ],
+    "cleanup": "Creates a real e2e customer account through the API (e2e-reg-<time>@example.com) on the shared demo site; the site has no account deletion and resets its data periodically"
+  }
+}

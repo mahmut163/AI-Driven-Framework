@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-20T07:24:16+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CAT-S03-previous-page",
+    "title": "going to the previous page shows the first page again",
+    "story": "catalog",
+    "criterion": "Going to the previous page shows the first page again",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@catalog",
+      "@pagination"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)",
+      "The catalog is read from the API at run time: the public site is shared (others add products and change categories) and resets hourly, so lists and counts are not fixed"
+    ],
+    "testData": {},
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the home page",
+        "via": "productListPage.open()",
+        "expected": "The product list is shown"
+      },
+      {
+        "id": 2,
+        "intent": "Note the products of page 1, then open page 2",
+        "via": "goToPage(2)",
+        "expected": "Other products"
+      },
+      {
+        "id": 3,
+        "intent": "Click 'Previous'",
+        "via": "goToPreviousPage()",
+        "expected": "Exactly the products of page 1 again, in the same order"
+      }
+    ],
+    "expected": [
+      "Paging back and forth is stable"
+    ],
+    "cleanup": null
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T11:54:39+00:00",
+  "target": "shopdemo",
+  "scenario": {
+    "id": "SHOP-S05-product-list-prices",
+    "title": "products are listed with their prices",
+    "story": "purchase",
+    "criterion": "A logged-in user sees the products with their prices in the product list",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@catalog"
+    ],
+    "preconditions": [
+      "Standard user is logged in (session saved by setup/auth.setup.ts)",
+      "The cart is empty"
+    ],
+    "testData": {
+      "products": "products.* (catalog.ts)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the product list",
+        "via": "productListPage.open()",
+        "expected": "Product cards are shown"
+      },
+      {
+        "id": 2,
+        "intent": "Count the product cards",
+        "via": "productListPage.productCards",
+        "expected": "As many cards as products in the catalog test data (3)"
+      },
+      {
+        "id": 3,
+        "intent": "Check each product card's price",
+        "via": "productListPage.card(name)",
+        "expected": "Each card shows its catalog price in '1.200 TL' format (formatPrice)"
+      }
+    ],
+    "expected": [
+      "Every product is listed with the correct price"
+    ],
+    "cleanup": null
+  }
+}

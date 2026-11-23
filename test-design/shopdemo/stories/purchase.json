@@ -1,0 +1,11 @@
+{
+  "story": "As a customer I want to browse products, add them to my cart, use a coupon and pay to place an order.",
+  "acceptance_criteria": [
+    "A logged-in user sees the products with their prices in the product list",
+    "A product can be added to the cart from its detail page and the cart counter updates",
+    "Changing a product's quantity in the cart updates the subtotal",
+    "Applying the INDIRIM10 coupon deducts 10% from the cart total",
+    "After entering payment details and placing the order, the order number and the correct total appear"
+  ],
+  "target_file": "ui-tests/shopdemo/specs/purchase.spec.ts"
+}

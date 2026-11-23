@@ -1,0 +1,17 @@
+{
+  "story": "As an API client I want to create carts and add products, with quantity limits and discounts enforced by the API.",
+  "suite": "Shopping cart (API)",
+  "acceptance_criteria": [
+    "A new cart is created empty",
+    "An added product is in the cart with its quantity",
+    "Adding the same product again adds up in one line",
+    "The quantity must be at least 1",
+    "The quantity must not be greater than 99",
+    "Only existing products can be added",
+    "A cart can hold only one Thor Hammer",
+    "A rental with a bought product gives the cart a 15% discount",
+    "Bought products alone get no combination discount",
+    "An unknown cart answers 404"
+  ],
+  "target_file": "api-tests/toolshop/specs/carts.spec.ts"
+}

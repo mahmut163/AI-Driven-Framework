@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-18T11:54:39+00:00",
+  "target": "shopdemo",
+  "scenario": {
+    "id": "SHOP-S03-empty-fields",
+    "title": "login is blocked when the fields are empty",
+    "story": "login",
+    "criterion": "Login is blocked and a required-field warning appears when email and password are left empty",
+    "type": "negative",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@login",
+      "@negative"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "The local demo app is running (Playwright starts it)"
+    ],
+    "testData": {},
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the login page",
+        "via": "loginPage.open()",
+        "expected": "The login form is visible"
+      },
+      {
+        "id": 2,
+        "intent": "Leave email and password empty and press Login",
+        "via": "loginPage.login('', '')",
+        "expected": "Error text 'E-posta ve şifre zorunludur' (messages.login.requiredFields); no navigation"
+      }
+    ],
+    "expected": [
+      "Empty credentials cannot be submitted"
+    ],
+    "cleanup": null
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-20T10:31:40+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CHK-S19-sign-in-at-checkout",
+    "title": "a customer who signs in at the checkout is greeted and finds the account address filled in",
+    "story": "checkout",
+    "criterion": "A customer who signs in on the checkout's sign in tab is greeted by name and finds the account's address filled in",
+    "type": "positive",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@checkout"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)",
+      "The cart is filled through the API (seedCart: 1 x Claw Hammer)",
+      "A new e2e customer registered through the API (fixture newCustomer), not logged in"
+    ],
+    "testData": {
+      "customer": "newCustomer (address AT 1010, house number 1, Teststrasse, Vienna)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the cart and press Proceed",
+        "via": "checkoutPage.open() / proceedToSignIn()",
+        "expected": "The Sign in step"
+      },
+      {
+        "id": 2,
+        "intent": "Sign in on the Sign in tab",
+        "via": "signInHere(email, password)",
+        "expected": "'Hello <first> <last>, you are already logged in...'"
+      },
+      {
+        "id": 3,
+        "intent": "Proceed to the address",
+        "via": "proceedToAddress()",
+        "expected": "Country, postal code, house number, street, city and state are the account's address"
+      }
+    ],
+    "expected": [
+      "The most common way to buy works: sign in while paying, address already there"
+    ],
+    "cleanup": "Creates a real e2e customer account through the API on the shared demo site; the site has no account deletion and resets its data periodically",
+    "openQuestions": [
+      "Not seen on the live site before the first run (signing in is left to the tests). If the postcode lookup overwrites the saved street/city/state with its invented address, the customer's saved address is silently replaced: that would be a bug."
+    ]
+  }
+}

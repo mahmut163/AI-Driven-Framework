@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S41-payment-credit-card",
+    "title": "a credit card valid until next month is accepted",
+    "story": "api-payment",
+    "criterion": "Valid details of every payment method are accepted",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@api"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)"
+    ],
+    "testData": {
+      "details": "buildCreditCard() (expiry next month)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Check the payment",
+        "via": "POST payment/check",
+        "expected": "200; 'Payment was successful'"
+      }
+    ],
+    "expected": [
+      "The payment method can be used"
+    ],
+    "cleanup": null
+  }
+}

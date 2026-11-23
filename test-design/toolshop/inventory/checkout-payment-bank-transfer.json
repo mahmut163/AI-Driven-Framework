@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "aqd-inventory/v1",
+  "producer": "inventory",
+  "generatedAt": "2026-11-23T07:30:28.695Z",
+  "target": "toolshop",
+  "screen": "checkout-payment-bank-transfer",
+  "path": "/checkout",
+  "items": [
+    {
+      "key": "heading:Payment",
+      "kind": "heading",
+      "level": 3,
+      "text": "Payment"
+    },
+    {
+      "key": "field:payment-method",
+      "kind": "field",
+      "testId": "payment-method",
+      "type": "select-one",
+      "label": "Payment Method",
+      "options": [
+        "Choose your payment method",
+        "Bank Transfer",
+        "Cash on Delivery",
+        "Credit Card",
+        "Buy Now Pay Later",
+        "Gift Card"
+      ]
+    },
+    {
+      "key": "field:bank_name",
+      "kind": "field",
+      "testId": "bank_name",
+      "type": "text",
+      "label": "Bank Name",
+      "placeholder": "Bank Name"
+    },
+    {
+      "key": "field:account_name",
+      "kind": "field",
+      "testId": "account_name",
+      "type": "text",
+      "label": "Account Name",
+      "placeholder": "Account Name"
+    },
+    {
+      "key": "field:account_number",
+      "kind": "field",
+      "testId": "account_number",
+      "type": "text",
+      "label": "Account Number",
+      "placeholder": "Account Number"
+    },
+    {
+      "key": "button:finish",
+      "kind": "button",
+      "testId": "finish",
+      "text": "Check payment",
+      "disabled": true
+    },
+    {
+      "key": "text:Please enter your bank account number as it appears on your ",
+      "kind": "text",
+      "text": "Please enter your bank account number as it appears on your bank statement. It's a unique series of numbers used to identify your individual account. Avoid including any spaces or hyphens."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T07:05:45+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "LOGIN-S17-account-requires-login",
+    "title": "account pages send a visitor who is not logged in to the login page",
+    "story": "login",
+    "criterion": "A visitor who is not logged in is sent from the account pages to the login page",
+    "type": "negative",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@login",
+      "@negative",
+      "@security"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com is reachable (precheck passed)"
+    ],
+    "testData": {},
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open /account directly",
+        "via": "accountPage.open()",
+        "expected": "The login page (/auth/login) opens instead"
+      },
+      {
+        "id": 2,
+        "intent": "Open /account/favorites directly",
+        "via": "accountPage.openFavorites()",
+        "expected": "The login page opens instead"
+      }
+    ],
+    "expected": [
+      "Private pages are not shown without a session"
+    ],
+    "cleanup": null,
+    "openQuestions": [
+      "After logging in the customer always lands on /account, not on the page they first asked for (no return URL)."
+    ]
+  }
+}

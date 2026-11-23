@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T08:22:28+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S53-invoices-other-customer",
+    "title": "another customer cannot read the invoice (404)",
+    "story": "api-invoices",
+    "criterion": "A customer cannot read another customer's invoice",
+    "type": "negative",
+    "priority": "P1",
+    "tags": [
+      "@regression",
+      "@api",
+      "@negative",
+      "@security",
+      "@e2e-data"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)",
+      "A new e2e customer is registered and logged in through the API (fixture `customer`)"
+    ],
+    "testData": {
+      "stranger": "a second new e2e customer"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Create a cart with Claw Hammer(s) and order it with cash on delivery; billing city and state from the postcode lookup",
+        "via": "POST invoices",
+        "expected": "201; an invoice"
+      },
+      {
+        "id": 2,
+        "intent": "Register and log in a second customer",
+        "via": "setup",
+        "expected": "a token"
+      },
+      {
+        "id": 3,
+        "intent": "Read the first customer's invoice with that token",
+        "via": "GET invoices/{id}",
+        "expected": "404"
+      }
+    ],
+    "expected": [
+      "Invoices are private"
+    ],
+    "cleanup": "Nothing to delete: the e2e customer, cart or order stays on the shared demo site until it resets its data"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-20T07:24:16+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "API-S26-products-product-detail",
+    "title": "one product is returned with its price and specifications",
+    "story": "api-products",
+    "criterion": "One product is returned with price, brand, category and specifications",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@api"
+    ],
+    "preconditions": [
+      "The Toolshop API (settings.json -> targets.toolshop.api_url) is reachable (precheck passed)",
+      "The site's seed data is loaded (50 products)"
+    ],
+    "testData": {
+      "product": "Claw Hammer; oracle: the product list (GET /products)"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Read Claw Hammer by its id from the product list",
+        "via": "GET products/{id}",
+        "expected": "200; the same id, name and price as in the product list; a brand and a category; every specification has a name and a value"
+      }
+    ],
+    "expected": [
+      "The product page has its data"
+    ],
+    "cleanup": null,
+    "openQuestions": [
+      "No fixed category/brand values: visitors of the shared site edit them (on 2026-11-20 Combination Pliers had been moved from Pliers to Hand Tools)."
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "aqd-scenario/v1",
+  "producer": "agent",
+  "generatedAt": "2026-11-19T07:29:23+00:00",
+  "target": "toolshop",
+  "scenario": {
+    "id": "CART-S07-same-product-twice",
+    "title": "adding the same product twice adds up in one cart line",
+    "story": "cart",
+    "criterion": "Adding the same product twice adds up in one cart line",
+    "type": "positive",
+    "priority": "P2",
+    "tags": [
+      "@regression",
+      "@cart"
+    ],
+    "preconditions": [
+      "Browser has no saved session (clean context)",
+      "practicesoftwaretesting.com and its API are reachable (precheck passed)"
+    ],
+    "testData": {
+      "item": "Claw Hammer: 1 then 2"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "intent": "Open the product list",
+        "via": "productListPage.open()",
+        "expected": "Products are listed"
+      },
+      {
+        "id": 2,
+        "intent": "Open Claw Hammer and add 1 to the cart (through the UI: adding is the subject)",
+        "via": "productDetailPage.addToCart(1)",
+        "expected": "Header counter 1"
+      },
+      {
+        "id": 3,
+        "intent": "Add 2 more",
+        "via": "productDetailPage.addToCart(2)",
+        "expected": "Header counter 3"
+      },
+      {
+        "id": 4,
+        "intent": "Open the cart",
+        "via": "header.openCart()",
+        "expected": "One Claw Hammer line with quantity 3"
+      }
+    ],
+    "expected": [
+      "Repeated adds merge into one line"
+    ],
+    "cleanup": "Anonymous carts only; nothing to clean"
+  }
+}

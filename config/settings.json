@@ -1,0 +1,174 @@
+{
+  "default_target": "shopdemo",
+  "targets": {
+    "shopdemo": {
+      "description": "Local demo shop (app/v1 correct, app/v2 deliberately broken)",
+      "base_url": "http://127.0.0.1:4173",
+      "test_id_attribute": "data-testid",
+      "bug_project_key": "SHOP",
+      "local_app": {
+        "dir": "app",
+        "default_version": "v2",
+        "host": "127.0.0.1",
+        "port": 4173
+      },
+      "ready_marker": "data-testid=\""
+    },
+    "toolshop": {
+      "description": "practicesoftwaretesting.com (Toolshop): a realistic hardware store published for test practice",
+      "base_url": "https://practicesoftwaretesting.com",
+      "environments": {
+        "prod": "https://practicesoftwaretesting.com",
+        "with-bugs": "https://with-bugs.practicesoftwaretesting.com"
+      },
+      "api_url": "https://api.practicesoftwaretesting.com",
+      "api_environments": {
+        "prod": "https://api.practicesoftwaretesting.com",
+        "with-bugs": "https://api-with-bugs.practicesoftwaretesting.com"
+      },
+      "test_id_attribute": "data-test",
+      "bug_project_key": "TOOL",
+      "shared_session": false,
+      "data_reset": {
+        "_note": "The public demo site reloads its data every hour on the hour; ids change, carts and orders in flight break.",
+        "every_minutes": 60,
+        "at_minute": 0,
+        "guard_before_minutes": 2,
+        "settle_after_minutes": 2
+      },
+      "local_app": null,
+      "ready_marker": "Practice Software Testing",
+      "timeouts": {
+        "_note": "A public demo site: a test that prepares an account, a cart and goes through checkout takes 20-30 s on a slow day.",
+        "test_ms": 60000,
+        "action_ms": 10000,
+        "expect_ms": 10000
+      },
+      "explore": {
+        "allowed_domains": [
+          "practicesoftwaretesting.com"
+        ],
+        "max_steps": 40,
+        "screens": {
+          "home": {
+            "url": "/",
+            "coverage": "catalog.md",
+            "goal": "The product list: sorting, search, category, brand and eco filters, the price range and paging"
+          },
+          "product-detail": {
+            "url": "/",
+            "coverage": null,
+            "goal": "Open 'Combination Pliers' from the list; explore quantity, add to cart, favourites, compare and related products"
+          },
+          "login": {
+            "url": "/auth/login",
+            "coverage": "login.md",
+            "goal": "Validation of the login form; submit only with no-such-user@example.com"
+          },
+          "register": {
+            "url": "/auth/register",
+            "coverage": "registration.md",
+            "goal": "Validation of every registration field, the postcode lookup, the password rules and the strength meter"
+          },
+          "contact": {
+            "url": "/contact",
+            "coverage": null,
+            "goal": "Validation of the contact form fields and the attachment rules, without sending"
+          },
+          "cart": {
+            "url": "/",
+            "coverage": "cart.md",
+            "goal": "Add two different products to a visitor cart, then explore quantities, removal and the cart totals; empty the cart at the end"
+          }
+        }
+      }
+    }
+  },
+  "llm": {
+    "mode": "mock",
+    "model": "claude-sonnet-5-5",
+    "max_tokens": 4000,
+    "max_retries": 3
+  },
+  "prompt_versions": {
+    "generator": "v1",
+    "triage": "v1",
+    "healer": "v1",
+    "reporter": "v1",
+    "explorer": "v1"
+  },
+  "runner": {
+    "default_slow_mo_ms": 400,
+    "test_timeout_ms": 30000,
+    "slow_mo_timeout_factor": 40
+  },
+  "playwright": {
+    "action_timeout_ms": 5000,
+    "expect_timeout_ms": 5000,
+    "workers": 1,
+    "fully_parallel": true,
+    "browsers": [
+      "chromium"
+    ]
+  },
+  "pipeline": {
+    "max_rounds": 4,
+    "history_size": 10,
+    "triage_min_confidence": 0.6
+  },
+  "allowed_write_paths": {
+    "generator": [
+      "ui-tests/{target}/specs/"
+    ],
+    "healer": [
+      "ui-tests/{target}/pages/",
+      "ui-tests/{target}/components/"
+    ]
+  },
+  "promotable_paths": [
+    "ui-tests/{target}/specs/",
+    "ui-tests/{target}/pages/",
+    "ui-tests/{target}/components/"
+  ],
+  "paths": {
+    "ui_tests": "ui-tests",
+    "test_support": "test-support",
+    "api_tests": "api-tests/{target}",
+    "page_registries": "config/pages",
+    "stories": "test-design/{target}/stories",
+    "scenarios": "test-design/{target}/scenarios",
+    "inventory_baselines": "test-design/{target}/inventory",
+    "output": "output",
+    "workspace": "output/workspace",
+    "auth": "output/auth",
+    "state": "output/state",
+    "test_results": "output/test-results",
+    "html_report": "output/playwright-report",
+    "reports": "output/reports",
+    "evidence": "output/reports/evidence",
+    "run_archive": "output/reports/runs",
+    "traces": "output/traces",
+    "inventory": "output/inventory",
+    "exploration": "output/exploration",
+    "eval_results": "output/eval-results"
+  },
+  "eval": {
+    "target": "shopdemo",
+    "trials": 3,
+    "thresholds": {
+      "generator": 0.9,
+      "triage": 0.8,
+      "healer": 0.75,
+      "reporter": 1.0,
+      "explorer": 0.75
+    }
+  },
+  "artifacts": {
+    "keep_runs": 20,
+    "min_age_minutes": 120,
+    "metrics_window": 10
+  },
+  "precheck": {
+    "timeout_s": 15
+  }
+}
