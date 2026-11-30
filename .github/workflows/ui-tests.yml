@@ -35,8 +35,8 @@ name: ui-tests
 
 on:
   pull_request:
-  schedule:
-    - cron: '0 21 * * *'   # every night at 00:00 (Istanbul, UTC+3)
+  #schedule:
+  #  - cron: '0 21 * * *'   # every night at 00:00 (Istanbul, UTC+3)
   workflow_dispatch:
 
 jobs:
